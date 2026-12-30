@@ -88,14 +88,21 @@ donations:
     amount: 150_000_000
     credit:
       george-lucas: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/455600818'
-    notes: 'FY2023 contributions received per Form 990-PF.'
+    source: 'https://projects.propublica.org/nonprofits/organizations/455600818/202423179349103332/full'
+    notes: 'FY2023 Form 990-PF, Schedule B. JP Morgan Charitable Giving Fund gave $35 million and Schwab Charitable gave $115 million. We estimate earlier deposits by George Lucas and Mellody Hobson using these grants because they privately funded museum construction (https://www.uscannenbergmedia.com/2026/09/22/george-lucas-1-billion-museum-opens-its-doors-to-the-public/). The filing does not identify the account holders. We use fiscal year-end as a proxy for the unknown deposit dates and count no separate DAF deposits.'
 
   - date: 2024-12-31
     recipient: lucas-museum-of-narrative-art
-    amount: 155_502_000
+    amount: 155_500_000
     credit:
       george-lucas: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/455600818'
-    notes: 'FY2024 contributions received per raw IRS Form 990-PF XML (object 202543189349103779). Schedule B names JP Morgan Charitable Giving Fund ($12.5M) and Schwab Charitable ($143M); no separate DAF-inflow rows are recorded, so this is treated as documented Lucas/Hobson museum giving through DAF conduits.'
+    source: 'https://projects.propublica.org/nonprofits/organizations/455600818/202543189349103779/full'
+    notes: 'FY2024 Form 990-PF, Schedule B. JP Morgan Charitable Giving Fund gave $12.5 million and Schwab Charitable gave $143 million. As for FY2023, we use these grants as estimates of earlier Lucas and Hobson deposits. The filing does not identify the account holders. The date is the fiscal year-end. The other $2,000 of receipts remain unidentified and excluded.'
+
+  # FY2025 museum receipts of $100,030,000 include two $50M grants from the Hobson/Lucas
+  # Family Foundation, which reported no new contributions. Do not count these transfers
+  # again. Illumination Entertainment gave $25,000. Exclude Morgan Stanley GIFT’s $5,000
+  # unless the household can be linked to a distinct, previously uncredited deposit.
+  # Museum Schedule B https://projects.propublica.org/nonprofits/organizations/455600818/202643209349105354/full
+  # Foundation grants https://projects.propublica.org/nonprofits/organizations/203940983/202603209349108800/full
 ---

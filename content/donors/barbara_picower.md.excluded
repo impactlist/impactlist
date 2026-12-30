@@ -1,4 +1,8 @@
 ---
+# Withheld pending evidence of a personal transfer separate from Jeffry Picower’s estate.
+# To restore, verify and reconcile the credited gifts, remove .excluded from this file
+# and content/donations/barbara_picower.md.excluded, move content/excluded/barbara-picower.jpeg
+# to public/images/people/small/ and uncomment the credit in src/data/imageCredits.js.
 id: 'barbara-picower'
 name: 'Barbara Picower'
 netWorth: 3_362_000_000
@@ -13,6 +17,6 @@ Birth date: exact birth date not found in reliable public sources. Freedom Toget
 
 Net worth: no current Forbes/Bloomberg-style personal net-worth estimate found. The value here uses Freedom Together Foundation's FY2024 Form 990-PF net assets ($3.362B) as a proxy for controlled philanthropic capital, not as a clean estimate of Barbara Picower's private wealth.
 
-Vehicle accounting: recorded rows use annual Form 990-PF "Contributions Received" into The JPB Foundation / Freedom Together Foundation (EIN 90-0747216). These are counted when money enters Barbara Picower's personal charitable vehicle and JPB/Freedom Together downstream grants are intentionally not itemized as separate Barbara gifts. The FY2024 XML Schedule B identifies the $1.2M contributor as Estate of Jeffry M Picower. Earlier Schedule B contributor schedules were not all individually inspected, but public foundation history and filings tie the foundation to Barbara Picower and the remaining Jeffry Picower estate assets after the Madoff settlement. Jeffry Picower died in 2009, so there is no Jeffry Picower donor file; estate/household/foundation inflows are credited to Barbara as the living founder, chair, and estate-side philanthropic decision-maker.
+The [Justice Department’s account of Jeffry Picower’s will](https://www.justice.gov/archive/usao/nys/pressreleases/December10/picowerforfeituresettlementpr.pdf#page=3) says he directed the creation and funding of a foundation. [Forbes](https://www.forbes.com/sites/kerryadolan/2024/02/15/after-her-husband-got-rich-off-of-bernie-madoffs-scheme-she-became-one-of-americas-most-generous-philanthropists/) reports that Barbara transferred $4.2 billion from his estate through 2022. The [FY2024 return](https://projects.propublica.org/nonprofits/organizations/900747216) also names the estate. Barbara’s leadership of the foundation does not establish a personal gift. Keep the historical receipts for reconciliation and exclude them from her credit unless a source identifies her own assets.
 
 Excluded candidates: the roughly $7.2B Picower/Madoff settlement is victim restitution, not charitable giving. The former Picower Foundation's downstream grants, including reported support for MIT, Human Rights First, and the New York Public Library, are excluded because they are foundation grants out and pre-2011 donor-to-foundation inflows were not observable in parsed public data; counting those grants would also risk mixing Jeffry Picower's lifetime giving with Barbara's later estate-directed vehicle. Barbara's anecdotal first $25 gift to SNCC is excluded as de minimis and not independently dateable.

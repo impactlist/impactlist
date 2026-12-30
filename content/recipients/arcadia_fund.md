@@ -16,6 +16,10 @@ categories:
     fraction: 0.01
 ---
 
+# Notes
+
+The [Internet Archive](/recipient/internet-archive) received \$5,553,300 in identifiable [Arcadia awards](https://arcadiafund.org.uk/grants-awarded/p10) for preservation, digitization and open access across 2011–2022. This is a lower bound. It excludes grants to other organizations that merely use the Archive’s services.
+
 # Justification of cost per life
 
 {{RECIPIENT_DEFAULT_JUSTIFICATION}}

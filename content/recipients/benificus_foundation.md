@@ -22,6 +22,10 @@ categories:
     fraction: 0.01
 ---
 
+# Notes
+
+The [2023–2024 grant sample](https://projects.propublica.org/nonprofits/organizations/770444504) includes about \$9.5 million for [Khan Academy](/recipient/khan-academy) out of \$406.1 million paid. Recorded donor deposits total only \$28.31 million and predate the sample. The education share assumes the earlier grants resembled this later sample.
+
 # Justification of cost per life
 
 {{RECIPIENT_DEFAULT_JUSTIFICATION}}

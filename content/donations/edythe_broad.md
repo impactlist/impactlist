@@ -1,13 +1,13 @@
 ---
 donations:
-  # Conservative floor for pre-2011 Broad/Broad Foundation commitments whose older upstream contribution lines were not accessible.
+  # Pre-2011 proxy. Reconcile against deposits before adding any earlier foundation receipts.
   - date: 2005-07-01
     recipient: broad-foundation
     amount: 403_600_000
     credit:
       edythe-broad: 1.0
-    source: 'https://en.wikipedia.org/wiki/Edythe_Broad'
-    notes: 'Approximate pre-2011 aggregate floor for source-backed Broad/Broad Foundation charitable commitments whose corresponding upstream foundation-inflow filings were not script-accessible in this environment. Full public face amount is $807.2M; this row records Edythe Broad''s rounded 50% share because Eli Broad is deceased and has no donor file. The full amount is composed of the pre-2011 Broad Institute gifts ($100M founding gift, $100M follow-on gift, $400M endowment gift), LACMA/Broad Contemporary Art Museum $60M, MOCA $30M, USC stem-cell center $30M, UCLA stem-cell center $20M, Santa Monica College Broad Stage $10M, LA Opera Ring-cycle support $6M, Michigan State Broad Art Museum $28M, and UCLA Broad Art Center $23.2M. The date is the midpoint of the 2000-2010 span. These downstream grants are not itemized separately elsewhere in this file.'
+    source: 'https://www.broadinstitute.org/news/philanthropists-eli-and-edythe-l-broad-make-unprecedented-gift-endow-broad-institute-harvard'
+    notes: 'Estimated share of joint giving in 2000–10, dated at the midpoint. We use half of $807.2M in reported commitments as a proxy because the couple’s transfers into their foundations have not been fully reconstructed. The Broad Institute confirms $600M, including its $400M endowment. The remaining $207.2M covers LACMA ($60M), MOCA ($30M), the USC and UCLA stem cell centers ($30M and $20M), the Broad Stage ($10M), LA Opera ($6M), Michigan State ($28M) and the UCLA Broad Art Center ($23.2M). Actual payments and timing could differ. These grants are not counted separately.'
 
   # Broad Foundation / Eli and Edythe Broad Foundation (EIN 95-4686318)
   - date: 2011-12-31
@@ -15,240 +15,158 @@ donations:
     amount: 8_190_045
     credit:
       edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954686318'
-    notes: 'FY2011 contributions received per ProPublica''s Form 990-PF extract for the Broad Foundation. Full filed contribution amount is $16,380,090; this row records Edythe Broad''s 50% share. Downstream grants from the foundation, including Broad Institute and university/museum grants, are intentionally excluded.'
+    source: 'https://www.philanthropy.com/news/how-much-u-s-giving-pledge-members-donate-to-their-foundations/'
+    notes: 'The Chronicle of Philanthropy attributes $16,380,090 to Eli and Edythe Broad in 2011. Edythe receives half. The date represents the year-end. Grants from the foundation are excluded.'
 
   - date: 2012-12-31
     recipient: broad-foundation
-    amount: 42_870_291
+    amount: 36_930_293
     credit:
       edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954686318'
-    notes: 'FY2012 contributions received per ProPublica''s Form 990-PF extract for the Broad Foundation. Full filed contribution amount is $85,740,581; this row records Edythe Broad''s rounded 50% share. Downstream grants are not itemized.'
+    source: 'https://www.philanthropy.com/news/how-much-u-s-giving-pledge-members-donate-to-their-foundations/'
+    notes: 'The Chronicle of Philanthropy attributes $73,860,585 to the couple in 2012. Edythe receives half, rounded. The foundation reported $85,740,581 in total contributions (https://projects.propublica.org/nonprofits/organizations/954686318). The balance is excluded. The date represents the year-end.'
 
   - date: 2013-12-31
     recipient: broad-foundation
     amount: 72_045_212
     credit:
       edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954686318'
-    notes: 'FY2013 contributions received per ProPublica''s Form 990-PF extract for the Broad Foundation. Full filed contribution amount is $144,090,423; this row records Edythe Broad''s rounded 50% share. The public 2013 Broad Institute $100M grant is treated as downstream from this vehicle and is not recorded separately.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/954/954686318/954686318_201312_990PF.pdf#page=15'
+    notes: 'Schedule B lists $144,090,423 from Eli and Edythe Broad. The attachment on page 47 itemizes partnership interests and securities transferred from January through October. Edythe receives half, rounded, dated at year-end. The foundation’s $100 million Broad Institute grant is excluded to avoid double counting.'
 
-  - date: 2014-12-31
+  - date: 2014-05-05
     recipient: broad-foundation
-    amount: 1_495_217
+    amount: 995_167
     credit:
       edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954686318'
-    notes: 'FY2014 contributions received per ProPublica''s Form 990-PF extract for the Broad Foundation. Full filed contribution amount is $2,990,433; this row records Edythe Broad''s rounded 50% share.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/954/954686318/954686318_201412_990PF.pdf#page=15'
+    notes: 'Schedule B, pages 15–16, lists 76,185 Intel shares worth $1,990,333 from Eli and Edythe Broad on May 5. Edythe receives half, rounded. The Irvine Company’s $1 million and the remaining $100 of contribution revenue are excluded.'
 
-  - date: 2021-12-31
-    recipient: broad-foundation
-    amount: 53_940_297
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954686318'
-    notes: 'FY2021 contributions received per ProPublica''s Form 990-PF extract for the Broad Foundation. Full filed contribution amount is $107,880,594; this row records Edythe Broad''s 50% share because the source does not isolate contributor ownership between Edythe, Eli''s estate/trusts, or related household vehicles.'
-
-  - date: 2022-12-31
-    recipient: broad-foundation
-    amount: 2_998_995
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954686318'
-    notes: 'FY2022 contributions received per ProPublica''s Form 990-PF extract for the Broad Foundation. Full filed contribution amount is $5,997,990; this row records Edythe Broad''s 50% share. Later ProPublica extracts for FY2023-FY2024 show $0 contributions received. Post-2021 row (Eli Broad died April 2021): the 50% share also serves as a conservative screen against estate-sourced contributions, which would be excluded as the deceased''s giving; Schedule B detail would settle attribution.'
+  # FY2021 Schedule B attributes all $107,880,594 to Eli Broad alone.
+  # https://apps.irs.gov/pub/epostcard/cor/954686318_202112_990PF_2023050521162728.pdf#page=78
+  # FY2022 Schedule B names Eli Broad ($5,482,119, after his death) and
+  # The Broad Center ($515,771). Neither establishes a gift from Edythe.
+  # https://projects.propublica.org/nonprofits/organizations/954686318/202343199349107154/full
 
   # Broad Art Foundation (EIN 95-4664939)
   - date: 2011-12-31
     recipient: broad-art-foundation
-    amount: 5_329_921
+    amount: 5_329_920
     credit:
       edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954664939'
-    notes: 'FY2011 contributions received per ProPublica''s Form 990-PF extract for the Broad Art Foundation. Full filed contribution amount is $10,659,841; this row records Edythe Broad''s rounded 50% share.'
+    source: 'https://www.foundationsearch.com/990/ARCHIVE/9/BROAD%20ART%20FOUNDATION%202011%20954664939.PDF#page=15'
+    notes: 'Schedule B lists $9 million in cash and $1,659,840 in noncash gifts from Eli and Edythe Broad. Edythe receives half of the $10,659,840 total, dated at year-end. This contributor total differs from the foundation’s contribution revenue by $1.'
 
   - date: 2012-12-31
     recipient: broad-art-foundation
     amount: 13_306_323
     credit:
       edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954664939'
-    notes: 'FY2012 contributions received per ProPublica''s Form 990-PF extract for the Broad Art Foundation. Full filed contribution amount is $26,612,646; this row records Edythe Broad''s 50% share.'
+    source: 'https://www.foundationsearch.com/990/ARCHIVE/9/BROAD%20ART%20FOUNDATION%202012%20954664939.PDF#page=15'
+    notes: 'Schedule B identifies Eli and Edythe Broad as joint contributors of $26,612,646. Edythe receives half, dated at year-end.'
 
   - date: 2013-12-31
     recipient: broad-art-foundation
     amount: 10_038_693
     credit:
       edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954664939'
-    notes: 'FY2013 contributions received per ProPublica''s Form 990-PF extract for the Broad Art Foundation. Full filed contribution amount is $20,077,386; this row records Edythe Broad''s 50% share.'
+    source: 'https://www.foundationsearch.com/990/ARCHIVE/9/BROAD%20ART%20FOUNDATION%202013%20954664939.PDF#page=15'
+    notes: 'Schedule B lists $7 million in cash and $13,077,386 in noncash gifts from Eli and Edythe Broad. Edythe receives half of the $20,077,386 total, dated at year-end.'
 
   - date: 2014-12-31
     recipient: broad-art-foundation
     amount: 14_246_576
     credit:
       edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954664939'
-    notes: 'FY2014 contributions received per ProPublica''s Form 990-PF extract for the Broad Art Foundation. Full filed contribution amount is $28,493,151; this row records Edythe Broad''s rounded 50% share.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/954/954664939/954664939_201412_990PF.pdf#page=15'
+    notes: 'Schedule B identifies Eli and Edythe Broad as joint contributors of $28,493,151 in cash, art and investments. Edythe receives half, rounded. The year-end date groups transfers made throughout the year.'
 
   - date: 2015-12-31
     recipient: broad-art-foundation
     amount: 1_800_000
     credit:
       edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954664939'
-    notes: 'FY2015 contributions received per ProPublica''s Form 990-PF extract for the Broad Art Foundation. Full filed contribution amount is $3,600,000; this row records Edythe Broad''s 50% share.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/954/954664939/954664939_201512_990PF.pdf#page=34'
+    notes: 'Schedule B identifies Eli and Edythe Broad as joint contributors of $3.6 million. Edythe receives half. The date represents the year-end.'
 
   - date: 2016-12-31
     recipient: broad-art-foundation
     amount: 3_880_889
     credit:
       edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954664939'
-    notes: 'FY2016 contributions received per ProPublica''s Form 990-PF extract for the Broad Art Foundation. Full filed contribution amount is $7,761,778; this row records Edythe Broad''s 50% share.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/954/954664939/954664939_201612_990PF.pdf#page=37'
+    notes: 'Schedule B, pages 37–38, lists $4.8 million in cash and $2,961,778 in artwork from Eli and Edythe Broad. The foundation received the artwork on April 4. The year-end entry records Edythe’s half of the combined $7,761,778.'
 
   - date: 2017-12-31
     recipient: broad-art-foundation
     amount: 3_250_000
     credit:
       edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954664939'
-    notes: 'FY2017 contributions received per ProPublica''s Form 990-PF extract for the Broad Art Foundation. Full filed contribution amount is $6,500,000; this row records Edythe Broad''s 50% share. ProPublica''s FY2018 extract shows $0 contributions received.'
+    source: 'https://www.philanthropy.com/news/how-much-u-s-giving-pledge-members-donate-to-their-foundations/'
+    notes: 'The Chronicle of Philanthropy attributes $6.5 million to the couple in 2017. Edythe receives half. The date represents the year-end.'
 
   - date: 2019-12-31
     recipient: broad-art-foundation
     amount: 1_868_084
     credit:
       edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954664939'
-    notes: 'FY2019 contributions received per ProPublica''s Form 990-PF extract for the Broad Art Foundation. Full filed contribution amount is $3,736,168; this row records Edythe Broad''s 50% share. FY2020 and FY2022 show $0 contributions received.'
+    source: 'https://filing-service.s3-us-west-2.amazonaws.com/scanned-pdfs/201912/954664939/19841594/954664939_201912_990PF_2021061118335134.pdf#page=36'
+    notes: 'Schedule B lists $3,736,168 from Eli and Edythe Broad, including $2,236,168 in securities received on December 31. Edythe receives half of the annual total. The date applies to the securities and serves as a proxy for the balance.'
 
-  - date: 2021-12-31
-    recipient: broad-art-foundation
-    amount: 66_304_223
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954664939'
-    notes: 'FY2021 contributions received per ProPublica''s Form 990-PF extract for the Broad Art Foundation. Full filed contribution amount is $132,608,445; this row records Edythe Broad''s rounded 50% share because the source does not isolate contributor ownership between Edythe, Eli''s estate/trusts, or related household vehicles.'
+  # FY2021 Schedule B accounts for all $132,608,445. It names Eli Broad
+  # ($76,608,445) and the family foundation ($56M). The latter's $28M
+  # grant paid in 2021 alone does not reconcile the recipient's accruals.
+  # https://apps.irs.gov/pub/epostcard/cor/954664939_202112_990PF_2023030821051766.pdf#page=31
+  # https://pdf.guidestar.org/PDF_Images/2021/954/686/2021-954686318-202243189349103734-F.pdf#page=17
 
-  - date: 2023-12-31
-    recipient: broad-art-foundation
-    amount: 12_572_650
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954664939'
-    notes: 'FY2023 contributions received per ProPublica''s Form 990-PF extract for the Broad Art Foundation. Full filed contribution amount is $25,145,300; this row records Edythe Broad''s 50% share. Post-2021 row (Eli Broad died April 2021): the 50% share also serves as a conservative screen against estate-sourced contributions, which would be excluded as the deceased''s giving; Schedule B detail would settle attribution.'
+  # FY2023 Schedule B identifies the Eli and Edythe Broad Foundation ($25M)
+  # and Ellsworth Kelly Foundation ($145,300) as the only contributors.
+  # https://projects.propublica.org/nonprofits/organizations/954664939/202423199349104027/full
+  # The parent foundation also accounts for FY2024's $32M ($27M plus $5M).
+  # See its expenditure responsibility statement, including both grant dates.
+  # https://pdf.guidestar.org/PDF_Images/2024/954/686/2024-954686318-202513199349101196-F.pdf#page=17
 
-  - date: 2024-12-31
-    recipient: broad-art-foundation
-    amount: 16_000_000
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954664939'
-    notes: 'FY2024 contributions received per ProPublica''s Form 990-PF extract for the Broad Art Foundation. Full filed contribution amount is $32,000,000; this row records Edythe Broad''s 50% share. Post-2021 row (Eli Broad died April 2021): the 50% share also serves as a conservative screen against estate-sourced contributions, which would be excluded as the deceased''s giving; Schedule B detail would settle attribution.'
+  # The Broad museum (EIN 27-3032164) receives substantial operating
+  # support from both foundations. It uses accrual accounting, so payments
+  # need not correspond exactly to the year of recognized contributions.
+  # https://ibank.ca.gov/wp-content/uploads/2021/01/3.a.-Broad-Conduit-Bond-Staff-Report-1-27-2021-Meeting.pdf
+  # Withhold 2011 ($184,831,513), 2013 ($9,300,530) and 2019 ($24,487,590)
+  # contribution revenue pending evidence of a distinct personal transfer.
+  # The 2011 bond was secured by $211M of gross contributions receivable.
+  # Subtracting the family foundation's 2019 grant of $8,917,065 cannot
+  # identify who provided the balance or when the museum received cash.
+  # https://projects.propublica.org/nonprofits/organizations/273032164
+  # https://pdf.guidestar.org/PDF_Images/2020/954/686/2020-954686318-202143169349105144-F.pdf#page=16
 
-  # The Broad museum vehicle (EIN 27-3032164)
-  - date: 2011-12-31
-    recipient: the-broad
-    amount: 92_415_757
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/273032164'
-    notes: 'FY2011 contributions received per ProPublica''s Form 990-PF extract for The Broad museum vehicle. Full filed contribution amount is $184,831,513; this row records Edythe Broad''s rounded 50% share. Schedule B contributor detail was not available through the static extract; if a later source shows the same dollars were transfers from a Broad Foundation row already counted here, collapse this to the upstream row.'
+  # The 2011 borrowing and its collateral are described in the 2016
+  # return. In both 2014 and 2016 the only contributors on Schedule B
+  # were the family and art foundations. In 2017 they were the family
+  # foundation, East West Bank and the Getty Trust.
+  # https://www.foundationsearch.com/990/ARCHIVE/2/THE%20BROAD%202014%20273032164.PDF#page=20
+  # https://apps.irs.gov/pub/epostcard/cor/273032164_201612_990PF_2017122815062643.pdf#page=20
+  # https://www.foundationsearch.com/990/ARCHIVE/2/THE%20BROAD%202017%20273032164.PDF#page=28
+  #
+  # In 2015 the two foundations report $7.6M and $15.5M in grants paid
+  # to the museum. Together these exceed its $19,577,037 of recognized
+  # contributions, leaving no basis for a separate personal estimate.
+  # https://990s.foundationcenter.org/990pf_pdf_archive/954/954686318/954686318_201512_990PF.pdf#page=33
+  # https://990s.foundationcenter.org/990pf_pdf_archive/954/954664939/954664939_201512_990PF.pdf#page=19
 
-  - date: 2013-12-31
-    recipient: the-broad
-    amount: 4_650_265
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/273032164'
-    notes: 'FY2013 contributions received per ProPublica''s Form 990-PF extract for The Broad. Full filed contribution amount is $9,300,530; this row records Edythe Broad''s 50% share.'
+  # The museum's 2018 and 2020 Schedules B show institutional support.
+  # The contribution reconciliations explain that reported revenue includes
+  # discount amortization on grants receivable. Cash receipts were $25,649,242
+  # in 2018 and $22,635,907 in 2020. Neither reconciliation identifies a
+  # personal gift from Edythe. Do not treat unmatched revenue as one.
+  # https://projects.propublica.org/nonprofits/organizations/273032164/201903189349103145/full
+  # https://apps.irs.gov/pub/epostcard/cor/273032164_202012_990PF_2022042119924543.pdf#page=16
+  # https://apps.irs.gov/pub/epostcard/cor/273032164_202012_990PF_2022042119924543.pdf#page=29
 
-  - date: 2014-12-31
-    recipient: the-broad
-    amount: 8_050_990
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/273032164'
-    notes: 'FY2014 contributions received per ProPublica''s Form 990-PF extract for The Broad. Full filed contribution amount is $16,101,979; this row records Edythe Broad''s rounded 50% share.'
-
-  - date: 2015-12-31
-    recipient: the-broad
-    amount: 9_788_519
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/273032164'
-    notes: 'FY2015 contributions received per ProPublica''s Form 990-PF extract for The Broad. Full filed contribution amount is $19,577,037; this row records Edythe Broad''s rounded 50% share.'
-
-  - date: 2016-12-31
-    recipient: the-broad
-    amount: 7_765_240
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/273032164'
-    notes: 'FY2016 contributions received per ProPublica''s Form 990-PF extract for The Broad. Full filed contribution amount is $15,530,480; this row records Edythe Broad''s 50% share.'
-
-  - date: 2017-12-31
-    recipient: the-broad
-    amount: 101_013_371
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/273032164'
-    notes: 'FY2017 contributions received per ProPublica''s Form 990-PF extract for The Broad. Full filed contribution amount is $202,026,741; this row records Edythe Broad''s rounded 50% share.'
-
-  - date: 2018-12-31
-    recipient: the-broad
-    amount: 13_837_131
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/273032164'
-    notes: 'FY2018 contributions received per ProPublica''s Form 990-PF extract for The Broad. Full filed contribution amount is $27,674,261; this row records Edythe Broad''s rounded 50% share.'
-
-  - date: 2019-12-31
-    recipient: the-broad
-    amount: 12_243_795
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/273032164'
-    notes: 'FY2019 contributions received per ProPublica''s Form 990-PF extract for The Broad. Full filed contribution amount is $24,487,590; this row records Edythe Broad''s 50% share.'
-
-  - date: 2020-12-31
-    recipient: the-broad
-    amount: 17_617_683
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/273032164'
-    notes: 'FY2020 contributions received per ProPublica''s Form 990-PF extract for The Broad. Full filed contribution amount is $35,235,366; this row records Edythe Broad''s 50% share.'
-
-  - date: 2021-12-31
-    recipient: the-broad
-    amount: 6_981_863
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/273032164'
-    notes: 'FY2021 contributions received per ProPublica''s Form 990-PF extract for The Broad. Full filed contribution amount is $13,963,726; this row records Edythe Broad''s 50% share because the source does not isolate contributor ownership between Edythe, Eli''s estate/trusts, or related household vehicles.'
-
-  - date: 2022-12-31
-    recipient: the-broad
-    amount: 2_455_140
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/273032164'
-    notes: 'FY2022 contributions received per ProPublica''s Form 990-PF extract for The Broad. Full filed contribution amount is $4,910,279; this row records Edythe Broad''s rounded 50% share. Post-2021 row (Eli Broad died April 2021): the 50% share also serves as a conservative screen against estate-sourced contributions, which would be excluded as the deceased''s giving; Schedule B detail would settle attribution.'
-
-  - date: 2023-12-31
-    recipient: the-broad
-    amount: 2_627_768
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/273032164'
-    notes: 'FY2023 contributions received per ProPublica''s Form 990-PF extract for The Broad. Full filed contribution amount is $5,255,535; this row records Edythe Broad''s rounded 50% share. Post-2021 row (Eli Broad died April 2021): the 50% share also serves as a conservative screen against estate-sourced contributions, which would be excluded as the deceased''s giving; Schedule B detail would settle attribution.'
-
-  - date: 2024-12-31
-    recipient: the-broad
-    amount: 5_370_738
-    credit:
-      edythe-broad: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/273032164'
-    notes: 'FY2024 contributions received per ProPublica''s Form 990-PF extract for The Broad. Full filed contribution amount is $10,741,475; this row records Edythe Broad''s rounded 50% share. Post-2021 row (Eli Broad died April 2021): the 50% share also serves as a conservative screen against estate-sourced contributions, which would be excluded as the deceased''s giving; Schedule B detail would settle attribution.'
+  # Do not impute half of the museum's FY2021 and later receipts to Edythe.
+  # In FY2021 the family foundation alone accounted for $12,920,740 of
+  # $13,963,726. Its FY2024 filing lists grants to the museum in 2021-24.
+  # The museum also received other charitable support. Differences between
+  # grant payments and recorded revenue do not identify a personal gift.
+  # https://projects.propublica.org/nonprofits/organizations/273032164/202213079349101341/full
+  # https://pdf.guidestar.org/PDF_Images/2024/954/686/2024-954686318-202513199349101196-F.pdf#page=17
+  # https://www.causeiq.com/organizations/the-broad%2C273032164/
 ---

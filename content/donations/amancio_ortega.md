@@ -33,4 +33,12 @@ donations:
       amancio-ortega: 1.0
     source: 'https://www.faortega.org/es/institucion/cifras/'
     notes: 'Fundación Amancio Ortega reports that the founder''s total 2024 contribution was €765.5 million, of which €236.5 million was recognized in the income statement. Date approximated to fiscal/calendar-year end because the individual transfer dates are not disclosed. Converted at EUR/USD 1.0389 using the 2024-12-31 Frankfurter/ECB reference rate.'
+
+  - date: 2025-12-31
+    recipient: fundacion-amancio-ortega
+    amount: 6_403_750
+    credit:
+      amancio-ortega: 1.0
+    source: 'https://www.faortega.org/documents/67/FUNDACION_AMANCIO_ORTEGA_Informe_AuditoriaCCAA_2025.pdf#page=35'
+    notes: 'The 2025 audited accounts, note 15(b), show €5.45 million of new related-party donations. Note 11 separates these receipts from €66.204 million recognized as income, which included earlier gifts. The foundation identifies the founder as its source of donations. Fiscal year-end proxy, converted at the ECB reference rate of 1.1750 USD/EUR.'
 ---

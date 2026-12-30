@@ -36,13 +36,13 @@ donations:
     source: 'https://nmaahc.si.edu/about/news/smithsonian-announces-12-million-gift-oprah-winfrey-national-museum-african-american'
     notes: 'Gift to the Smithsonian National Museum of African American History and Culture capital campaign.'
 
-  - date: 2024-02-29
+  - date: 2024-03-04
     recipient: smithsonian-institution
-    amount: 3_000_000
+    amount: 3_668_074
     credit:
       oprah-winfrey: 1.0
-    source: 'https://en.wikipedia.org/wiki/Oprah_Winfrey_Charitable_Foundation#National_Museum_of_African_American_History_and_Culture'
-    notes: 'Winfrey announced that she would donate her remaining WW International / WeightWatchers shares to the National Museum of African American History and Culture. Announcement-day press estimates ranged from roughly $12M to more than $18M before and during the share-price drop; later public summaries describe a little over 1M shares worth roughly $3M. This conservatively records the lower approximate value until a direct museum receipt or SEC filing value is found.'
+    source: 'https://www.sec.gov/Archives/edgar/data/105319/000119312524086603/d21463ddef14a.htm'
+    notes: 'WW International confirmed that Winfrey transferred all 1,128,638 of her then-owned shares to the National Museum of African American History and Culture on March 4. Estimated value uses the $3.25 per share shown for that date by https://stockcircle.com/insider-trades/person/winfrey-oprah, rounded to the nearest dollar. Potential proceeds from future option exercises are excluded.'
 
   # Oprah Winfrey Charitable Foundation annual contribution inflows. Grants out
   # of OWCF are deliberately not itemized to avoid double-counting.

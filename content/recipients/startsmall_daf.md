@@ -2,29 +2,47 @@
 id: startsmall-daf
 name: 'Start Small DAFs'
 categories:
-  - id: pandemics
-    fraction: 0.40
-  - id: education
-    fraction: 0.12
-  - id: social-justice
-    fraction: 0.12
-  - id: global-development
-    fraction: 0.10
-  - id: climate-change
-    fraction: 0.09
-  - id: science-tech
-    fraction: 0.06
   - id: disaster-relief
-    fraction: 0.04
-  - id: health-medicine
-    fraction: 0.03
-  - id: human-rights
-    fraction: 0.02
+    amount: 204_605_918
+  - id: education
+    amount: 72_763_500
   - id: local-community
-    fraction: 0.01
+    amount: 63_166_330
+  - id: social-justice
+    amount: 52_618_068
+  - id: civic-policy-advocacy
+    amount: 47_514_995
+  - id: health-medicine
+    amount: 27_986_750
+  - id: science-tech
+    amount: 25_500_000
   - id: arts-culture
-    fraction: 0.01
+    amount: 16_441_000
+  - id: human-rights
+    amount: 10_850_000
+  - id: climate-change
+    amount: 5_000_000
+  - id: environmental
+    amount: 1_900_000
+  - id: global-development
+    amount: 1_750_000
+  - id: other
+    fraction: remainder
 ---
+
+# Notes
+
+Jack Dorsey’s [public ledger](https://docs.google.com/spreadsheets/d/1-eGxq2mMoEGwgSpNVL5j2sa6ToojZUZ-Zun8h2oBAR4/edit#gid=17278742) reports \$723.2 million in cash created in donor-advised funds and \$634.7 million in grants through December 2023. We classify each grant by its purpose. The \$88.6 million difference stays in Other until its use is known.
+
+We estimate that \$204.6 million funded [emergency relief](/cause/disaster-relief), including COVID testing, protective equipment and emergency food and cash. We assign [Indiana University’s study of COVID immunity](https://news.iu.edu/live/news/27310-nationwide-study-into-covid-19-infection) to Health / Medicine. We found no separate budget for preventing the kind of global catastrophe modeled under [Pandemics](/cause/pandemics).
+
+:::details{title="How we classified the four Resolve to Save Lives grants"}
+The [grant descriptions](https://startsmall.llc/) show why the purpose matters. In 2020, \$20 million funded contact tracing in the US and \$18 million supported countries responding to COVID. Both count toward emergency relief.
+
+Two later grants of \$25 million each focused on health systems in Africa. They combine long-term preparedness, detection and response. We use Other as a rough proxy for that mixed work. We could not separate the emergency portion or establish that the grants achieved the child-survival results assumed under [Global Health](/cause/global-health).
+:::
+
+The \$72.76 million in [Education](/cause/education) grants includes \$5 million for [Khan Academy](/recipient/khan-academy). The \$25.5 million in [Science and Tech](/cause/science-tech) grants includes \$1 million for the [Internet Archive](/recipient/internet-archive).
 
 # Justification of cost per life
 
@@ -34,19 +52,6 @@ categories:
 
 # Internal Notes
 
-This recipient represents Jack Dorsey's #startsmall donor-advised-fund giving. The donation row records the public Details-tab aggregate, not individual grants out: https://docs.google.com/spreadsheets/d/1-eGxq2mMoEGwgSpNVL5j2sa6ToojZUZ-Zun8h2oBAR4/edit#gid=17278742
+The [classification ledger](../../docs/recipients/startsmall_daf/Grants-2020-2023.csv) reconciles 387 grants to the Donations tab. The [independent tracker copy](https://startsmall.llc/) provides descriptions and 386 rows totaling $634,181,561. The source sheet lists both Aspiration Open Web Advocacy ($500,000, October 10, 2023) and Open Web Advocacy ($500,000, October 11). Include both to match the published total. Whether these reflect distinct awards is uncertain. The year column normalizes obvious year typos for Upsolve, Civic Space Foundation and Girls On The Run Montana. Labels are shortened for identification. Neither the grants nor the unsold shares create additional donor credit.
 
-The category fractions use the public Donations tab (387 rows, $634,681,561 disbursed through the 2023-12-19 latest row) as the grantmaking portfolio for the DAF aggregate:
-
-- pandemics 0.40: COVID-19 response and epidemic-preparedness grants dominate the ledger, led by Resolve to Save Lives / Vital Strategies ($88M), CORE testing and response ($30M), Indiana University AEGIS ($10M), CARE India COVID-19 relief ($10M), and many smaller COVID response, PPE, tracing, testing, and relief rows.
-- education 0.12: girls' education and school access grants such as Oakland Public Education Fund ($10M), Malala Fund ($5M), Khan Academy ($5M), Girls Who Code ($2M), Teach For All, CAMFED, Girl Scouts of Northern California, and many local youth education rows.
-- social-justice 0.12: racial justice, criminal-justice reform, and civic-equity grants including Boston University's Center for Antiracist Research ($10M), FUSE Corps ($7.6M), REFORM Alliance, Council on Criminal Justice, Know Your Rights Camp, Oregon Justice Resource Center, FREEAMERICA, Black feminist and Black-led organizing groups.
-- global-development 0.10: cash-transfer and poverty-relief work, including the Open Research basic-income project ($15M), Mayors for Guaranteed Income / Reinvent Stockton ($18M+), GiveDirectly / Project 100 ($10M), Humanity Forward Foundation cash-transfer work, Water.org, and international girls' economic-mobility programs.
-- climate-change 0.09: Clara Lionel Foundation climate resilience and climate justice grants ($45M), plus smaller climate-justice, Indigenous environmental, SUGi urban-forest, and related resilience rows.
-- science-tech 0.06: open-source, privacy, internet-infrastructure, and public-interest technology grants including OpenSats ($10M), Freedom of the Press Foundation ($11M), teamopen.tech ($5M, treated as public-interest tech for the split but not itemized as a donor row), Bitcoin Legal Defense Fund, Tor, Signal, Internet Archive, Open Web Advocacy, Calyx, GrapheneOS, and Brink.
-- disaster-relief 0.04: World Central Kitchen, Maui wildfire relief, Ukraine humanitarian relief, Texas winter-storm relief, food banks, and other non-pandemic emergency response.
-- health-medicine 0.03: reproductive health, mental health, domestic-violence health services, medical research, UCSF programs, MSI, and related health rows not classified as pandemic response.
-- human-rights 0.02: refugee, LGBTIQ, anti-trafficking, gender-based-violence, and rights-defense rows.
-- local-community 0.01 and arts-culture 0.01: residual place-based community, housing, family-services, arts, cultural-center, theater, film, and museum rows.
-
-Rows or candidates not used as standalone donor rows under the record-money-once policy include all downstream DAF grants in the Donations tab. Rows treated cautiously or excluded from category evidence where appropriate include Center for Popular Democracy Action Fund ($125K, 501(c)(4)-style advocacy), Humanity Forward's 2021 advocacy/Congress row ($2M), Mayvenn's for-profit-associated salon GoFundMe row ($500K), and direct political campaign contributions outside #startsmall. These are small relative to the aggregate and do not materially affect the rounded split.
+Each grant has one main purpose, an approximation where uses overlap. The ledger’s COVID tag includes school access, research, advocacy and income pilots. US income pilots support local households or policy research. Reserve Global Development for livelihoods in severe poverty. Count emergency aid during COVID, the Texas winter storm, the Ukraine crisis and the Maui fires in Disaster Relief. Reserve Climate Change for mitigation work. Mixed resilience grants to the Clara Lionel Foundation, animal rescue and grants with uncertain program fit go in Other ($104,585,000 in identified disbursements plus $88,560,677 unallocated). These choices are estimates even though the grant totals are exact.

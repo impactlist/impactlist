@@ -158,7 +158,7 @@ const ScrollToTop = () => {
       persistenceTimeoutId = setTimeout(persistLatestPosition, SCROLL_POSITION_WRITE_DELAY_MS);
     };
 
-    const savePosition = () => {
+    const capturePosition = () => {
       const activeBrowserHistoryEntryId = getActiveBrowserHistoryEntryId();
       if (activeBrowserHistoryEntryId && activeBrowserHistoryEntryId !== historyEntryId) {
         return;
@@ -183,7 +183,18 @@ const ScrollToTop = () => {
         y: window.scrollY || 0,
       };
       scrollPositionsRef.current.set(historyEntryId, position);
-      schedulePositionPersistence();
+      return true;
+    };
+
+    const savePosition = () => {
+      if (capturePosition()) schedulePositionPersistence();
+    };
+
+    const handlePageHide = () => {
+      // A reload can start before the browser dispatches the last scroll
+      // event. Read the viewport now, with the same guards as a scroll event.
+      capturePosition();
+      persistLatestPosition();
     };
 
     // After a reload the in-memory map is empty, but session storage still
@@ -206,10 +217,10 @@ const ScrollToTop = () => {
     }
 
     window.addEventListener('scroll', savePosition, { passive: true });
-    window.addEventListener('pagehide', persistLatestPosition);
+    window.addEventListener('pagehide', handlePageHide);
     return () => {
       window.removeEventListener('scroll', savePosition);
-      window.removeEventListener('pagehide', persistLatestPosition);
+      window.removeEventListener('pagehide', handlePageHide);
       // Route changes may happen before the trailing debounce fires. Flush
       // the source entry synchronously so Back can restore it immediately.
       persistLatestPosition();

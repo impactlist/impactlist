@@ -645,13 +645,6 @@ donations:
     source: 'https://survivalandflourishing.fund/initiative-committee'
 
   - date: 2024-01-01
-    recipient: center-for-ai-safety-action-fund
-    amount: 1_000_000
-    credit:
-      jaan-tallinn: 1.0
-    source: 'https://survivalandflourishing.fund/initiative-committee'
-
-  - date: 2024-01-01
     recipient: radicalxchange
     amount: 500_000
     credit:
@@ -750,14 +743,6 @@ donations:
     source: 'https://survivalandflourishing.fund/initiative-committee'
 
   - date: 2024-01-01
-    recipient: center-for-applied-rationality
-    amount: 100_000
-    credit:
-      jaan-tallinn: 1.0
-    source: 'https://survivalandflourishing.fund/initiative-committee'
-    notes: 'First of two separate $100,000 grants via the Jacob Lagerros initiative for flexHEG prototyping; the SFF initiative-committee page lists both as identical 2024 rows.'
-
-  - date: 2024-01-01
     recipient: center-for-ai-safety
     amount: 300_000
     credit:
@@ -778,63 +763,437 @@ donations:
       jaan-tallinn: 1.0
     source: 'https://survivalandflourishing.fund/initiative-committee'
 
-  - date: 2024-01-01
+  - date: 2024-12-01
+    recipient: ai-standards-lab
+    amount: 20_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $184,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: ai-policy-institute
+    amount: 10_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $142,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: meaning-alignment-institute
+    amount: 20_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $145,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: charter-cities-institute
+    amount: 20_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $119,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: centre-for-long-term-resilience
+    amount: 110_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $1,083,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: quantified-uncertainty-research-institute
+    amount: 10_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $62,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: institute-for-ai-policy-and-strategy
+    amount: 30_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $183,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: apollo-research
+    amount: 10_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $251,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: molecular-systems-engineering-platform
+    amount: 85_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $166,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: eisenstat-research-directions
+    amount: 20_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $103,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: ai-futures-project
+    amount: 190_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $505,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: cesia
+    amount: 20_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $48,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: sentinel-epistea
+    amount: 10_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $131,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: midas-project
+    amount: 10_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $31,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: mats-research
+    amount: 55_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $639,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: langsikt
+    amount: 10_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $199,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: alignment-of-complex-systems
+    amount: 40_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $64,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: simplex-ai-safety
+    amount: 45_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $74,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: institute-for-law-and-ai
+    amount: 20_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Early payment in the 2024 S-Process, included in the published $134,000 recommendation. Approximate round date used because the transfer date is unknown.'
+
+  - date: 2024-12-01
+    recipient: survival-and-flourishing-fund
+    amount: 2_968_976
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2024/recommendations'
+    notes: 'Remaining 2024 advances using the individual SFF amounts ($4,833,976), less $1,130,000 of advocacy payments and $735,000 of advances itemized separately. Approximate round date. Later payments are added only where independently documented.'
+
+  - date: 2024-12-11
+    recipient: ai-standards-lab
+    amount: 164_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $184,000 recommendation after a $20,000 advance. The records also identify Players Philanthropy Fund. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-11
+    recipient: ai-policy-institute
+    amount: 132_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $142,000 recommendation after a $10,000 advance. The records also identify Hack Foundation. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-11
+    recipient: meaning-alignment-institute
+    amount: 125_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $145,000 recommendation after a $20,000 advance. The records also identify Hack Foundation. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-12
+    recipient: charter-cities-institute
+    amount: 99_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $119,000 recommendation after a $20,000 advance. The records also identify Center for Innovative Governance Research. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-12
+    recipient: centre-for-long-term-resilience
+    amount: 973_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $1,083,000 recommendation after a $110,000 advance. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-12
     recipient: safe-artificial-intelligence-forum-institute
     amount: 500_000
     credit:
       jaan-tallinn: 1.0
     source: 'https://survivalandflourishing.fund/initiative-committee'
+    notes: 'Date matched to Tallinn’s payment ledger via https://trace.manifund.org/orgs/jaan-tallinn.'
 
-  - date: 2024-01-01
-    recipient: our-world-in-data
-    amount: 300_000
-    credit:
-      jaan-tallinn: 1.0
-    source: 'https://survivalandflourishing.fund/initiative-committee'
-
-  - date: 2024-01-01
-    recipient: rootclaim
-    amount: 400_000
-    credit:
-      jaan-tallinn: 1.0
-    source: 'https://survivalandflourishing.fund/initiative-committee'
-
-  - date: 2024-01-01
-    recipient: erik-brynjolfsson
-    amount: 400_000
-    credit:
-      jaan-tallinn: 1.0
-    source: 'https://survivalandflourishing.fund/initiative-committee'
-
-  - date: 2024-01-01
+  - date: 2024-12-13
     recipient: center-for-applied-rationality
     amount: 100_000
     credit:
       jaan-tallinn: 1.0
     source: 'https://survivalandflourishing.fund/initiative-committee'
-    notes: 'Second of two separate $100,000 grants via the Jacob Lagerros initiative for flexHEG prototyping; the SFF initiative-committee page lists both as identical 2024 rows.'
+    notes: 'First of two separate $100,000 grants via the Jacob Lagerros initiative for flexHEG prototyping; the SFF initiative-committee page lists both as identical 2024 rows. Date from https://trace.manifund.org/orgs/jaan-tallinn'
 
-  - date: 2024-12-01
-    recipient: survival-and-flourishing-fund
-    amount: 19_010_000
+  - date: 2024-12-17
+    recipient: quantified-uncertainty-research-institute
+    amount: 52_000
     credit:
       jaan-tallinn: 1.0
-    source: 'https://survivalandflourishing.fund/2024/recommendations'
-    notes: 'SFF-2024 S-Process round; Jaan Tallinn was the sole funder. ~$19.01M across 80 recommended organizations (verified table sums to ~$19,009,500). Recorded as a single donation to the Survival and Flourishing Fund rather than itemized per recipient. Date is an H2-2024 placeholder (SFF publishes no exact date). Separate channel from the SFF Initiative Committee grants already in this file (no overlap).'
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $62,000 recommendation after a $10,000 advance. The records also identify Rethink Priorities. See https://survivalandflourishing.fund/2024/recommendations'
 
-  - date: 2024-12-01
-    recipient: survival-and-flourishing-fund
-    amount: 2_699_000
+  - date: 2024-12-17
+    recipient: institute-for-ai-policy-and-strategy
+    amount: 153_000
     credit:
       jaan-tallinn: 1.0
-    source: 'https://survivalandflourishing.fund/2024/flexhegs-recommendations'
-    notes: 'SFF-2024 flexHEGs round (flexible Hardware-Enabled Governance grants). Only Jaan Tallinn''s funded portion is counted (~$2,699,000: Amodo Design $1,094,000; Earendil $682,000 + $547,000; TamperSec $376,000); the FLI ($1M) and Blake Borgeson ($0.4M) co-funded columns are excluded.'
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $183,000 recommendation after a $30,000 advance. The records also identify Rethink Priorities. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-17
+    recipient: apollo-research
+    amount: 241_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $251,000 recommendation after a $10,000 advance. The records also identify Rethink Priorities. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-17
+    recipient: molecular-systems-engineering-platform
+    amount: 81_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $166,000 recommendation after a $85,000 advance. The records also identify Science and Technology Futures. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-17
+    recipient: eisenstat-research-directions
+    amount: 51_500
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. One of two payments totaling $83,000 after the $20,000 advance on the $103,000 award. The records also identify Sam Eisenstat. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-18
+    recipient: our-world-in-data
+    amount: 300_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/initiative-committee'
+    notes: 'Date matched to Tallinn’s payment ledger via https://trace.manifund.org/orgs/jaan-tallinn.'
+
+  - date: 2024-12-19
+    recipient: ai-futures-project
+    amount: 315_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $505,000 recommendation after a $190,000 advance. The records also identify Epistea. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-19
+    recipient: rootclaim
+    amount: 400_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/initiative-committee'
+    notes: 'Date matched to Tallinn’s payment ledger via https://trace.manifund.org/orgs/jaan-tallinn.'
+
+  - date: 2024-12-20
+    recipient: center-for-election-science
+    amount: 150_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace. General support through SFF, outside the main S-Process table. The recipient is a nonpartisan charity (https://electionscience.org/transparency).'
+
+  - date: 2024-12-20
+    recipient: far-ai
+    amount: 100_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace. Funding through Survival and Flourishing Corp for meetings on flexible hardware-enabled guarantees. Distinct from FAR.AI’s general S-Process support.'
+
+  - date: 2024-12-23
+    recipient: cesia
+    amount: 28_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $48,000 recommendation after a $20,000 advance. The records also identify EffiSciences. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-23
+    recipient: erik-brynjolfsson
+    amount: 400_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/initiative-committee'
+    notes: 'Date matched to Tallinn’s payment ledger via https://trace.manifund.org/orgs/jaan-tallinn.'
+
+  - date: 2024-12-23
+    recipient: center-for-applied-rationality
+    amount: 100_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/initiative-committee'
+    notes: 'Second of two separate $100,000 grants via the Jacob Lagerros initiative for flexHEG prototyping; the SFF initiative-committee page lists both as identical 2024 rows. Date from https://trace.manifund.org/orgs/jaan-tallinn'
+
+  - date: 2024-12-24
+    recipient: sentinel-epistea
+    amount: 121_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $131,000 recommendation after a $10,000 advance. The records also identify Epistea. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-24
+    recipient: midas-project
+    amount: 21_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $31,000 recommendation after a $10,000 advance. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-24
+    recipient: eisenstat-research-directions
+    amount: 31_500
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. One of two payments totaling $83,000 after the $20,000 advance on the $103,000 award. The records also identify Machine Intelligence Research Institute. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-27
+    recipient: mats-research
+    amount: 584_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $639,000 recommendation after a $55,000 advance. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2024-12-31
+    recipient: langsikt
+    amount: 189_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $199,000 recommendation after a $10,000 advance. The records also identify Senter for Langsiktig Politikk. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2025-01-02
+    recipient: alignment-of-complex-systems
+    amount: 24_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $64,000 recommendation after a $40,000 advance. The records also identify Epistea. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2025-01-02
+    recipient: simplex-ai-safety
+    amount: 29_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $74,000 recommendation after a $45,000 advance. The records also identify Epistea. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2025-01-21
+    recipient: saturn-data
+    amount: 70_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace. Separate award through Survival and Flourishing Corp recognizing rapid prototyping for IDAIS Venice. The earlier $500,000 initiative funded the work itself.'
+
+  - date: 2025-01-23
+    recipient: institute-for-law-and-ai
+    amount: 114_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace, through Founders Pledge. Balance of the $134,000 recommendation after a $20,000 advance. The records also identify University of Alabama Law School Foundation. See https://survivalandflourishing.fund/2024/recommendations'
+
+  - date: 2025-03-19
+    recipient: healthy-impacts-organization
+    amount: 1_000_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://trace.manifund.org/orgs/jaan-tallinn'
+    notes: 'Tallinn’s dated ledger via Trace. General support through Survival and Flourishing Corp, Tallinn’s non-charitable payment intermediary. No program restriction is reported.'
 
   - date: 2025-09-30
     recipient: survival-and-flourishing-fund
-    amount: 34_330_000
+    amount: 6_356_000
     credit:
       jaan-tallinn: 1.0
     source: 'https://survivalandflourishing.fund/2025/recommendations'
-    notes: 'SFF-2025 S-Process round; Jaan Tallinn sole funder. ~$34.33M across 88 recommended organizations (verified table sums to ~$34,334,950; ~$34.92M including prior speculation grants). Recorded as a single donation to the Survival and Flourishing Fund rather than itemized per recipient. Date is a placeholder (recommendations announced ~end of September 2025).'
+    notes: 'From $6.50 million reported distributed plus $590,000 in excess payments, deduct $285,000 for CAIS Action Fund and $234,000 for Encode AI Corporation. Reserve $215,000 for the separately reported MIRI match. Approximate amounts and round date.'
+
+  - date: 2025-12-31
+    recipient: machine-intelligence-research-institute
+    amount: 1_600_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://intelligence.org/2026/06/08/announcing-major-new-donations-and-recapping-the-2025-fundraiser/'
+    notes: 'MIRI confirmed receiving $1.6 million in matching funds from its December 2025 fundraiser. Tallinn was the sole funder of the SFF round. Dated to the campaign close because the settlement date is undisclosed.'
+
+  - date: 2026-09-30
+    recipient: survival-and-flourishing-fund
+    amount: 7_550_000
+    credit:
+      jaan-tallinn: 1.0
+    source: 'https://survivalandflourishing.fund/2026/recommendations'
+    notes: 'SFF identifies Jaan Tallinn as the source of $7.05 million already distributed plus $500,000 above the final recommendations. The $2.25 million offset against Moskovitz’s allocation is included in those payments. Rounded amounts and approximate round date. No pending or conditional awards included.'
 ---
+
+# Internal Notes
+
+The [2024 table](https://survivalandflourishing.fund/2024/recommendations) shows early payments in parentheses. Their exact sum is $4,833,976, close to the sum of the two rounded headline figures. For each of 19 projects where the [dated donor ledger mirrored by Trace](https://trace.manifund.org/orgs/jaan-tallinn) shows a later balance matching the recommendation less the advance, both parts are itemized and the advance is removed from the aggregate. The Eisenstat balance was paid in two parts. Use only entries sourced to jaan.online for these subsequent payments. Trace also lists the original unadjusted recommendations, which overlap. Payment dates may reflect processing by an intermediary.
+
+Excluded [CAIS Action Fund](https://projects.propublica.org/nonprofits/organizations/932442608) from both the initiative committee and the 2024 and 2025 advances. Also excluded [Center for AI Policy](https://www.charitynavigator.org/ein/932050941) in 2024 and [Encode AI Corporation](https://encodeai.org/privacy-policy/) in 2025. These are 501(c)(4) advocacy organizations. Encode’s $234,000 ledger payment exactly matches the advance. The $18,240 Zig Zag payment is also an advance and is not added a second time.
+
+For 2025 and 2026, the published recipient-level advance amounts mix distributed, pending and conditional awards. Only the amounts reported distributed enter the estimates, rounded to the precision of the announcements. Additional payments may be substantial. Its [2025 announcement](https://survivalandflourishing.fund/2025/recommendations) breaks MIRI’s recommendation into $215,000 of early funding and $1,392,000 of conditional matching. The subsequent recipient report establishes $1.6M received. Reserving the full early amount avoids counting it twice.
+
+The previous 2024 and 2025 amounts were entire recommendations, including outstanding and conditional amounts. The separate [2024 flexHEGs recommendations](https://survivalandflourishing.fund/2024/flexhegs-recommendations) describe $2.699M expected from Tallinn without identifying completed payments. Leave them out pending evidence. No extrapolation from other funders' grants. The 2024 initiative committee entries represent a separate channel.

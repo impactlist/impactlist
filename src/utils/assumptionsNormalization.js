@@ -15,7 +15,7 @@
 import { isPlainObject } from './typeGuards.js';
 import { getGlobalParameterError } from './globalParameterRules.js';
 
-const ALLOWED_TOP_LEVEL_KEYS = ['globalParameters', 'categories', 'recipients'];
+export const ASSUMPTION_SECTIONS = Object.freeze(['globalParameters', 'categories', 'recipients']);
 
 // Keys that could rewire an object's prototype when later code assigns into
 // merged structures (e.g. merged[fieldName] = value).
@@ -317,7 +317,7 @@ export const validateAssumptionsShape = (assumptions, defaultAssumptions, create
   requirePlainObject(assumptions, 'assumptions');
   rejectForbiddenKeys(assumptions, 'assumptions');
   for (const key of Object.keys(assumptions)) {
-    if (!ALLOWED_TOP_LEVEL_KEYS.includes(key)) {
+    if (!ASSUMPTION_SECTIONS.includes(key)) {
       throw invalid(`unknown section "${describeKey(key)}" in assumptions.`);
     }
   }

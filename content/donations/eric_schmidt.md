@@ -34,33 +34,6 @@ donations:
       The fund supports high-risk, high-reward technology in the natural
       sciences and engineering.
 
-  - date: 2014-01-01
-    recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
-    amount: 1_700_000_000
-    credit:
-      eric-schmidt: 1.0
-    source: 'https://www.insidephilanthropy.com/home/2022-3-31-risk-capital-in-action-a-deep-dive-into-eric-and-wendy-schmidts-giving'
-    notes: >
-      Inside Philanthropy reports that in 2014 Eric and Wendy Schmidt
-      established the $1.7 billion Eric and Wendy Schmidt Fund for Strategic
-      Innovation, a 501(c)(3) private foundation in Palo Alto. This entry treats
-      the reported $1.7B as their aggregated endowment of this foundation; the
-      exact transfer schedule is not public, so the date is normalized to
-      2014-01-01.
-
-  - date: 2014-02-24
-    recipient: new-digital-age-tech-for-good-grants
-    amount: 1_000_000
-    credit:
-      eric-schmidt: 1.0
-    source: 'https://techcrunch.com/2014/02/24/googles-eric-schmidt-will-give-1-million-in-tech-for-good-grants/'
-    notes: >
-      As part of promoting his book “The New Digital Age,” Eric Schmidt
-      announced on CBS that he would donate $1 million of his own money in
-      “tech-for-good” grants to organizations using technology to address
-      censorship, crime, disasters, and other human problems. This entry
-      aggregates that $1M pledge; individual grantee amounts were not disclosed.
-
   - date: 2015-02-19
     recipient: institute-for-advanced-study
     amount: 5_000_000
@@ -85,48 +58,6 @@ donations:
       machine learning and its connections to biology, computer vision, and
       other fields.
 
-  - date: 2017-10-12
-    recipient: schmidt-science-fellows-program
-    amount: 25_000_000
-    credit:
-      eric-schmidt: 1.0
-    source: 'https://schmidtsciencefellows.org/news/eric-and-wendy-schmidt-launch-the-schmidt-science-fellows-program-in-partnership-with-the-rhodes-trust/'
-    notes: >
-      Eric and Wendy Schmidt launched the Schmidt Science Fellows program in
-      partnership with the Rhodes Trust. Program materials describe an initial
-      $25 million commitment for the first three years, as part of a broader
-      $100 million effort to develop a new generation of interdisciplinary
-      scientific leaders; this entry records that initial $25M program funding.
-
-  - date: 2019-05-19
-    recipient: npr-collaborative-journalism-network
-    amount: 4_700_000
-    credit:
-      eric-schmidt: 1.0
-    source: 'https://www.npr.org/about-npr/857862475/-4-7-million-grant-from-eric-wendy-schmidt-to-npr-collaborative-journalism-netwo'
-    notes: >
-      NPR announced a $4.7 million grant from philanthropists Eric and Wendy
-      Schmidt to its Collaborative Journalism Network to create two regional
-      newsrooms (California and a Midwest hub). NPR’s own press release credits
-      the grant to Eric and Wendy Schmidt personally; this entry records that
-      amount as a direct philanthropic gift.
-
-  - date: 2019-11-13
-    recipient: schmidt-futures
-    amount: 1_000_000_000
-    credit:
-      eric-schmidt: 1.0
-    source: 'https://ericschmidt.com/eric-and-wendy-schmidt-announce-new-1-billion-philanthropic-commitment-to-identify-develop-and-support-global-talent-working-in-service-of-others/'
-    notes: >
-      On November 13, 2019, Eric and Wendy Schmidt announced a $1 billion
-      philanthropic commitment across Schmidt Futures and related entities to
-      identify, develop, and support global talent “working in service of
-      others,” including the Rise program for 15–17-year-olds. Chronicle of
-      Philanthropy and other outlets describe this as a pledge that roughly
-      doubles their prior lifetime giving. Treated here as an aggregate,
-      multi-year commitment to their own philanthropic vehicles rather than a
-      single one-time transfer.
-
   - date: 2020-12-03
     recipient: princeton-university-education
     amount: 5_000_000
@@ -138,21 +69,6 @@ donations:
       Eric Schmidt (Class of 1976), to endow the Eric and Wendy Schmidt
       Professor of Indigenous Studies, supporting interdisciplinary teaching and
       research on Indigenous communities worldwide.
-
-  - date: 2021-01-01
-    recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
-    amount: 358_500_000
-    credit:
-      eric-schmidt: 1.0
-    source: 'https://www.insidephilanthropy.com/home/2022-3-31-risk-capital-in-action-a-deep-dive-into-eric-and-wendy-schmidts-giving'
-    notes: >
-      Analysis of 2021 giving (citing the Chronicle’s Philanthropy 50) shows
-      that 94% of the Schmidts’ 2021 charitable contributions—$358.5 million—
-      flowed into the Eric and Wendy Schmidt Fund for Strategic Innovation, with
-      smaller amounts to Schmidt Ocean Institute and the Schmidt Family
-      Foundation. This entry records that $358.5M as an additional donation to
-      their own foundation; the exact transaction date is not public, so
-      2021-01-01 is used as an approximate year marker.
 
   - date: 2021-03-25
     recipient: broad-institute
@@ -166,69 +82,203 @@ donations:
       Eric and Wendy Schmidt. The center connects biology with machine learning
       to advance a new era of biological discovery.
 
-  - date: 2021-12-08
-    recipient: yale-university-ai
-    amount: 15_300_000
-    credit:
-      eric-schmidt: 1.0
-    source: 'https://jackson.yale.edu/news/schmidt-program/'
-    notes: >
-      Yale’s Jackson Institute for Global Affairs (now the Jackson School)
-      announced the Schmidt Program on Artificial Intelligence, Emerging
-      Technologies, and National Power, made possible by a $15.3 million gift
-      from the Schwab Charitable Fund “through the generosity of Eric and Wendy
-      Schmidt,” by recommendation of Schmidt Futures. This entry records the
-      $15.3M gift as a personal donation attributed to the Schmidts.
-
-  - date: 2022-03-29
-    recipient: uc-berkeley-environmental
-    amount: 12_600_000
-    credit:
-      eric-schmidt: 1.0
-    source: 'https://philanthropynewsdigest.org/news/uc-berkeley-receives-12.6-million-from-eric-and-wendy-schmidt'
-    notes: >
-      The University of California, Berkeley received a five-year, $12.6 million
-      commitment from alumni Eric ('82) and Wendy ('81) Schmidt to establish
-      the Eric and Wendy Schmidt Center for Data Science and Environment, which
-      applies data science to environmental challenges such as climate change
-      and biodiversity loss. Berkeley and PND both cite the $12.6M figure.
-
-  - date: 2024-07-10
-    recipient: npr-collaborative-journalism-network
-    amount: 5_500_000
-    credit:
-      eric-schmidt: 1.0
-    source: 'https://www.vpm.org/npr-news/npr-news/2024-07-10/5-5-million-grant-from-eric-and-wendy-schmidt-to-expand-npr-collaborative-journalism-network'
-    notes: >
-      NPR announced it had received a $5.5 million grant from philanthropists
-      Eric and Wendy Schmidt to expand its Collaborative Journalism Network,
-      funding a new Appalachia newsroom, strengthening the Mountain West News
-      Bureau, launching a visual journalism pilot in New England, and sustaining
-      the California and Midwest newsrooms. NPR describes this as a grant “from
-      Eric and Wendy Schmidt” and notes it follows their earlier $4.7M gift in
-      2020.
-
-  - date: 2022-12-31
+  - date: 2013-12-31
     recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
-    amount: 23_294_434
+    amount: 279_137_916
     credit:
       eric-schmidt: 1.0
     source: 'https://projects.propublica.org/nonprofits/organizations/463460261'
-    notes: 'Form 990-PF Part I line 1 (contributions/gifts/grants received) into the Schmidts'' own private foundation, FYE Dec 2022 — money personally transferred in. Same entry type as the existing 2014 and 2021 contributions to this recipient. Date set to fiscal-year-end; exact transfer date not public.'
+    notes: 'FY2013 Form 990-PF, Part I, line 1. Initial receipts attributed to Eric and Wendy Schmidt, with the date set to fiscal year-end. The next return shows no contributions in 2014. The later $1.7 billion description of the fund’s size is not an additional founding gift.'
 
-  - date: 2023-12-31
+  - date: 2017-12-20
     recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
-    amount: 233_657_535
+    amount: 122_224_661
     credit:
       eric-schmidt: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/463460261'
-    notes: 'Form 990-PF contributions received, FYE Dec 2023. Corroborated by ProPublica and Cause IQ.'
+    source: 'https://apps.irs.gov/pub/epostcard/cor/463460261_201712_990PF_2019021416095381.pdf'
+    notes: 'FY2017 Form 990-PF, Schedule B, Part II. Eric and Wendy Schmidt gave $44,242,481 in securities alongside $12,004,447 and $65,977,733 from Schmidt Investment LP Funds I and II on the same date.'
 
-  - date: 2024-12-31
+  - date: 2018-12-27
     recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
-    amount: 255_301_007
+    amount: 25_578_853
     credit:
       eric-schmidt: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/463460261'
-    notes: 'Form 990-PF contributions received, FYE Dec 2024 (62.8% of $406.8M total revenue). Note: Schmidt Sciences LLC is a subsidiary under this same EIN (46-3460261), so its grant payouts are already captured within these contributions-in figures.'
+    source: 'https://furp.org/filing/4856821'
+    notes: 'FY2018 Form 990-PF, Schedule B. Eric and Wendy Schmidt contributed $17,702,441 in securities. Includes an additional $7,876,412 in securities from Schmidt Investment LP Fund I, attributed to the household.'
+
+  - date: 2019-12-23
+    recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
+    amount: 106_896_093
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/4759578'
+    notes: 'FY2019 Form 990-PF, Schedule B. Eric and Wendy Schmidt contributed $91,912,231 in securities. Includes an additional $14,983,862 in securities from Schmidt Investment LP Fund I, attributed to the household.'
+
+  - date: 2020-07-02
+    recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
+    amount: 88_181_124
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/3794226'
+    notes: 'FY2020 Form 990-PF, Schedule B. Eric and Wendy Schmidt contributed $88,181,124 in securities.'
+
+  - date: 2020-07-13
+    recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
+    amount: 108_200_840
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/3794226'
+    notes: 'FY2020 Form 990-PF, Schedule B. Eric and Wendy Schmidt contributed $108,200,840 in securities.'
+
+  - date: 2020-07-23
+    recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
+    amount: 69_279_750
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/3794226'
+    notes: 'FY2020 Form 990-PF, Schedule B. Eric and Wendy Schmidt contributed $69,279,750 in securities.'
+
+  - date: 2020-12-28
+    recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
+    amount: 69_598_918
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/3794226'
+    notes: 'FY2020 Form 990-PF, Schedule B. Eric and Wendy Schmidt contributed $51,174,636 in securities. Includes an additional $18,424,282 in securities from Schmidt Investment LP Fund I, attributed to the household.'
+
+  - date: 2021-12-23
+    recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
+    amount: 358_463_607
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/3583760'
+    notes: 'FY2021 Form 990-PF, Schedule B. Eric and Wendy Schmidt contributed $309,221,636 in securities. Includes an additional $49,241,971 in securities from Schmidt Investment LP Fund I, attributed to the household.'
+
+  - date: 2022-12-27
+    recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
+    amount: 15_044_434
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/2571462'
+    notes: 'FY2022 Form 990-PF, Schedule B. Eric and Wendy Schmidt contributed $9,025,954 in securities. Includes an additional $6,018,480 in securities from Schmidt Investment LP Fund I, attributed to the household.'
+
+  - date: 2023-12-21
+    recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
+    amount: 230_036_388
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/1818334'
+    notes: 'FY2023 Form 990-PF, Schedule B. Eric and Wendy Schmidt contributed $205,151,515 in securities. Includes an additional $24,884,873 in securities from Schmidt Investment LP Fund I, attributed to the household. Excludes the $318,750 separately credited to Reid Hoffman and all other contributors.'
+
+  - date: 2024-01-30
+    recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
+    amount: 249_054_264
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/596164'
+    notes: 'FY2024 Form 990-PF, Schedule B. Eric and Wendy Schmidt contributed $191,722,318 in securities. Includes an additional $57,331,946 in securities from Schmidt Investment LP Fund I, attributed to the household.'
+
+  - date: 2025-12-05
+    recipient: eric-and-wendy-schmidt-fund-for-strategic-innovation
+    amount: 611_523_495
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/8290291'
+    notes: 'FY2025 Form 990-PF, Schedule B. Eric and Wendy Schmidt contributed $611,523,495 in securities. Excludes $2,083,500 from other sources.'
+
+  - date: 2019-01-02
+    recipient: schmidt-family-foundation
+    amount: 174_552_995
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/4591382'
+    notes: 'FY2019 Form 990-PF, Schedule B. Securities from Schmidt Investments LP Fund 2, attributed to the household.'
+
+  - date: 2019-09-01
+    recipient: schmidt-family-foundation
+    amount: 259_232
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/4591382'
+    notes: 'FY2019 Form 990-PF, Schedule B. Furniture and fixtures from the Schmidt Family Living Trust.'
+
+  - date: 2019-12-31
+    recipient: schmidt-family-foundation
+    amount: 6_000_000
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/4591382'
+    notes: 'FY2019 Form 990-PF, Schedule B. The cash balance of Schmidt Investments LP Fund 2’s $180,552,995 contribution after subtracting $174,552,995 in securities. Attributed to the household and dated at fiscal year-end because the cash transfer date is unknown.'
+
+  - date: 2020-01-06
+    recipient: schmidt-family-foundation
+    amount: 82_335_627
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/4027599'
+    notes: 'FY2020 Form 990-PF, Schedule B. Securities from Schmidt Investments LP Fund 2, attributed to the household.'
+
+  - date: 2020-12-31
+    recipient: schmidt-family-foundation
+    amount: 103_406
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/4027599'
+    notes: 'FY2020 Form 990-PF, Schedule B. Furniture and fixtures from the Schmidt Family Living Trust.'
+
+  - date: 2020-12-31
+    recipient: schmidt-family-foundation
+    amount: 2_000_000
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/4027599'
+    notes: 'FY2020 Form 990-PF, Schedule B. The cash balance of Schmidt Investments LP Fund 2’s $84,335,627 contribution after subtracting $82,335,627 in securities. Attributed to the household and dated at fiscal year-end because the cash transfer date is unknown.'
+
+  - date: 2021-12-23
+    recipient: schmidt-family-foundation
+    amount: 2_313_658
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/3497794'
+    notes: 'FY2021 Form 990-PF, Schedule B. Securities from Schmidt Investments LP Fund 2, attributed to the household.'
+
+  - date: 2022-12-27
+    recipient: schmidt-family-foundation
+    amount: 5_218_957
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/2573267'
+    notes: 'FY2022 Form 990-PF, Schedule B. Securities from Eric and Wendy Schmidt ($5,015,988) and Schmidt Investments LP Fund 2 ($202,969). Excludes Oceankind and Builders Bridge.'
+
+  - date: 2023-12-21
+    recipient: schmidt-family-foundation
+    amount: 1_265_333
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/1925455'
+    notes: 'FY2023 Form 990-PF, Schedule B. Securities from Schmidt Investments LP Fund 2, attributed to the household.'
+
+  - date: 2024-12-12
+    recipient: schmidt-family-foundation
+    amount: 971_100
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/676502'
+    notes: 'FY2024 Form 990-PF, Schedule B. Securities from Schmidt Investments LP Fund 2, attributed to the household.'
+
+  - date: 2025-12-23
+    recipient: schmidt-family-foundation
+    amount: 925_969
+    credit:
+      eric-schmidt: 1.0
+    source: 'https://furp.org/filing/8290642'
+    notes: 'FY2025 Form 990-PF, Schedule B. Securities from Schmidt Investments LP Fund 2, attributed to the household.'
 ---
+
+# Internal Notes
+
+[Google’s ownership disclosures](https://www.sec.gov/Archives/edgar/data/1288776/000130817914000114/lgoogle2014_def14a.htm) identify Schmidt Investments LP, Fund 2 and the Schmidt Family Living Trust in Eric Schmidt’s holdings. We attribute similarly named Fund I and Fund II gifts in Schedule B to the same household.
+
+The 2019 billion-dollar talent announcement and the Science Fellows budget overlap actual foundation activity. See the [2021 Rhodes Trust grants](https://furp.org/org/463460261/grants/2021). The [Yale grant](https://jackson.yale.edu/news/schmidt-program/) came from Schwab Charitable. The Berkeley five-year commitment and New Digital Age pledge lack verified independent funding dates.
+
+The Schmidt Family Foundation paid NPR $1,117,796 in [2020](https://furp.org/filing/4027599), $1,932,150 in [2021](https://furp.org/filing/3497794) and $1,650,054 in [2022](https://furp.org/filing/2573267), exactly matching the [announced $4.7 million grant](https://www.knkx.org/2020-05-19/4-7-million-gift-to-propel-public-radio-coverage-in-midwest-california). Its [2024](https://furp.org/filing/676502) and [2025](https://furp.org/filing/8290642) payments of $1,833,334 and $1,833,333 match the first two installments of the [next $5.5 million grant](https://www.vpm.org/npr-news/npr-news/2024-07-10/5-5-million-grant-from-eric-and-wendy-schmidt-to-expand-npr-collaborative-journalism-network). Neither announcement establishes a separate personal transfer.

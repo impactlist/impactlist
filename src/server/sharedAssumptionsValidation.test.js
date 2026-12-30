@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_ASSUMPTIONS_BYTES, MAX_DESCRIPTION_LENGTH } from './sharedAssumptionsConfig.js';
 import { serverDefaultAssumptions } from './sharedAssumptionsNormalization.js';
-import { validateCreatePayload, validateReference } from './sharedAssumptionsValidation.js';
+import { validateCreatePayload, validateReference, validateStoredAssumptions } from './sharedAssumptionsValidation.js';
 import { SharedAssumptionsError } from './sharedAssumptionsErrors.js';
 
 const defaults = serverDefaultAssumptions;
@@ -16,6 +16,18 @@ const buildValidPayload = () => ({
 });
 
 describe('sharedAssumptionsValidation', () => {
+  it('allows historically valid overrides only on stored reads and validates even the retired fields', () => {
+    const effect = { effectId: 'standard', disabled: true };
+    const assumptions = {
+      globalParameters: { timeLimit: 135 },
+      recipients: { 'university-of-toronto': { categories: { education: { effects: [effect] } } } },
+    };
+    expect(() => validateStoredAssumptions(assumptions)).not.toThrow();
+    expect(() => validateCreatePayload({ assumptions })).toThrow(/unknown recipient/);
+    effect.disabled = 'yes';
+    expect(() => validateStoredAssumptions(assumptions)).toThrow(/boolean/);
+  });
+
   it('accepts valid payload and normalizes slug/name', () => {
     const result = validateCreatePayload({
       ...buildValidPayload(),

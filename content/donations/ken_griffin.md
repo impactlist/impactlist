@@ -6,9 +6,8 @@ donations:
   # The Kenneth C. Griffin Charitable Fund / Griffin Catalyst grant stream is
   # opaque: inflows into the donor-advised fund or equivalent vehicle are not
   # publicly observable. Its public downstream grants are therefore collapsed
-  # into one aggregate floor row dated to the latest documented grant in the
-  # converted set. Those downstream grants are used only to classify the vehicle
-  # recipient's category split.
+  # into one aggregate estimate. See the recipient file for the source list
+  # and allocation across causes.
   #
   # The older Kenneth and Anne Griffin Foundation is handled as a vehicle, too:
   # known 2013 contributions received are recorded as a foundation inflow, and
@@ -84,11 +83,11 @@ donations:
     notes: 'FY2013 contributions received per Form 990-PF / ProPublica Nonprofit Explorer. Kenneth C. Griffin and Anne D. Griffin are listed as co-presidents; credited fully to Ken under the donor-file joint-era policy because Anne Dias Griffin does not have a donor file here. Downstream 2013 foundation grants are not itemized.'
 
   # --- Opaque Kenneth C. Griffin Charitable Fund / Griffin Catalyst aggregate ---
-  - date: 2026-02-19
+  - date: 2021-01-01
     recipient: kenneth-c-griffin-charitable-fund
-    amount: 1_002_250_000
+    amount: 1_072_750_000
     credit:
       ken-griffin: 1.0
-    source: 'https://www.businessinsider.com/ken-griffin-catalyst-citadel-philantrophy-politics-2025-8'
-    notes: 'Aggregate record-money-once row for opaque Kenneth C. Griffin Charitable Fund / Griffin Catalyst grantmaking through the latest documented converted grant. Inflows into the DAF or equivalent vehicle are unobservable, so the amount is a conservative floor constructed by summing 55 source-backed public downstream grants that were previously itemized here. Those downstream grants are no longer donor rows. This aggregate excludes the direct Harvard, Art Institute, Fourth Presbyterian, and MSK rows above; excludes the separate Kenneth and Anne Griffin Foundation vehicle rows; and drops the prior speculative $50M Northwestern Lake Forest estimate because the amount is undisclosed. The converted portfolio included major public grants such as UChicago Economics $125M, Museum of Science and Industry $125M, the June 2022 Chicago departure slate $130M, Baptist Health $50M, Sylvester Comprehensive Cancer Center $50M, and Success Academy Florida $50M; see the recipient file for the category split.'
+    source: 'https://www.griffincatalyst.org/newsroom/'
+    notes: 'Estimated cumulative funding of Griffin’s charitable fund, based on named gifts because deposits are private. The original 55 reported gifts totaled $1,002,250,000 through February 2026. Five additional gifts through November 2026 total $70.5 million, including $37.5 million for Baptist Health projects, $26 million for the Theodore Roosevelt Presidential Library, $5 million for the Carnegie Museum of Natural History and $2 million for Breakthrough Miami. The date approximates the midpoint of the main giving period (2015–2026). Excludes the separate personal and joint gifts above and the $3 billion Carnegie Mellon commitment. Dates and amounts of actual deposits are unknown.'
 ---

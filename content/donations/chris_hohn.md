@@ -19,13 +19,77 @@ donations:
     notes: '£2.4 million donation to buy about 100 SAMBA II COVID-19 testing machines for hospital deployment; converted at roughly $1.24/£ on the announcement date.'
 
   # TCI Fund Management annual charitable donations after the historical aggregate.
-  - date: 2023-02-28
-    recipient: various-hohn-funded-uk-charities
-    amount: 84_000_000
+  - date: 2020-06-01
+    recipient: childrens-investment-fund-foundation
+    amount: 60_615_248
     credit:
       chris-hohn: 1.0
-    source: 'https://www.fnlondon.com/articles/hedge-fund-boss-sir-chris-hohns-pay-drops-to-53m-c0744a21'
-    notes: 'Financial News, citing TCI Fund Management accounts, reports that TCI charitable donations rose from $84 million in the year ended 28 February 2023 to $427 million in the period ended 31 March 2024. I did not find a recipient split for the 2023 total, so this is recorded as an aggregate.'
+    source: 'https://ciff.org/wp-content/uploads/2020/07/Annual-Report-2019-CIFF.pdf#page=48'
+    notes: 'CIFF records this unrestricted transfer from Hohn’s TCI Fund Management after the 2019 reporting period. Included in TCI’s $71,978,525 total for the year ended February 2021.'
+
+  - date: 2021-02-28
+    recipient: childrens-investment-fund-foundation
+    amount: 11_363_277
+    credit:
+      chris-hohn: 1.0
+    source: 'https://find-and-update.company-information.service.gov.uk/company/08898250/filing-history/MzMyMjA2MzE3NWFkaXF6a2N4/document#page=11'
+    notes: 'TCI Fund Management directors’ report for FY2021. CIFF balance after deducting the June 1, 2020 transfer from $71,978,525. Fiscal year-end used because transfer dates are unspecified.'
+
+  - date: 2021-02-28
+    recipient: ch-foundation-uk
+    amount: 11_900_000
+    credit:
+      chris-hohn: 1.0
+    source: 'https://find-and-update.company-information.service.gov.uk/company/08898250/filing-history/MzMyMjA2MzE3NWFkaXF6a2N4/document#page=11'
+    notes: 'TCI Fund Management directors’ report for FY2021. Donations to The CH Foundation (UK). Fiscal year-end used because transfer dates are unspecified.'
+
+  - date: 2022-02-28
+    recipient: childrens-investment-fund-foundation
+    amount: 1_556_163
+    credit:
+      chris-hohn: 1.0
+    source: 'https://find-and-update.company-information.service.gov.uk/company/08898250/filing-history/MzQwMjI0NzUwNGFkaXF6a2N4/document#page=11'
+    notes: 'TCI Fund Management directors’ report for FY2023, comparative for FY2022. Donations to CIFF. Fiscal year-end used because transfer dates are unspecified.'
+
+  - date: 2022-02-28
+    recipient: ch-foundation-uk
+    amount: 23_500_000
+    credit:
+      chris-hohn: 1.0
+    source: 'https://find-and-update.company-information.service.gov.uk/company/08898250/filing-history/MzQwMjI0NzUwNGFkaXF6a2N4/document#page=11'
+    notes: 'TCI Fund Management directors’ report for FY2023, comparative for FY2022. Donations to The CH Foundation (UK). Fiscal year-end used because transfer dates are unspecified.'
+
+  - date: 2022-02-28
+    recipient: various-hohn-funded-uk-charities
+    amount: 200_000
+    credit:
+      chris-hohn: 1.0
+    source: 'https://find-and-update.company-information.service.gov.uk/company/08898250/filing-history/MzQwMjI0NzUwNGFkaXF6a2N4/document#page=11'
+    notes: 'TCI Fund Management directors’ report for FY2023, comparative for FY2022. Unidentified charities. Residual of $25,256,163 after deducting $1,556,163 to CIFF and $23,500,000 to The CH Foundation. Fiscal year-end used because transfer dates are unspecified.'
+
+  - date: 2023-02-28
+    recipient: childrens-investment-fund-foundation
+    amount: 26_060_218
+    credit:
+      chris-hohn: 1.0
+    source: 'https://find-and-update.company-information.service.gov.uk/company/08898250/filing-history/MzQwMjI0NzUwNGFkaXF6a2N4/document#page=11'
+    notes: 'TCI Fund Management directors’ report for FY2023. Donations to CIFF. Fiscal year-end used because transfer dates are unspecified.'
+
+  - date: 2023-02-28
+    recipient: ch-foundation-uk
+    amount: 52_500_000
+    credit:
+      chris-hohn: 1.0
+    source: 'https://find-and-update.company-information.service.gov.uk/company/08898250/filing-history/MzQwMjI0NzUwNGFkaXF6a2N4/document#page=11'
+    notes: 'TCI Fund Management directors’ report for FY2023. Donations to The CH Foundation (UK). Fiscal year-end used because transfer dates are unspecified.'
+
+  - date: 2023-02-28
+    recipient: various-hohn-funded-uk-charities
+    amount: 5_492_291
+    credit:
+      chris-hohn: 1.0
+    source: 'https://find-and-update.company-information.service.gov.uk/company/08898250/filing-history/MzQwMjI0NzUwNGFkaXF6a2N4/document#page=11'
+    notes: 'TCI Fund Management directors’ report for FY2023. Unidentified charities. Residual of $84,052,509 after deducting $26,060,218 to CIFF and $52,500,000 to The CH Foundation. Fiscal year-end used because transfer dates are unspecified.'
 
   - date: 2024-03-31
     recipient: childrens-investment-fund-foundation

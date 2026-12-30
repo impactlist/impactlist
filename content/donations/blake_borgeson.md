@@ -96,6 +96,14 @@ donations:
     source: 'https://projects.propublica.org/nonprofits/organizations/110303001/202521349349310887/full'
     notes: 'Conservative floor for Borgeson''s earlier, unobservable contribution to a Fidelity Charitable DAF. Fidelity''s FY2024 filing reports a $4,038,107 grant to Good Forever; Good Forever recognized it in 2023 and attributed the combined DAF funding to Borgeson. The original inflow date is unavailable, so this uses the midpoint of the known July–December 2023 grant window. The recipient represents Borgeson''s DAF portfolio and uses Good Forever''s category split; the downstream transfer is not counted again.'
 
+  - date: 2024-10-01
+    recipient: blake-borgeson-dafs
+    amount: 6_838_219
+    credit:
+      blake-borgeson: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/873744128/202523219349106922/full'
+    notes: 'Good Forever’s Schedule B attributes this amount to Borgeson. Fidelity Charitable’s FY2025 Schedule I reports exactly the same grant to Good Forever (https://funders.opengrants.io/recipients/873744128). Used once as an estimate of the earlier contribution to a Fidelity donor-advised fund. The date is the midpoint of the July–December 2024 overlap of the two returns. The original transfer may be earlier.'
+
   - date: 2024-11-14
     recipient: autostructures-ai-safety-workshop
     amount: 3_000
@@ -120,14 +128,6 @@ donations:
     source: 'https://www.lesswrong.com/leaderboard'
     notes: 'LessWrong''s current leaderboard reports a cumulative $150,000. The exact transfer date is unavailable; this uses the midpoint of Lightcone''s November 30, 2024–January 19, 2025 fundraiser, and the amount was already present in the earliest archived leaderboard on May 30, 2025. Timing source: https://www.lesswrong.com/posts/5n2ZQcbc7r4R8mvqc/the-lightcone-is-nothing-without-its-people'
 
-  - date: 2024-12-31
-    recipient: good-forever-foundation
-    amount: 6_838_219
-    credit:
-      blake-borgeson: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/873744128/202523219349106922/full'
-    notes: 'Good Forever''s 2024 Schedule B identifies Borgeson as the contributor of $6,838,219. The filing does not report an exact transfer date, so the year-end date is approximate.'
-
   - date: 2025-01-03
     recipient: live-governance
     amount: 2_980
@@ -135,4 +135,12 @@ donations:
       blake-borgeson: 1.0
     source: 'https://manifund.org/projects/live-governance'
     notes: 'Manifund''s transaction data identifies the $2,980 gift as coming from the Blake Borgeson profile at 2025-01-03T02:00:38Z. The project''s separate $20 transaction came from Orpheus Lummis; the Comments-tab ordering can make the two gifts look reversed.'
+
+  - date: 2025-02-13
+    recipient: good-forever-foundation
+    amount: 10_034_909
+    credit:
+      blake-borgeson: 1.0
+    source: 'https://furp.org/filing/8283522'
+    notes: 'Good Forever’s 2025 Schedule B identifies Borgeson as the donor of 104.04998816 BTC. Amount is the reported fair market value on receipt. The February 19 sale proceeds are a subsequent transaction by the foundation.'
 ---

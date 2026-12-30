@@ -54,15 +54,16 @@ export const imageCredits = [
     license: 'CC BY-SA 2.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
   },
-  {
-    donorId: 'barbara-picower',
-    name: 'Barbara Picower',
-    sourceName: 'FLUX.2 [dev]',
-    sourceUrl: 'https://huggingface.co/black-forest-labs/FLUX.2-dev',
-    license: 'AI-generated (FLUX.2 [dev]) — no copyright claimed',
-    licenseUrl: 'https://huggingface.co/black-forest-labs/FLUX.2-dev',
-    notes: 'Synthetic likeness, not a photograph — no freely licensed photo of Barbara Picower exists.',
-  },
+  // Archived pending evidence of personal giving separate from the estate.
+  // {
+  //   donorId: 'barbara-picower',
+  //   name: 'Barbara Picower',
+  //   sourceName: 'FLUX.2 [dev]',
+  //   sourceUrl: 'https://huggingface.co/black-forest-labs/FLUX.2-dev',
+  //   license: 'AI-generated (FLUX.2 [dev]) — no copyright claimed',
+  //   licenseUrl: 'https://huggingface.co/black-forest-labs/FLUX.2-dev',
+  //   notes: 'Synthetic likeness, not a photograph — no freely licensed photo of Barbara Picower exists.',
+  // },
   {
     donorId: 'ben-hoskin',
     name: 'Ben Hoskin',

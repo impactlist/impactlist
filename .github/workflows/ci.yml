@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
 
       - uses: actions/setup-node@v7
         with:
@@ -21,6 +23,15 @@ jobs:
 
       - name: Generate data from markdown
         run: npm run generate-data
+
+      - name: Check saved recipient and category coverage
+        run: |
+          if git cat-file -e HEAD^:src/data/recipientHistory.json 2>/dev/null; then
+            git show HEAD^:src/data/recipientHistory.json > "$RUNNER_TEMP/previous-recipients.json"
+            node scripts/update-recipient-history.js --check "$RUNNER_TEMP/previous-recipients.json"
+          else
+            node scripts/update-recipient-history.js --check
+          fi
 
       - name: Lint
         run: npm run lint

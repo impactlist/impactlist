@@ -143,12 +143,13 @@ const SpecificDonationModal = ({ isOpen, onClose, onSave, editingDonation = null
       if (editingDonation.isCustomRecipient) {
         setIsExistingRecipient(false);
         setCustomRecipientName(editingDonation.recipientName);
-        setSelectedCategory(editingDonation.categoryId);
+        const hasCategory = allCategories.some(({ id }) => id === editingDonation.categoryId);
+        setSelectedCategory(hasCategory ? editingDonation.categoryId : '');
         const editingYear = parseCalculatorDonationYear(editingDonation.date) ?? getCurrentYear();
         if (editingDonation.customCostPerLife !== undefined && editingDonation.customCostPerLife !== null) {
           setCustomCostPerLife(editingDonation.customCostPerLife.toString());
           setHasEditedCustomCostPerLife(true);
-        } else if (editingDonation.multiplier) {
+        } else if (hasCategory && editingDonation.multiplier) {
           const baseCostPerLife = getCostPerLifeFromCombined(
             combinedAssumptions,
             editingDonation.categoryId,
@@ -159,15 +160,16 @@ const SpecificDonationModal = ({ isOpen, onClose, onSave, editingDonation = null
             Number.isFinite(derivedCostPerLife) ? String(Number(derivedCostPerLife.toPrecision(6))) : ''
           );
           setHasEditedCustomCostPerLife(true);
-        } else if (editingDonation.categoryId) {
+        } else if (hasCategory) {
           setCustomCostPerLife(getDefaultCustomCostPerLife(editingDonation.categoryId, editingYear));
           setHasEditedCustomCostPerLife(false);
         }
       } else {
         setIsExistingRecipient(true);
-        const recipient = allRecipients.find((r) => r.name === editingDonation.recipientName);
+        const recipient = allRecipients.find((r) => r.id === editingDonation.recipientId);
         setSelectedRecipient(recipient || null);
         setSearchTerm(recipient?.name || '');
+        if (!recipient) setCustomRecipientName(editingDonation.recipientName);
       }
     } else {
       // Reset form when opening for a new donation
@@ -176,7 +178,7 @@ const SpecificDonationModal = ({ isOpen, onClose, onSave, editingDonation = null
 
     // Always hide dropdown when initializing
     setShowDropdown(false);
-  }, [allRecipients, combinedAssumptions, editingDonation, getDefaultCustomCostPerLife, isOpen]);
+  }, [allCategories, allRecipients, combinedAssumptions, editingDonation, getDefaultCustomCostPerLife, isOpen]);
 
   // Reset highlighted index when filtered results change
   useEffect(() => {
@@ -355,8 +357,9 @@ const SpecificDonationModal = ({ isOpen, onClose, onSave, editingDonation = null
       isCustomRecipient: !isExistingRecipient,
     };
 
-    // Add category and effectiveness data for custom recipients
-    if (!isExistingRecipient) {
+    if (isExistingRecipient) {
+      donationData.recipientId = selectedRecipient.id;
+    } else {
       donationData.categoryId = selectedCategory;
       donationData.customCostPerLife = parseCustomCostPerLife(customCostPerLife);
     }
@@ -445,6 +448,12 @@ const SpecificDonationModal = ({ isOpen, onClose, onSave, editingDonation = null
           onClose={onClose}
         />
 
+        {editingDonation?.costPerLife === null && (
+          <p className="mb-4 text-sm text-muted">
+            The saved recipient or cause for {editingDonation.recipientName} is unavailable. Choose a replacement or
+            enter a custom recipient.
+          </p>
+        )}
         <div className="mb-6">
           <div className="mb-4 flex gap-4">
             <button
@@ -508,7 +517,7 @@ const SpecificDonationModal = ({ isOpen, onClose, onSave, editingDonation = null
                     >
                       {filteredRecipients.map((recipient, index) => (
                         <div
-                          key={recipient.name}
+                          key={recipient.id}
                           role="option"
                           aria-selected={index === highlightedIndex}
                           onClick={() => handleSelectRecipient(recipient)}

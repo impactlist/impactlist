@@ -185,6 +185,32 @@ categories:
 
 Note: Some recipients can have negative cost per life values (in `ai-capabilities` category), meaning donations to them may increase existential risk.
 
+### Foundation allocations
+
+Count deposits once. Apply historical percentages to undeployed assets only when recurring programs, a continuing mandate or similarly strong evidence support the allocation. Several installments of one project do not establish a continuing program. Use a fixed `amount` for a documented project and assign unallocated funds to `other` with `fraction: remainder`. Explain the evidence, the period covered, the source of the denominator and any inference in the recipient file. Revisit highly influential categories even when their dollar share is small.
+
+Check the stated use of each grant against the cause page’s inclusion and exclusion criteria. Emergency outbreak response belongs in Disaster Relief. The Pandemics estimate requires evidence of work that reduces catastrophic risk. Animal Welfare assumes scalable farm-animal interventions and excludes zoos and routine veterinary care. A grant for a multidisciplinary computing building needs separate evidence to assign any specific share to AGI Development. For a mixed use with no suitable estimate, explain the uncertainty and use Other until a better estimate is available.
+
+Use the cause default for a foundation’s allocation unless **the entire allocation for that cause went to one organization with its own estimate**. In that case, copy the organization’s cost into the fund’s recipient override and cite the grant in the write-up. For example, the Musk Foundation’s AI risk allocation went entirely to the Future of Life Institute. Its education funding went to several organizations, so it follows the Education default.
+
+```yaml
+categories:
+  - id: ai-risk
+    amount: 4_000_000
+    effects:
+      - effectId: population
+        overrides:
+          costPerMicroprobability: 2_400_000
+  - id: education
+    fraction: 0.5
+  - id: other
+    fraction: remainder
+```
+
+The generator divides fixed amounts by all credited contributions to the fund, including lifetime records of historical donors. It assigns each donor and transfer date a proportional share. Grant schedules inform how the money is used and never create additional donation rows. The annual impact calculation still uses the donor’s transfer year. For a sample larger than the tracked principal, document the attributable share and cap it at the observed grant.
+
+A copied cost stays fixed when a reader edits the cause or the grantee. Readers can edit the foundation’s cost separately. Recheck [copied costs](../docs/FoundationAudit-2026-12-30.md#foundation-costs) when the grant mix or grantee estimate changes. Recipients with their own estimates retain their pages and remain editable in the calculator without a direct gift.
+
 ### Donations
 
 Each file in the donations directory (typically named after a donor, like `bill_gates.md`) contains multiple donation events:
@@ -227,6 +253,23 @@ donations:
 ---
 ```
 
+### Evidence for donor credit
+
+Count each gift once, when the donor transfers assets to charity. Use later grants from a foundation or donor-advised fund to estimate its category mix. Do not count those grants again as personal gifts.
+
+An institution’s contribution revenue alone cannot establish who gave the money. Check contributor schedules, gift filings, donor records or recipient confirmations for evidence linking the amount to the donor. Before attributing an annual balance, reconcile itemized transfers, grants from other charities, estate gifts and pledges recorded as receivables. When the contributor remains unclear, leave the balance out of the total and record the evidence needed to revisit it in a YAML comment.
+
+For a household estimate, identify the evidence for both the giver and the amount in `notes`. A foundation’s name, a board seat or another year’s Schedule B alone cannot establish either for the year under review. Apply the same rule to small receipts.
+
+- Prefer the relevant year’s Schedule B or equivalent records. Use Part I to identify each contributor and Part II to date and value noncash gifts. Count the same gift only once. The [IRS bulk XML archives](https://www.irs.gov/charities-non-profits/form-990-series-downloads) may contain contributor schedules omitted from a filing summary. Search by the year the return was filed.
+- When the evidence identifies one spouse as the legal donor, explain any shared credit. For example, the [Marcus Foundation](https://marcusfoundation.org/about-the-marcus-foundation/) attributes lifetime giving to both founders. We estimate Billi’s share at half of their lifetime gifts and exclude Bernard’s estate. Other relatives’ gifts need their own attribution.
+- If independent reporting links a cumulative amount to a household, annual receipts can estimate its timing within the covered period. Label the estimate and deduct gross receipts when computing the unitemized balance so that excluded gifts cannot reappear in it. A later year requires fresh evidence.
+- When a household’s private fund deposits are unobservable, a documented distribution for a project independently linked to that household can estimate an earlier deposit. State what links the project to the donor, the uncertainty about ownership and how overlap was removed. Never use an identified transfer between charities to increase credit for deposits already counted.
+
+Use the transaction date when known. For annual totals, explain what the date represents in `notes`. When a dated gift can be identified within a total, deduct its value from the aggregate before adding the separate entry.
+
+### Entry validation
+
 Rules for donation entries (the data generation script enforces all of these and fails the build on violations):
 
 - **Every donation event must be recorded exactly once across all files.** The `credit` map — not the file the donation lives in — determines who gets credit, so never copy a donation into a second donor's file. The build fails on exact duplicates (same recipient, date, amount, credit, and notes), and also when two entries match on recipient, date, and amount but disagree on credit — that usually means the same event was recorded once per donor and must be merged into a single entry whose `credit` map covers all donors. If two genuinely separate donations happen to look identical, give each a distinct `notes` field explaining the difference.
@@ -235,6 +278,10 @@ Rules for donation entries (the data generation script enforces all of these and
 - `amount` must be a positive number.
 - `credit` is required and its values must sum to 1 (how 100% of the donation is attributed across donors).
 - The only allowed fields are `date`, `recipient`, `amount`, `credit`, `source`, and `notes`.
+
+## Historical donor profiles
+
+For a deceased donor, add `deathDate: YYYY-MM-DD` to the donor file and keep the profile, lifetime ledger, portrait and credit in their usual locations. Check the biography and remove estate gifts. The historical profile uses current assumptions, stays out of rankings and does not contribute to live donation aggregates. Check dates against the donor’s lifetime, including approximate dates.
 
 ## Excluding a donor
 
@@ -249,11 +296,15 @@ deleting anything:
    build, so renaming there does NOT exclude a file from deployment.
 4. Comment out their entry in `src/data/imageCredits.js`.
 
-Recipients that only they donated to drop out of the generated data automatically (the
-generator emits only donation-receiving recipients) — leave those recipient files alone.
+Leave recipient files in place. The generator retains recipients with a direct gift,
+a historical gift or a specific effectiveness estimate.
 Put a YAML `#` comment at the top of the excluded donor file listing the restore steps
 (see `sam_bankman_fried.md.excluded` for the pattern). `src/data/excludedContent.test.js`
 asserts that excluded donors stay out of the generated data.
+
+## Saved settings and retired links
+
+Run `npm run generate-data && node scripts/update-recipient-history.js` after adding or renaming recipients or changing their causes. Include the updated `src/data/recipientHistory.json` in the change. This catalog retains all published names and category associations. Keep old IDs and names reserved. The local test suite checks coverage. CI also rejects removal of previously recorded history. Removing a recipient from the live data automatically makes the old ID recognizable for saved settings, calculator entries and old links. Restore the same ID if the organization returns.
 
 ## Markdown Content
 

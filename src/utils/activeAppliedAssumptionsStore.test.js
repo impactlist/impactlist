@@ -29,24 +29,29 @@ describe('activeAppliedAssumptionsStore', () => {
     localStorage.setItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY, JSON.stringify({ source: 'local' }));
     sessionStorage.setItem(SESSION_APPLIED_ASSUMPTIONS_KEY, JSON.stringify({ source: 'session' }));
 
-    expect(loadActiveAppliedAssumptions(parseAsAppliedAssumptions)).toEqual({ source: 'local' });
+    expect(loadActiveAppliedAssumptions(parseAsAppliedAssumptions)).toEqual({
+      value: { source: 'local' },
+      problem: null,
+    });
   });
 
   it('loads the session value when no browser-wide value exists', () => {
     sessionStorage.setItem(SESSION_APPLIED_ASSUMPTIONS_KEY, JSON.stringify({ source: 'session' }));
 
-    expect(loadActiveAppliedAssumptions(parseAsAppliedAssumptions)).toEqual({ source: 'session' });
+    expect(loadActiveAppliedAssumptions(parseAsAppliedAssumptions).value).toEqual({ source: 'session' });
   });
 
-  it('discards an invalid browser-wide value and recovers from the session mirror', () => {
+  it('reports an invalid browser-wide value and recovers from the session mirror', () => {
     localStorage.setItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY, JSON.stringify({ invalid: true }));
     sessionStorage.setItem(SESSION_APPLIED_ASSUMPTIONS_KEY, JSON.stringify({ source: 'session' }));
     vi.spyOn(console, 'error').mockImplementation(() => {});
 
-    expect(loadActiveAppliedAssumptions(parseAsAppliedAssumptions)).toEqual({ source: 'session' });
-    expect(localStorage.getItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY)).toBeNull();
+    expect(loadActiveAppliedAssumptions(parseAsAppliedAssumptions)).toEqual({
+      value: { source: 'session' },
+      problem: 'invalid',
+    });
     expect(console.error).toHaveBeenCalledWith(
-      'Discarding corrupted applied assumptions from localStorage',
+      'Could not load applied assumptions from localStorage',
       expect.any(Error)
     );
   });
@@ -55,7 +60,7 @@ describe('activeAppliedAssumptionsStore', () => {
     localStorage.setItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY, JSON.stringify({ useDefaults: true }));
     sessionStorage.setItem(SESSION_APPLIED_ASSUMPTIONS_KEY, JSON.stringify({ source: 'stale-session' }));
 
-    expect(loadActiveAppliedAssumptions(parseAsAppliedAssumptions)).toBeNull();
+    expect(loadActiveAppliedAssumptions(parseAsAppliedAssumptions).value).toBeNull();
   });
 
   it('writes both copies and leaves a durable tombstone when explicitly cleared', () => {
@@ -92,7 +97,7 @@ describe('activeAppliedAssumptionsStore', () => {
     // durable tombstone must win instead of migrating that tab's old value.
     sessionStorage.setItem(SESSION_APPLIED_ASSUMPTIONS_KEY, JSON.stringify(staleAssumptions));
 
-    expect(loadActiveAppliedAssumptions(parseAsAppliedAssumptions)).toBeNull();
+    expect(loadActiveAppliedAssumptions(parseAsAppliedAssumptions).value).toBeNull();
     expect(localStorage.getItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY)).toBe('null');
   });
 

@@ -1,11 +1,11 @@
 // Helper functions for donation and impact calculations
-import { donorsById, recipientsById, donations } from '../data/generatedData';
+import { donorsById, historicalDonorsById, recipientsById, donations } from '../data/generatedData';
 import { normalizeFormattedDecimalInput } from './numberParsing';
 
 // Helper to get donor by ID
 export const getDonorById = (donorId) => {
-  if (!donorId || !Object.hasOwn(donorsById, donorId)) return null;
-  return donorsById[donorId];
+  if (Object.hasOwn(donorsById, donorId)) return donorsById[donorId];
+  return Object.hasOwn(historicalDonorsById, donorId) ? historicalDonorsById[donorId] : null;
 };
 
 // Helper to get all donors as an array
@@ -115,6 +115,7 @@ export const getCategoryBreakdown = (combinedAssumptions, recipientId) => {
 
 // Helper to get donations for a specific donor
 export const getDonationsForDonor = (donorId) => {
+  if (Object.hasOwn(historicalDonorsById, donorId)) return historicalDonorsById[donorId].donations;
   if (!Object.hasOwn(donorsById, donorId)) {
     throw new Error(`Invalid donor ID: ${donorId}. This donor does not exist.`);
   }

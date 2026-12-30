@@ -1,3 +1,6 @@
+import { categoriesById, recipientsById, globalParameters } from '../data/generatedData';
+import { ASSUMPTION_SECTIONS } from './assumptionsNormalization';
+import { migrateRetiredOverrides } from './assumptionsMigration';
 import { isPlainObject } from './typeGuards';
 import { getLocalStorage, getSessionStorage } from './safeStorage';
 
@@ -140,9 +143,8 @@ const pruneToSerializableAssumptions = (assumptions) => {
     return null;
   }
 
-  const keys = ['globalParameters', 'categories', 'recipients'];
   const output = {};
-  keys.forEach((key) => {
+  ASSUMPTION_SECTIONS.forEach((key) => {
     if (isPlainObject(assumptions[key])) {
       output[key] = assumptions[key];
     }
@@ -158,7 +160,7 @@ export const pruneEmptyTopLevelAssumptions = (assumptions) => {
   }
 
   const output = {};
-  ['globalParameters', 'categories', 'recipients'].forEach((key) => {
+  ASSUMPTION_SECTIONS.forEach((key) => {
     if (isPlainObject(serializable[key]) && Object.keys(serializable[key]).length > 0) {
       output[key] = serializable[key];
     }
@@ -197,8 +199,9 @@ const validateEntry = (entry) => {
     return null;
   }
 
-  const assumptions = pruneToSerializableAssumptions(entry.assumptions);
-  if (!assumptions) {
+  // Keep the full payload for schema validation, including any unexpected fields.
+  const { assumptions } = entry;
+  if (!pruneToSerializableAssumptions(assumptions)) {
     return null;
   }
 
@@ -535,13 +538,25 @@ const buildUpdatedEntry = (entry, updates, nowIso) => {
   };
 };
 
-export const getSavedAssumptions = () => {
-  const entries = loadSavedAssumptionsUnsafe();
-  return entries.map((entry) => ({
-    ...entry,
-    shareUrl: buildDerivedShareUrl(entry.reference),
-  }));
-};
+// Project saved entries onto the current data for loading, comparison and
+// sharing. Preserve the originals on disk, even on rename or mark-loaded.
+const libraryDefaults = { globalParameters, categories: categoriesById, recipients: recipientsById };
+
+export const getSavedAssumptions = () =>
+  loadSavedAssumptionsUnsafe().map((entry) => {
+    const view = { ...entry, shareUrl: buildDerivedShareUrl(entry.reference) };
+    try {
+      const migration = migrateRetiredOverrides(entry.assumptions, libraryDefaults, undefined, {
+        recoverUnknown: true,
+      });
+      if (!migration) return view;
+      return { ...view, ...migration, fingerprint: createAssumptionsFingerprint(migration.assumptions) };
+    } catch {
+      // Keep malformed entries visible for deletion. The normal load guard
+      // will reject the original and explain the error if selected.
+      return view;
+    }
+  });
 
 export const getActiveSavedAssumptionsId = () => {
   try {
@@ -588,6 +603,14 @@ export const createAssumptionsFingerprint = (assumptions) => {
 };
 
 export const createComparableAssumptionsFingerprint = (assumptions) => {
+  // A malformed entry must not suppress the unsaved-changes prompt by
+  // matching only the subset of its sections that happen to be valid.
+  if (
+    !isPlainObject(assumptions) ||
+    Object.keys(assumptions).some((key) => !ASSUMPTION_SECTIONS.includes(key) || !isPlainObject(assumptions[key]))
+  ) {
+    return '';
+  }
   const comparableAssumptions = pruneEmptyTopLevelAssumptions(assumptions);
   return comparableAssumptions ? createFingerprint(comparableAssumptions) : '';
 };
@@ -741,7 +764,7 @@ export const attachSavedAssumptionsShareReference = ({ reference, description, a
     return { ok: false, errorCode: 'invalid_assumptions' };
   }
 
-  const current = loadSavedAssumptionsUnsafe();
+  const current = getSavedAssumptions();
   const incomingFingerprint = createComparableAssumptionsFingerprint(normalizedAssumptions);
   if (!incomingFingerprint) {
     return { ok: false, errorCode: 'invalid_assumptions' };
@@ -749,7 +772,9 @@ export const attachSavedAssumptionsShareReference = ({ reference, description, a
 
   const targetEntry = findMatchingAssumptionsLibraryEntry({
     currentFingerprint: incomingFingerprint,
-    libraryEntries: current,
+    // Two different snapshots may have the same remaining settings after
+    // migration. Never replace an existing link on the strength of that match.
+    libraryEntries: current.filter((entry) => !entry.reference || entry.reference === normalizedReference),
     preferredEntryId: preferredId,
   });
 
@@ -802,7 +827,11 @@ export const upsertImportedSavedAssumptions = ({ label, description, assumptions
     : resolveUniqueLabel(current, incomingLabel);
 
   let nextEntry;
-  if (existing) {
+  if (existing?.source === 'local') {
+    // Opening our own immutable link is a load. The published snapshot can
+    // omit retired overrides that are still part of the locally saved set.
+    nextEntry = buildUpdatedEntry(existing, { markLoaded: true }, nowIso);
+  } else if (existing) {
     nextEntry = {
       ...existing,
       label: resolvedLabel,

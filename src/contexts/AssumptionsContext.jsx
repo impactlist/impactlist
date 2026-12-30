@@ -1,7 +1,8 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { createCombinedAssumptions, createDefaultAssumptions } from '../utils/assumptionsDataHelpers';
 import * as apiHelpers from '../utils/assumptionsAPIHelpers';
-import { normalizeUserAssumptions } from '../utils/assumptionsAPIHelpers';
+import { describeSkippedOverrides } from '../utils/assumptionsMigration';
+import { useNotificationActions } from './NotificationContext';
 import {
   SESSION_APPLIED_ASSUMPTIONS_KEY,
   loadActiveAppliedAssumptions,
@@ -34,7 +35,8 @@ export const useAssumptions = () => {
 };
 
 export const AssumptionsProvider = ({ children }) => {
-  const [userAssumptions, setUserAssumptions] = useState(() => {
+  const { showNotification } = useNotificationActions();
+  const [{ value: initial, problem }] = useState(() => {
     const localStorage = getLocalStorage();
     try {
       localStorage.removeItem('customCostPerLifeValues');
@@ -53,19 +55,41 @@ export const AssumptionsProvider = ({ children }) => {
       console.error('Could not clean up legacy assumptions storage', error);
     }
 
-    return loadActiveAppliedAssumptions((storedAssumptions) =>
-      normalizeUserAssumptions(storedAssumptions, defaultAssumptions)
+    return loadActiveAppliedAssumptions((stored) =>
+      apiHelpers.normalizeStoredAssumptions(stored, defaultAssumptions, { recoverUnknown: true })
     );
   });
+  const [userAssumptions, setAppliedAssumptions] = useState(initial?.assumptions ?? null);
+  const [persistencePaused, setPersistencePaused] = useState(problem === 'unreadable');
+
+  useEffect(() => {
+    const messages = [];
+    if (problem) messages.push('Some saved settings could not be read.');
+    if (initial?.skipped.length) {
+      messages.push(describeSkippedOverrides(initial.skipped));
+      messages.push(initial.assumptions ? 'Your other settings are still applied.' : 'Using default assumptions.');
+    } else if (problem) {
+      messages.push(initial?.assumptions ? 'Loaded the fallback settings.' : 'Using default assumptions.');
+    }
+    if (messages.length) {
+      showNotification(problem ? 'error' : 'info', messages.join(' '), { persistent: true });
+    }
+  }, [initial, problem, showNotification]);
 
   const combinedAssumptions = useMemo(
     () => createCombinedAssumptions(defaultAssumptions, userAssumptions),
     [userAssumptions]
   );
 
+  // Only an explicit edit or reset can resume saving after a blocked read.
+  const setUserAssumptions = useCallback((update) => {
+    setAppliedAssumptions(update);
+    setPersistencePaused(false);
+  }, []);
+
   useEffect(() => {
-    persistActiveAppliedAssumptions(userAssumptions);
-  }, [userAssumptions]);
+    if (!persistencePaused) persistActiveAppliedAssumptions(userAssumptions);
+  }, [persistencePaused, userAssumptions]);
 
   // The mutators close over nothing but the stable setter and module-scope
   // defaults, so they're created once — consumers can safely list them in
@@ -127,7 +151,7 @@ export const AssumptionsProvider = ({ children }) => {
         setUserAssumptions(normalized);
       },
     }),
-    []
+    [setUserAssumptions]
   );
 
   // Re-normalized once per assumptions change instead of per caller per
@@ -142,11 +166,12 @@ export const AssumptionsProvider = ({ children }) => {
       defaultAssumptions,
       userAssumptions,
       combinedAssumptions,
+      persistencePaused,
       isUsingCustomValues: hasCustomValues(userAssumptions),
       ...mutators,
       getNormalizedUserAssumptionsForSharing: () => normalizedUserAssumptionsForSharing,
     }),
-    [userAssumptions, combinedAssumptions, mutators, normalizedUserAssumptionsForSharing]
+    [userAssumptions, combinedAssumptions, persistencePaused, mutators, normalizedUserAssumptionsForSharing]
   );
 
   return <AssumptionsContext.Provider value={contextValue}>{children}</AssumptionsContext.Provider>;

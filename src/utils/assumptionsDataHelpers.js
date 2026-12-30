@@ -576,6 +576,83 @@ export const calculateLivesSavedForCategoryFromCombined = (combinedAssumptions, 
   return amount / validCostPerLife;
 };
 
+// Historical profiles use the same totals as ranked donors, without joining the ranking.
+export const calculateSingleDonorStats = (combinedAssumptions, donor, selectedCategoryIds = null) => {
+  const donorId = getDonorId(donor);
+  if (!donorId) {
+    throw new Error(`Could not find ID for donor ${donor.name}`);
+  }
+
+  const donorData = getDonationsForDonor(donorId);
+
+  let totalDonated = 0;
+  let totalLivesSaved = 0;
+  let knownDonations = 0;
+
+  // Calculate totals based on actual donations using combined assumptions.
+  // A scoped ranking uses the category breakdown so multi-cause recipients
+  // contribute only the fraction attributed to a selected cause.
+  for (const donation of donorData) {
+    if (selectedCategoryIds === null) {
+      const creditedAmount = getCreditedAmount(donation);
+      totalDonated += creditedAmount;
+      knownDonations += creditedAmount;
+      totalLivesSaved += calculateLivesSavedForDonationFromCombined(combinedAssumptions, donation);
+      continue;
+    }
+
+    const selectedBreakdown = calculateCategoryBreakdownForDonationFromCombined(combinedAssumptions, donation).filter(
+      ({ categoryId }) => selectedCategoryIds.has(categoryId)
+    );
+
+    for (const categoryPortion of selectedBreakdown) {
+      totalDonated += categoryPortion.amount;
+      knownDonations += categoryPortion.amount;
+      totalLivesSaved += categoryPortion.livesSaved;
+    }
+  }
+
+  // Handle known totalDonated field if available
+  let totalDonatedField = null;
+  let unknownLivesSaved = 0;
+
+  if (selectedCategoryIds === null && donor.totalDonated && donor.totalDonated > knownDonations) {
+    totalDonatedField = donor.totalDonated;
+
+    // Calculate unknown amount
+    const unknownAmount = donor.totalDonated - knownDonations;
+
+    // Estimate lives saved for unknown donations if there are known donations
+    if (knownDonations > 0 && totalLivesSaved !== 0) {
+      const avgCostPerLife = knownDonations / totalLivesSaved;
+      unknownLivesSaved = unknownAmount / avgCostPerLife;
+      totalLivesSaved += unknownLivesSaved;
+    }
+
+    // Add unknown amount to total
+    totalDonated = donor.totalDonated;
+  }
+
+  // Calculate cost per life saved
+  const costPerLife = totalLivesSaved !== 0 ? totalDonated / totalLivesSaved : Infinity;
+
+  return {
+    name: donor.name,
+    id: donorId,
+    birthDate: donor.birthDate,
+    netWorth: donor.netWorth,
+    totalDonated,
+    // Null (not 0) when net worth is unknown/non-positive: the ranking
+    // treats "no percentage" as unsortable-last, never as "donated 0%".
+    percentDonated: percentOfNetWorthDonated(totalDonated, donor.netWorth),
+    knownDonations,
+    totalDonatedField,
+    totalLivesSaved,
+    unknownLivesSaved,
+    costPerLife: costPerLife,
+  };
+};
+
 /**
  * Calculate donor statistics using combined assumptions.
  *
@@ -605,81 +682,9 @@ export const calculateDonorStatsFromCombined = (combinedAssumptions, { categoryI
     }
   });
 
-  const donorStats = getAllDonors().map((donor) => {
-    const donorId = getDonorId(donor);
-    if (!donorId) {
-      throw new Error(`Could not find ID for donor ${donor.name}`);
-    }
-
-    const donorData = getDonationsForDonor(donorId);
-
-    let totalDonated = 0;
-    let totalLivesSaved = 0;
-    let knownDonations = 0;
-
-    // Calculate totals based on actual donations using combined assumptions.
-    // A scoped ranking uses the category breakdown so multi-cause recipients
-    // contribute only the fraction attributed to a selected cause.
-    for (const donation of donorData) {
-      if (selectedCategoryIds === null) {
-        const creditedAmount = getCreditedAmount(donation);
-        totalDonated += creditedAmount;
-        knownDonations += creditedAmount;
-        totalLivesSaved += calculateLivesSavedForDonationFromCombined(combinedAssumptions, donation);
-        continue;
-      }
-
-      const selectedBreakdown = calculateCategoryBreakdownForDonationFromCombined(combinedAssumptions, donation).filter(
-        ({ categoryId }) => selectedCategoryIds.has(categoryId)
-      );
-
-      for (const categoryPortion of selectedBreakdown) {
-        totalDonated += categoryPortion.amount;
-        knownDonations += categoryPortion.amount;
-        totalLivesSaved += categoryPortion.livesSaved;
-      }
-    }
-
-    // Handle known totalDonated field if available
-    let totalDonatedField = null;
-    let unknownLivesSaved = 0;
-
-    if (selectedCategoryIds === null && donor.totalDonated && donor.totalDonated > knownDonations) {
-      totalDonatedField = donor.totalDonated;
-
-      // Calculate unknown amount
-      const unknownAmount = donor.totalDonated - knownDonations;
-
-      // Estimate lives saved for unknown donations if there are known donations
-      if (knownDonations > 0 && totalLivesSaved !== 0) {
-        const avgCostPerLife = knownDonations / totalLivesSaved;
-        unknownLivesSaved = unknownAmount / avgCostPerLife;
-        totalLivesSaved += unknownLivesSaved;
-      }
-
-      // Add unknown amount to total
-      totalDonated = donor.totalDonated;
-    }
-
-    // Calculate cost per life saved
-    const costPerLife = totalLivesSaved !== 0 ? totalDonated / totalLivesSaved : Infinity;
-
-    return {
-      name: donor.name,
-      id: donorId,
-      birthDate: donor.birthDate,
-      netWorth: donor.netWorth,
-      totalDonated,
-      // Null (not 0) when net worth is unknown/non-positive: the ranking
-      // treats "no percentage" as unsortable-last, never as "donated 0%".
-      percentDonated: percentOfNetWorthDonated(totalDonated, donor.netWorth),
-      knownDonations,
-      totalDonatedField,
-      totalLivesSaved,
-      unknownLivesSaved,
-      costPerLife: costPerLife,
-    };
-  });
+  const donorStats = getAllDonors().map((donor) =>
+    calculateSingleDonorStats(combinedAssumptions, donor, selectedCategoryIds)
+  );
 
   // Filter out donors with no donations and sort by lives saved. Exact ties
   // (e.g. spouses who split every donation 50/50) are broken by prominence so

@@ -12,7 +12,7 @@ Schwarzman is living as of 2026 and remains chairman and CEO of Blackstone. Majo
 
 # Internal Notes
 
-Flagship pledges — MIT (~$350M, announced October 2018) and Oxford (£150M, announced June 2019): could not confirm routing; pledges not recorded as rows pending evidence of payment. ProPublica's parsed 990-PF pages for the Stephen A. Schwarzman Foundation show cumulative charitable disbursements of only ~$413M across FY2018–FY2024 with total assets never above ~$125M, so the two pledges (~$540M combined) cannot both have been fully paid through the foundation in that window; some installments may flow through its annual disbursements ($42M–$82M/yr from FY2019), but the parsed pages do not expose grantee lists and the per-filing XML was not retrievable in this session. Direct personal payment was not evidenced either, so no MIT/Oxford rows exist.
+The [2019 filing](https://www.foundationsearch.com/990/ARCHIVE/4/STEPHEN%20A%20SCHWARZMAN%20FOUNDATION%202019%20474634539.PDF#page=31) and [2020–25 grant summary](https://philanthropy.org/990/grants-by/474634539/stephen-a-schwarzman-foundation) document foundation payments to MIT and Oxford. The [foundation allocation](../recipients/stephen_a_schwarzman_foundation.md) uses the payments to estimate purposes. Do not add either the announced MIT ($350M) or Oxford (£150M) commitment as a separate personal gift without evidence of independent payment.
 
 Giving vehicles identified in research:
 

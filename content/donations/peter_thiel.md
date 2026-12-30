@@ -1,181 +1,181 @@
 ---
-# Peter Thiel - Comprehensive Charitable Giving (Chronological)
-# (Personal Donations + Thiel Foundation Grants Combined)
-#
-# METHODOLOGY:
-# This file treats the Thiel Foundation as a pass-through vehicle, attributing
-# all foundation grants to Thiel personally (similar to treating Gates Foundation
-# grants as Bill Gates donations, or Aphorism Foundation grants as Reid Hoffman donations).
-# The Thiel Foundation was established in 2006 and is entirely funded by Thiel.
-#
-# ORDERING:
-# Donations are ordered chronologically by start date. For cumulative/multi-year
-# entries, the date reflects when giving began. Cumulative totals are noted.
-#
-# EXCLUSIONS:
-# - Political donations (PACs, Super PACs, campaigns) - estimated $35M+ in 2022 alone
-# - Personal investments (Facebook, Palantir, etc.)
-# - For-profit venture investments through Founders Fund
-#
-# NOT A GIVING PLEDGE SIGNATORY
-#
-# TOTAL DOCUMENTED: ~$70M+ (2006-2024)
-
 donations:
-  - date: 2006-02-01
-    recipient: machine-intelligence-research-institute
-    amount: 1_627_000
+  - date: 2005-12-31
+    recipient: thiel-foundation
+    amount: 25_000
     credit:
       peter-thiel: 1.0
-    source: 'https://en.wikipedia.org/wiki/Thiel_Foundation'
-    notes: 'CUMULATIVE through 2021. First donation Feb 2006 ($100K matching for Singularity Challenge), May 2007 ($200K matching), plus ongoing foundation grants. MIRI lists Thiel Foundation as major donor ($500K+).'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/203/203846597/203846597_200512_990PF.pdf#page=13'
+    notes: 'FY2005 Form 990-PF, Part I, line 1 and statement 1. Thiel was the sole substantial contributor listed. The amount is attributed to him and dated at year-end.'
 
-  - date: 2006-09-16
-    recipient: methuselah-foundation
-    amount: 6_000_000
+  - date: 2006-12-31
+    recipient: thiel-foundation
+    amount: 317_000
     credit:
       peter-thiel: 1.0
-    source: 'https://www.fightaging.org/archives/2015/03/a-look-at-peter-thiels-biotechnology-investments/'
-    notes: 'CUMULATIVE through 2014. Announced Sept 2006 with $3.5M pledge ($500K direct plus $3M matching). By 2014 sources indicate over $6M total to anti-aging research. Thiel Foundation also funds SENS Foundation and researcher Cynthia Kenyon.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/203/203846597/203846597_200612_990PF.pdf#page=15'
+    notes: 'FY2006 Form 990-PF, Schedule B. Cash from Peter Thiel. Date represents fiscal year-end.'
 
-  - date: 2008-04-15
-    recipient: seasteading-institute
-    amount: 1_250_000
+  - date: 2007-11-09
+    recipient: thiel-foundation
+    amount: 685_687
     credit:
       peter-thiel: 1.0
-    source: 'https://en.wikipedia.org/wiki/Thiel_Foundation'
-    notes: 'CUMULATIVE through Aug 2011. Initial $500K personal pledge (Apr 2008), $250K grant (Feb 2010), $100K matching funds. Mission to create autonomous ocean communities.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/203/203846597/203846597_200712_990PF.pdf#page=16'
+    notes: 'Schedule B, Part II. Thiel contributed publicly traded securities in addition to the cash listed separately.'
 
-  - date: 2008-07-01
-    recipient: committee-to-protect-journalists
-    amount: 1_075_000
+  - date: 2007-12-31
+    recipient: thiel-foundation
+    amount: 2_080_839
     credit:
       peter-thiel: 1.0
-    source: 'https://cpj.org/2016/05/cpj-reacts-to-reports-that-peter-thiel-has-funded/'
-    notes: 'CUMULATIVE July 2008 - January 2013. CPJ confirmed "significant financial support" from Thiel and Thiel Foundation during this period. Wikipedia says over $1M. CPJ promotes journalist rights and press freedom.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/203/203846597/203846597_200712_990PF.pdf#page=15'
+    notes: 'FY2007 Form 990-PF, Schedule B. Cash from Peter Thiel. Date represents fiscal year-end.'
+
+  - date: 2008-12-31
+    recipient: thiel-foundation
+    amount: 3_650_000
+    credit:
+      peter-thiel: 1.0
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/203/203846597/203846597_200812_990PF.pdf#page=15'
+    notes: 'FY2008 Form 990-PF, Schedule B. Cash from Peter Thiel. The return uses the name Shire Philanthropic Foundation under the same EIN, 20-3846597. Date represents fiscal year-end.'
+
+  - date: 2009-12-31
+    recipient: thiel-foundation
+    amount: 20_362
+    credit:
+      peter-thiel: 1.0
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/203/203846597/203846597_200912_990PF.pdf#page=15'
+    notes: 'FY2009 Form 990-PF, Schedule B. Cash from Peter Thiel. Date represents fiscal year-end.'
 
   - date: 2010-12-31
-    recipient: stanford-university
-    amount: 250_000
+    recipient: thiel-foundation
+    amount: 1_910_000
     credit:
       peter-thiel: 1.0
-    source: 'https://www.insidephilanthropy.com/find-a-grant/grants-t/thiel-foundation'
-    notes: 'Historical grants to Leland Stanford Junior University before Thiel Fellowship launched. Amount estimated. Thiel is Stanford Law alum. Foundation has since moved away from university funding.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/203/203846597/203846597_201012_990PF.pdf#page=15'
+    notes: 'FY2010 Form 990-PF, Schedule B. Cash from Peter Thiel. Date represents fiscal year-end.'
 
-  - date: 2011-02-22
+  - date: 2011-04-20
     recipient: christchurch-earthquake-relief-fund
-    amount: 730_000
+    amount: 797_400
     credit:
       peter-thiel: 1.0
-    source: 'https://www.cbsnews.com/news/peter-thiels-unusual-path-to-new-zealand-citizenship/'
-    notes: 'PERSONAL DONATION. NZ$1 million to earthquake relief. Cited in his New Zealand citizenship application as personal philanthropy distinct from foundation. USD amount based on Feb 2011 exchange rate (~0.73).'
-
-  - date: 2011-05-25
-    recipient: thiel-fellowship
-    amount: 32_000_000
-    credit:
-      peter-thiel: 1.0
-    source: 'https://www.businesswire.com/news/home/20250522267532/en/Thiel-Foundation-Announces-2025-Class-of-Thiel-Fellows'
-    notes: 'CUMULATIVE 2011-2024. First class announced May 2011. ~290 fellows at $100K each (2011-2024), increased to $200K for 2025. Internal Thiel Foundation program paying young people to skip college. Fellows have founded companies worth $750B+ including Ethereum, Figma, Anthropic.'
+    source: 'https://img.scoop.co.nz/media/pdfs/1702/PeterThielrelease1February2017.pdf#page=10'
+    notes: 'The New Zealand citizenship records include an announcement of Thiel’s NZ$1 million personal donation. Dated to the announcement because the transfer date is unknown. Converted at US$0.7974 per NZ dollar on April 20, 2011 (https://fred.stlouisfed.org/data/DEXUSNZ).'
 
   - date: 2011-12-31
-    recipient: human-rights-foundation
-    amount: 500_000
+    recipient: thiel-foundation
+    amount: 2_050_000
     credit:
       peter-thiel: 1.0
-    source: 'https://en.wikipedia.org/wiki/Peter_Thiel'
-    notes: 'CUMULATIVE through 2023. Thiel was featured speaker at 2011 Oslo Freedom Forum. Thiel Foundation listed as ongoing supporter and event sponsor. HRF organizes Oslo Freedom Forum. Amount estimated based on multi-year sponsorship.'
-
-  - date: 2012-04-17
-    recipient: breakout-labs
-    amount: 15_000_000
-    credit:
-      peter-thiel: 1.0
-    source: 'https://www.fightaging.org/archives/2015/03/a-look-at-peter-thiels-biotechnology-investments/'
-    notes: 'CUMULATIVE 2012-2024. First batch announced April 2012. By 2015 had given $7M to ~24 companies. Portfolio companies raised $1B+ in follow-on funding. Typical grants $350K per company. Internal Thiel Foundation program for early-stage scientific research.'
+    source: 'https://furp.org/org/the-thiel-foundation-203846597'
+    notes: 'FY2011 Form 990-PF, Schedule B. Cash from Peter Thiel. Date represents fiscal year-end.'
 
   - date: 2012-12-31
-    recipient: american-foundation-for-equal-rights
-    amount: 100_000
+    recipient: thiel-foundation
+    amount: 35_106_000
     credit:
       peter-thiel: 1.0
-    source: 'https://www.influencewatch.org/person/peter-thiel/'
-    notes: 'PERSONAL DONATION. Organization that challenged Proposition 8 in court. Thiel identified as supporter. Amount estimated based on major donor patterns.'
+    source: 'https://furp.org/org/the-thiel-foundation-203846597'
+    notes: 'FY2012 Form 990-PF, Schedule B. Cash from Peter Thiel. Date represents fiscal year-end.'
 
   - date: 2013-12-31
-    recipient: imitatio-project
-    amount: 2_000_000
+    recipient: thiel-foundation
+    amount: 15_533_443
     credit:
       peter-thiel: 1.0
-    source: 'https://www.insidephilanthropy.com/find-a-grant/grants-t/thiel-foundation'
-    notes: 'CUMULATIVE through 2023. Internal Thiel Foundation project supporting René Girard mimetic theory research. Includes grants to Colloquium on Violence and Religion, Cornerstone Forum, and Lumen Christi Foundation. Girard was Thiel mentor at Stanford.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/203/203846597/203846597_201312_990PF.pdf#page=24'
+    notes: 'FY2013 Form 990-PF, Schedule B, Part II. Thiel gave 284,235 shares of publicly traded stock. Excludes $7,000 of other receipts.'
 
-  - date: 2013-12-31
-    recipient: ayn-rand-institute
-    amount: 400_000
+  - date: 2014-12-31
+    recipient: thiel-foundation
+    amount: 448_417
     credit:
       peter-thiel: 1.0
-    source: 'https://www.insidephilanthropy.com/find-a-grant/grants-t/thiel-foundation'
-    notes: 'CUMULATIVE through 2023. Foundation has given "at least $400,000" to Center for the Advancement of Objectivism per Inside Philanthropy. Think tank promoting Ayn Rand philosophy.'
+    source: 'https://filing-service.s3-us-west-2.amazonaws.com/scanned-pdfs/201412/203846597/5238951/20-3846597_990PF_201412.pdf#page=43'
+    notes: 'FY2014 Form 990-PF, Schedule B. Only the value of 7,742 shares attributed to Peter Thiel is counted. Excludes $8,700 from Fox River Foundation and $10,500 unassigned. Fiscal year-end used because Part II gives a conflicting receipt date of May 15, 2015.'
 
-  - date: 2013-12-31
-    recipient: hoover-institution
-    amount: 250_000
+  - date: 2015-12-31
+    recipient: thiel-foundation
+    amount: 402_186
     credit:
       peter-thiel: 1.0
-    source: 'https://www.insidephilanthropy.com/find-a-grant/grants-t/thiel-foundation'
-    notes: 'CUMULATIVE. Hoover Institution on War, Revolution and Peace at Stanford. Amount estimated based on Inside Philanthropy mention of foundation grants.'
+    source: 'https://furp.org/org/the-thiel-foundation-203846597'
+    notes: 'FY2015 Form 990-PF, Schedule B. Noncash gift from Peter Thiel. Excludes $16,475 of unattributed receipts. Date represents fiscal year-end.'
 
-  - date: 2015-12-11
-    recipient: openai
-    amount: 1_000_000
+  - date: 2016-12-31
+    recipient: thiel-foundation
+    amount: 4_990_625
     credit:
       peter-thiel: 1.0
-    source: 'https://venturebeat.com/business/sam-altman-elon-musk-peter-thiel-and-others-commit-1b-to-nonprofit-artificial-research-lab-openai'
-    notes: 'Part of founding $1B pledge with Musk, Altman, Hoffman and others announced Dec 11, 2015. Actual contribution unclear - TechCrunch found only $100K via DonorsTrust in 2018. Amount estimated conservatively. OpenAI was nonprofit at founding.'
+    source: 'https://furp.org/org/the-thiel-foundation-203846597'
+    notes: 'FY2016 Form 990-PF, Schedule B. Noncash gift from Peter Thiel. Date represents fiscal year-end.'
 
-  - date: 2018-07-18
-    recipient: mercatus-center
-    amount: 2_000_000
+  - date: 2017-12-31
+    recipient: thiel-foundation
+    amount: 11_982_078
     credit:
       peter-thiel: 1.0
-    source: 'https://www.insidephilanthropy.com/find-a-grant/grants-t/thiel-foundation'
-    notes: 'CUMULATIVE through 2024. $1M seed grant for Emergent Ventures announced July 2018, $250K in 2021, ongoing annual grants. Foundation has consistently funded Mercatus since 2019. Mercatus is libertarian think tank at George Mason University.'
+    source: 'https://furp.org/org/the-thiel-foundation-203846597'
+    notes: 'FY2017 Form 990-PF, Schedule B. Noncash gift from Peter Thiel. Date represents fiscal year-end.'
 
-  - date: 2021-12-31
-    recipient: new-venture-fund
-    amount: 3_000_000
+  - date: 2018-12-31
+    recipient: thiel-foundation
+    amount: 2_500_000
     credit:
       peter-thiel: 1.0
-    source: 'https://www.cnbc.com/2023/06/28/peter-thiel-nonprofit-apparently-donated-to-left-leaning-group.html'
-    notes: 'Second-largest 2021 grant per CNBC review of 990. Unusual as NVF typically associated with left-leaning causes. May have been earmarked for non-partisan grantee or possible filing error per OpenSecrets analyst.'
+    source: 'https://furp.org/org/the-thiel-foundation-203846597'
+    notes: 'FY2018 Form 990-PF, Schedule B. Cash from Peter Thiel. Date represents fiscal year-end.'
 
-  - date: 2024-12-31
-    recipient: leo-strauss-foundation
-    amount: 100_000
+  - date: 2019-12-31
+    recipient: thiel-foundation
+    amount: 5_500_000
     credit:
       peter-thiel: 1.0
-    source: 'https://www.insidephilanthropy.com/find-a-grant/grants-t/thiel-foundation'
-    notes: 'FY2024 Thiel Foundation grant to the Leo Strauss Foundation (a 501(c)(3) political-philosophy/humanities org, EIN 86-2767035), per the file convention of treating Thiel Foundation grants as pass-through Thiel donations. Date approximate (FY2024 990, filed 2025-11-17). MEDIUM confidence.'
+    source: 'https://furp.org/org/the-thiel-foundation-203846597'
+    notes: 'FY2019 Form 990-PF, Schedule B. Cash from Peter Thiel. Date represents fiscal year-end.'
 
-  - date: 2025-05-22
-    recipient: thiel-fellowship
-    amount: 3_000_000
+  - date: 2020-12-31
+    recipient: thiel-foundation
+    amount: 1_090_919
     credit:
       peter-thiel: 1.0
-    source: 'https://www.businesswire.com/news/home/20250522267532/en/Thiel-Foundation-Announces-2025-Class-of-Thiel-Fellows/'
-    notes: '2025 class included 15 fellows at $200K each over two years.'
+    source: 'https://furp.org/org/the-thiel-foundation-203846597'
+    notes: 'FY2020 Form 990-PF, Schedule B. Noncash gift from Peter Thiel. Date represents fiscal year-end.'
 
-  - date: 2026-04-20
-    recipient: thiel-fellowship
-    amount: 3_000_000
+  - date: 2022-12-31
+    recipient: thiel-foundation
+    amount: 5_210_376
     credit:
       peter-thiel: 1.0
-    source: 'https://www.businesswire.com/news/home/20260420984007/en/Thiel-Foundation-Announces-2026-Class-of-Thiel-Fellows'
-    notes: '2026 class: 12 fellows at $250K each over two years. Same convention as the 2025 entry (full two-year award booked on the announcement date).'
+    source: 'https://furp.org/org/the-thiel-foundation-203846597'
+    notes: 'FY2022 Form 990-PF, Schedule B. Peter Thiel contributed $3,000,000 in cash and $2,210,376 in noncash assets. Date represents fiscal year-end.'
+
+  - date: 2023-12-31
+    recipient: thiel-foundation
+    amount: 4_000_000
+    credit:
+      peter-thiel: 1.0
+    source: 'https://furp.org/org/the-thiel-foundation-203846597'
+    notes: 'FY2023 Form 990-PF, Schedule B. Cash from Peter Thiel. Date represents fiscal year-end.'
+
+  - date: 2025-12-31
+    recipient: thiel-foundation
+    amount: 7_700_000
+    credit:
+      peter-thiel: 1.0
+    source: 'https://furp.org/org/the-thiel-foundation-203846597'
+    notes: 'FY2025 Form 990-PF, Schedule B. Cash from Peter Thiel. Date represents fiscal year-end.'
 ---
 
 # Internal Notes
+
+Count contributions to the Thiel Foundation from [the donor schedules](https://furp.org/org/the-thiel-foundation-203846597). The [2021 and 2024 returns](https://projects.propublica.org/nonprofits/organizations/203846597) show no receipts. The Christchurch donation was reported separately and does not appear among the [2011 grants](https://furp.org/org/203846597/grants/2011).
+
+The previous figures for MIRI, Methuselah, SENS, Seasteading, Stanford, human rights, Imitatio, Breakout Labs, Mercatus, Hoover, Ayn Rand, Leo Strauss and New Venture Fund described program budgets, estimates or payments by the foundation. The [2010 return](https://990s.foundationcenter.org/990pf_pdf_archive/203/203846597/203846597_201012_990PF.pdf) lists the American Foundation for Equal Rights grant. [CPJ](https://cpj.org/2016/05/cpj-reacts-to-reports-that-peter-thiel-has-funded/) mentions Thiel and his foundation together without quantifying a separate personal gift.
+
+The [2025](https://www.businesswire.com/news/home/20250522267532/en/Thiel-Foundation-Announces-2025-Class-of-Thiel-Fellows/) and [2026](https://www.businesswire.com/news/home/20260420984007/en/Thiel-Foundation-Announces-2026-Class-of-Thiel-Fellows) Fellowship classes are multiyear program announcements. The [OpenAI launch](https://venturebeat.com/business/sam-altman-elon-musk-peter-thiel-and-others-commit-1b-to-nonprofit-artificial-research-lab-openai) gives a collective pledge without evidence of the previously estimated personal payment. Political and investment spending remains outside the dataset.
 
 Excluded non-charitable political/campaign donations:
 

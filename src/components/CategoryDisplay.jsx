@@ -24,7 +24,7 @@ const CategoryDisplay = ({ donation, categories, combinedAssumptions }) => {
   }
 
   // For existing recipients, look up their categories
-  const recipientId = combinedAssumptions.findRecipientId(donation.recipientName);
+  const { recipientId } = donation;
 
   if (!recipientId) {
     return <span className="text-sm text-muted">Unknown</span>;

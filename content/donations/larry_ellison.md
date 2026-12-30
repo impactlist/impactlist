@@ -160,11 +160,11 @@ donations:
     source: 'https://projects.propublica.org/nonprofits/organizations/943269827'
     notes: 'Form 990-PF contributions received, FY2023; corroborated by foundation assets rising to ~$192M at end-2023. Largest single-year contribution.'
 
-  - date: 2025-09-04
-    recipient: ellison-institute-of-technology
-    amount: 100_000_000
+  - date: 2025-12-31
+    recipient: ellison-medical-foundation
+    amount: 169_500_000
     credit:
       larry-ellison: 1.0
-    source: 'https://lifestylesmagazine.com/latest-news/95-of-larry-ellisons-extraordinary-fortune-nearing-400-billion-is-earmarked-for-philanthropy/'
-    notes: 'A 2025 Lifestyles Magazine article on Ellison’s philanthropy reports that “this year alone, Ellison has committed $100 million to research at his Ellison Institute of Technology in collaboration with Oxford,” describing it as part of his broader plan to give away 95% of his wealth. Treated here as a $100 million personal commitment to EIT research at its Oxford campus; exact legal vehicle and disbursement schedule are not detailed, so the date is set to the article’s publication date.'
+    source: 'https://furp.org/org/the-larry-ellison-foundation-943269827'
+    notes: 'FY2025 Form 990-PF, Schedule B. Lawrence J. Ellison was the sole listed contributor to the Larry Ellison Foundation, formerly the Ellison Medical Foundation. The FY2024 return reports no contributions. Date represents fiscal year-end.'
 ---

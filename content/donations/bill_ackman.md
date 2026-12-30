@@ -73,4 +73,12 @@ donations:
       bill-ackman: 1.0
     source: 'https://projects.propublica.org/nonprofits/organizations/208068401'
     notes: 'FY2022 contributions received per Form 990-PF for the Pershing Square Foundation.'
+
+  - date: 2026-08-17
+    recipient: ackman-oxman-institute
+    amount: 393_800_000
+    credit:
+      bill-ackman: 1.0
+    source: 'https://www.sec.gov/Archives/edgar/data/2026053/000114036126033760/xslF345X05/form4.xml'
+    notes: 'WAA Management LLC gave 10 million Pershing Square Inc. shares to the Ackman Oxman Institute, which Bill Ackman and Neri Oxman direct. The subsequent Schedule 13G/A confirms the transfer from WAA (https://www.sec.gov/Archives/edgar/data/2026053/000119312526460795/xslSCHEDULE_13G_X02/primary_doc.xml). Estimated value uses the $39.38 unadjusted closing price on the gift date (https://www.quiverquant.com/stock/PS/historical-prices/), without a discount for the IPO lockup.'
 ---

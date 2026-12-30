@@ -2,17 +2,17 @@
 donations:
   - date: 2014-07-01
     recipient: arcadia-fund
-    amount: 1_333_778_094
+    amount: 1_354_700_301
     credit:
       lisbet-rausing: 1.0
-    source: 'https://arcadiafund.org.uk/grants-awarded'
-    notes: 'Aggregate floor for opaque inflows into Arcadia, a family philanthropy founded by Lisbet Rausing and Peter Baldwin and funded by family trusts. Arcadia publishes a May 2026 360Giving grant file totaling US$1,333,778,093.82 awarded since 2002; downstream Arcadia grants are intentionally not itemized. The giving spans 2002-2026, so the row is dated at the period midpoint per the dataset''s aggregate-dating convention (the impact model is date-sensitive).'
+    source: 'https://grantnav.threesixtygiving.org/org/360G-ArcadiaFund'
+    notes: 'Estimate of cumulative funding from family trusts for the philanthropy founded by Lisbet Rausing and Peter Baldwin. Arcadia’s 360Giving data through October 1, 2026 show 512 USD awards totaling $1,354,700,301. This updates the earlier estimate in place. It excludes eight non-USD awards and uses awards as a proxy because deposits are private. Multi-year awards can precede payments. Date approximates the midpoint of 2002–2026.'
 
   - date: 2014-07-01
     recipient: lund-trust
     amount: 136_000_000
     credit:
       lisbet-rausing: 1.0
-    source: 'https://lundtrust.org.uk/about'
-    notes: 'Aggregate floor for opaque inflows into Lund Trust, founded by Lisbet Rausing and funded by family trusts. Lund says it has given more than GBP107 million since 2002; amount converted at an approximate 1.27 USD/GBP rate and rounded. Downstream Lund grants are intentionally not itemized. Peter Baldwin is not split out per maintainer instruction to collapse household/vehicle giving under Lisbet. Giving spans 2002-2026; dated at the period midpoint per the aggregate-dating convention.'
+    source: 'https://www.hinchilla.com/funder-directory/lund-trust'
+    notes: 'Lund Trust has distributed more than £107 million since 2002. The estimate uses those grants as a floor for contributions from family trusts, rounded at $1.27 per pound. Date approximates the midpoint of 2002–2026. The overlapping 360Giving series starts in 2021 and is not added separately. Household giving is credited to Rausing.'
 ---

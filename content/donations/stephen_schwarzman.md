@@ -95,4 +95,36 @@ donations:
       stephen-schwarzman: 1.0
     source: 'https://projects.propublica.org/nonprofits/organizations/474634539'
     notes: 'FY2024 contributions received by the Stephen A. Schwarzman Foundation per Form 990-PF. IRS XML Schedule B identifies Stephen A. Schwarzman as the contributor of donated marketable securities received 2024-12-31. Downstream foundation grants are not separately recorded.'
+
+  - date: 2025-03-17
+    recipient: stephen-a-schwarzman-foundation
+    amount: 16_088_608
+    credit:
+      stephen-schwarzman: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/474634539/202623109349100342/full'
+    notes: 'FY2025 Form 990-PF, Schedule B, Parts I and II. Stephen A. Schwarzman donated marketable securities. Gift 1 of four at the reported fair market value.'
+
+  - date: 2025-03-19
+    recipient: stephen-a-schwarzman-foundation
+    amount: 5_307_481
+    credit:
+      stephen-schwarzman: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/474634539/202623109349100342/full'
+    notes: 'FY2025 Form 990-PF, Schedule B, Parts I and II. Stephen A. Schwarzman donated marketable securities. Gift 2 of four at the reported fair market value.'
+
+  - date: 2025-05-14
+    recipient: stephen-a-schwarzman-foundation
+    amount: 20_747_200
+    credit:
+      stephen-schwarzman: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/474634539/202623109349100342/full'
+    notes: 'FY2025 Form 990-PF, Schedule B, Parts I and II. Stephen A. Schwarzman donated marketable securities. Gift 3 of four at the reported fair market value.'
+
+  - date: 2025-08-13
+    recipient: stephen-a-schwarzman-foundation
+    amount: 19_989_811
+    credit:
+      stephen-schwarzman: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/474634539/202623109349100342/full'
+    notes: 'FY2025 Form 990-PF, Schedule B, Parts I and II. Stephen A. Schwarzman donated marketable securities. Gift 4 of four at the reported fair market value.'
 ---

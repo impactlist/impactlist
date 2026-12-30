@@ -152,12 +152,12 @@ const EntityStatistics = ({
   // Stats grid for donor with photo layout (6 stats: 3 top, 3 bottom)
   const renderDonorPhotoStats = () => (
     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-      {impactRankCard}
+      {stats.rank && impactRankCard}
       {livesSavedCard}
       {costPerLifeCard}
       {totalDonatedCard}
-      {netWorthCard}
-      {ageCard}
+      {stats.rank && netWorthCard}
+      {stats.rank && ageCard}
     </div>
   );
 

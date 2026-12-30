@@ -3,7 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import SharedImportDecisionModal from '../SharedImportDecisionModal';
 import { useAssumptions } from '../../contexts/AssumptionsContext';
 import { useNotificationActions } from '../../contexts/NotificationContext';
-import { normalizeUserAssumptions } from '../../utils/assumptionsAPIHelpers';
+import { describeSkippedOverrides } from '../../utils/assumptionsMigration';
+import { normalizeStoredAssumptions } from '../../utils/assumptionsAPIHelpers';
 import { fetchSharedAssumptions } from '../../utils/shareAssumptions';
 import {
   CURATED_ASSUMPTIONS_QUERY_PARAM,
@@ -23,8 +24,13 @@ import {
 import { isPlainObject } from '../../utils/typeGuards';
 
 const GlobalSharedAssumptionsImport = () => {
-  const { defaultAssumptions, isUsingCustomValues, setAllUserAssumptions, getNormalizedUserAssumptionsForSharing } =
-    useAssumptions();
+  const {
+    defaultAssumptions,
+    isUsingCustomValues,
+    persistencePaused,
+    setAllUserAssumptions,
+    getNormalizedUserAssumptionsForSharing,
+  } = useAssumptions();
   const { showNotification } = useNotificationActions();
   const [searchParams, setSearchParams] = useSearchParams();
   const [pendingImport, setPendingImport] = useState(null);
@@ -39,11 +45,13 @@ const GlobalSharedAssumptionsImport = () => {
     () => createComparableAssumptionsFingerprint(currentAssumptions),
     [currentAssumptions]
   );
-  const hasUnsavedAssumptions = !isCurrentAssumptionsStateRepresentedByLibrary({
-    isUsingCustomValues,
-    currentFingerprint: currentComparableFingerprint,
-    libraryEntries,
-  });
+  const shouldConfirmImport =
+    persistencePaused ||
+    !isCurrentAssumptionsStateRepresentedByLibrary({
+      isUsingCustomValues,
+      currentFingerprint: currentComparableFingerprint,
+      libraryEntries,
+    });
 
   const sharedReference = searchParams.get('shared');
   const requestedCuratedReference = searchParams.get(CURATED_ASSUMPTIONS_QUERY_PARAM);
@@ -85,9 +93,9 @@ const GlobalSharedAssumptionsImport = () => {
         return false;
       }
 
-      let normalizedIncoming;
+      let incoming;
       try {
-        normalizedIncoming = normalizeUserAssumptions(snapshot.assumptions, defaultAssumptions);
+        incoming = normalizeStoredAssumptions(snapshot.assumptions, defaultAssumptions);
       } catch (error) {
         // Defense in depth: the server validates snapshots on write and read,
         // but a stale or hostile payload must never crash the app or get
@@ -99,8 +107,13 @@ const GlobalSharedAssumptionsImport = () => {
         return false;
       }
 
+      const { assumptions: normalizedIncoming, skipped } = incoming;
       if (!normalizedIncoming) {
-        showNotification('error', 'Shared assumptions link did not contain usable custom assumptions.');
+        if (skipped.length) {
+          showNotification('info', `${describeSkippedOverrides(skipped)} Your current assumptions are unchanged.`);
+        } else {
+          showNotification('error', 'Shared assumptions link did not contain usable custom assumptions.');
+        }
         setPendingImport(null);
         removeImportParam('shared', reference);
         return false;
@@ -117,7 +130,9 @@ const GlobalSharedAssumptionsImport = () => {
       const upsertResult = upsertImportedSavedAssumptions({
         label: snapshot?.name || snapshot?.slug || reference,
         description: snapshot?.description || null,
-        assumptions: normalizedIncoming,
+        // Keep the validated original so reloading it preserves both the
+        // warning and any overrides that become applicable again.
+        assumptions: skipped.length ? snapshot.assumptions : normalizedIncoming,
         reference,
       });
 
@@ -126,10 +141,11 @@ const GlobalSharedAssumptionsImport = () => {
       }
 
       const isSameActiveEntry = previousActiveId && previousActiveId === upsertResult.entry?.id;
-      const statusPrefix =
+      const status =
         isAlreadyApplied && isSameActiveEntry
           ? 'Shared assumptions are already applied.'
           : 'Shared assumptions loaded.';
+      const statusPrefix = skipped.length ? `${status} ${describeSkippedOverrides(skipped)}` : status;
 
       if (!upsertResult.ok) {
         const failureSuffix =
@@ -142,7 +158,9 @@ const GlobalSharedAssumptionsImport = () => {
           prefix: statusPrefix,
           result: upsertResult,
         });
-        showNotification(evictionMessage ? 'info' : 'success', evictionMessage || statusPrefix);
+        showNotification(evictionMessage || skipped.length ? 'info' : 'success', evictionMessage || statusPrefix, {
+          persistent: skipped.length > 0,
+        });
       }
       setPendingImport(null);
       removeImportParam('shared', reference);
@@ -244,7 +262,7 @@ const GlobalSharedAssumptionsImport = () => {
         // snapshot first so intermediate renders cannot request it twice.
         handledSharedReferenceRef.current = requestReference;
 
-        if (hasUnsavedAssumptions) {
+        if (shouldConfirmImport) {
           setPendingImport({ kind: 'shared', reference: requestReference, snapshot });
         } else {
           applySharedSnapshot(snapshot, requestReference);
@@ -274,7 +292,7 @@ const GlobalSharedAssumptionsImport = () => {
   }, [
     applySharedSnapshot,
     hasConflictingImportParams,
-    hasUnsavedAssumptions,
+    shouldConfirmImport,
     pendingImport?.kind,
     pendingImport?.reference,
     removeImportParam,
@@ -298,7 +316,7 @@ const GlobalSharedAssumptionsImport = () => {
       return;
     }
 
-    if (hasUnsavedAssumptions) {
+    if (shouldConfirmImport) {
       setPendingImport({ kind: 'curated', reference: curatedReference, entry: curatedEntry });
       return;
     }
@@ -308,7 +326,7 @@ const GlobalSharedAssumptionsImport = () => {
   }, [
     applyCuratedEntry,
     curatedReference,
-    hasUnsavedAssumptions,
+    shouldConfirmImport,
     pendingImport?.kind,
     pendingImport?.reference,
     removeImportParam,
@@ -351,6 +369,11 @@ const GlobalSharedAssumptionsImport = () => {
 
       <SharedImportDecisionModal
         isOpen={showImportDecisionModal}
+        description={
+          persistencePaused
+            ? 'Some saved settings could not be read. Applying this link may overwrite them.'
+            : undefined
+        }
         onContinue={handleContinue}
         onCancel={handleCancel}
         isBusy={isLoadingSharedSnapshot}

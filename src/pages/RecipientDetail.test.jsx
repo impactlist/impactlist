@@ -68,6 +68,19 @@ describe('RecipientDetail', () => {
     }
   });
 
+  it.each(['khan-academy', 'thiel-fellowship'])('retains the analysis and calculator for %s', (id) => {
+    renderPage(id);
+    expect(screen.getByTestId('sample-calculator')).toBeInTheDocument();
+    expect(screen.getByTestId('markdown-content')).toBeInTheDocument();
+    expect(screen.queryByTestId('donation-table')).not.toBeInTheDocument();
+  });
+
+  it('explains old links to recipients no longer separately tracked', () => {
+    renderPage('university-of-toronto');
+    expect(screen.getByRole('heading', { name: 'University of Toronto' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Browse current recipients' })).toHaveAttribute('href', '/recipients');
+  });
+
   it('renders NotFound for an unknown recipient id', () => {
     renderPage('no-such-recipient');
 

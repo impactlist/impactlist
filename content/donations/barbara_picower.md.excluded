@@ -1,4 +1,6 @@
 ---
+# Historical receipts preserved for reconciliation only. These amounts are excluded
+# from the rankings. See the archived profile for the estate evidence and restore steps.
 donations:
   - date: 2011-12-31
     recipient: freedom-together-foundation

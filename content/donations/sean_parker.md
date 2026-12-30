@@ -92,4 +92,12 @@ donations:
       sean-parker: 1.0
     source: 'https://projects.propublica.org/nonprofits/organizations/274389819'
     notes: 'FY2023 contributions received per Sean N. Parker Foundation Form 990-PF, dated to fiscal year end. ProPublica shows FY2024 contributions received as USD 0, so no FY2024 row is added.'
+
+  - date: 2025-12-29
+    recipient: sean-n-parker-foundation
+    amount: 8_312_000
+    credit:
+      sean-parker: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/274389819/202623209349109467/full'
+    notes: 'FY2025 Form 990-PF, Schedule B, Parts I and II. Sean Parker donated artwork at the reported fair market value.'
 ---

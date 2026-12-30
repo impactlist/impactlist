@@ -82,11 +82,11 @@ donations:
 
   - date: 2013-12-31
     recipient: humanity-united
-    amount: 51_307_690
+    amount: 50_315_349
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/262583590'
-    notes: 'FY2013 Form 990-PF contributions received by Humanity United. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/humanity-united-262583590'
+    notes: 'FY2013 Form 990-PF, Schedule B. Only transfers from the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2014-12-31
     recipient: humanity-united
@@ -130,43 +130,27 @@ donations:
 
   - date: 2020-12-31
     recipient: humanity-united
-    amount: 42_484_053
+    amount: 42_259_453
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/262583590'
-    notes: 'FY2020 Form 990-PF contributions received by Humanity United. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/humanity-united-262583590'
+    notes: 'FY2020 Form 990-PF, Schedule B. Only transfers from the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2021-12-31
     recipient: humanity-united
-    amount: 34_903_492
+    amount: 34_584_200
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/262583590'
-    notes: 'FY2021 Form 990-PF contributions received by Humanity United. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/humanity-united-262583590'
+    notes: 'FY2021 Form 990-PF, Schedule B. Only transfers from the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2022-12-31
     recipient: humanity-united
-    amount: 46_660_762
+    amount: 46_403_375
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/262583590'
-    notes: 'FY2022 Form 990-PF contributions received by Humanity United. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
-
-  - date: 2023-12-31
-    recipient: humanity-united
-    amount: 30_682
-    credit:
-      pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/262583590'
-    notes: 'FY2023 Form 990-PF contributions received by Humanity United. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
-
-  - date: 2024-12-31
-    recipient: humanity-united
-    amount: 22_117_000
-    credit:
-      pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/262583590'
-    notes: 'FY2024 Form 990-PF contributions received by Humanity United. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/humanity-united-262583590'
+    notes: 'FY2022 Form 990-PF, Schedule B. Only transfers from the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2014-12-31
     recipient: democracy-fund
@@ -183,6 +167,14 @@ donations:
       pierre-omidyar: 1.0
     source: 'https://projects.propublica.org/nonprofits/organizations/383926408'
     notes: 'FY2015 Form 990-PF contributions received by Democracy Fund. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+
+  - date: 2016-12-31
+    recipient: democracy-fund
+    amount: 39_302_498
+    credit:
+      pierre-omidyar: 1.0
+    source: 'https://furp.org/org/democracy-fund-inc-383926408'
+    notes: 'FY2016 Form 990-PF, Schedule B. Only transfers listed under the Pierre M. Omidyar Trust are included. Other receipts could not be attributed to the household. Date represents fiscal year-end.'
 
   - date: 2017-12-31
     recipient: democracy-fund
@@ -234,113 +226,149 @@ donations:
 
   - date: 2024-12-31
     recipient: democracy-fund
-    amount: 63_363_700
+    amount: 35_732_200
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/383926408'
-    notes: 'FY2024 Form 990-PF contributions received by Democracy Fund. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/democracy-fund-inc-383926408'
+    notes: 'FY2024 Form 990-PF, Schedule B. Only transfers listed under the Pierre M. Omidyar Trust are included. Other receipts could not be attributed to the household. Date represents fiscal year-end.'
+
+  - date: 2010-12-31
+    recipient: hopelab-foundation
+    amount: 5_741_870
+    credit:
+      pierre-omidyar: 1.0
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2010 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust and Pamela K. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2011-12-31
     recipient: hopelab-foundation
-    amount: 6_288_676
+    amount: 6_275_216
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/770560011'
-    notes: 'FY2011 Form 990-PF contributions received by Hopelab Foundation. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2011 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust and Pamela K. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2012-12-31
     recipient: hopelab-foundation
-    amount: 1_965_049
+    amount: 1_635_000
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/770560011'
-    notes: 'FY2012 Form 990-PF contributions received by Hopelab Foundation. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2012 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2013-12-31
     recipient: hopelab-foundation
-    amount: 15_099_506
+    amount: 14_904_785
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/770560011'
-    notes: 'FY2013 Form 990-PF contributions received by Hopelab Foundation. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2013 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust and Pamela K. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2014-12-31
     recipient: hopelab-foundation
-    amount: 17_645_630
+    amount: 4_553_307
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/770560011'
-    notes: 'FY2014 Form 990-PF contributions received by Hopelab Foundation. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2014 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2015-12-31
     recipient: hopelab-foundation
-    amount: 7_454_115
+    amount: 7_261_962
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/770560011'
-    notes: 'FY2015 Form 990-PF contributions received by Hopelab Foundation. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2015 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust and Pamela K. Omidyar Trust are included. Date represents fiscal year-end.'
+
+  - date: 2016-12-31
+    recipient: hopelab-foundation
+    amount: 12_924_728
+    credit:
+      pierre-omidyar: 1.0
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2016 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust and Pamela K. Omidyar Trust are included. The named contributions sum to $12,933,728. We use the lower Part I total of $12,924,728 (https://projects.propublica.org/nonprofits/organizations/770560011). Date represents fiscal year-end.'
 
   - date: 2017-12-31
     recipient: hopelab-foundation
-    amount: 11_532_483
+    amount: 10_678_864
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/770560011'
-    notes: 'FY2017 Form 990-PF contributions received by Hopelab Foundation. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2017 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2018-12-31
     recipient: hopelab-foundation
-    amount: 13_492_776
+    amount: 12_864_100
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/770560011'
-    notes: 'FY2018 Form 990-PF contributions received by Hopelab Foundation. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2018 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2019-12-31
     recipient: hopelab-foundation
-    amount: 11_825_648
+    amount: 11_380_533
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/770560011'
-    notes: 'FY2019 Form 990-PF contributions received by Hopelab Foundation. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2019 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2020-12-31
     recipient: hopelab-foundation
-    amount: 17_472_756
+    amount: 16_916_453
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/770560011'
-    notes: 'FY2020 Form 990-PF contributions received by Hopelab Foundation. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2020 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2021-12-31
     recipient: hopelab-foundation
-    amount: 14_844_800
+    amount: 14_821_800
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/770560011'
-    notes: 'FY2021 Form 990-PF contributions received by Hopelab Foundation. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2021 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2022-12-31
     recipient: hopelab-foundation
-    amount: 11_427_075
+    amount: 10_170_575
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/770560011'
-    notes: 'FY2022 Form 990-PF contributions received by Hopelab Foundation. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
-
-  - date: 2023-12-31
-    recipient: hopelab-foundation
-    amount: 2_351_077
-    credit:
-      pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/770560011'
-    notes: 'FY2023 Form 990-PF contributions received by Hopelab Foundation. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2022 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
 
   - date: 2024-12-31
     recipient: hopelab-foundation
-    amount: 26_265_422
+    amount: 17_222_849
     credit:
       pierre-omidyar: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/770560011'
-    notes: 'FY2024 Form 990-PF contributions received by Hopelab Foundation. Recorded as an Omidyar family vehicle inflow; grants out are intentionally excluded.'
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2024 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
+
+  - date: 2025-12-31
+    recipient: hopelab-foundation
+    amount: 19_030_000
+    credit:
+      pierre-omidyar: 1.0
+    source: 'https://furp.org/org/hopelab-foundation-inc-770560011'
+    notes: 'FY2025 Form 990-PF, Schedule B. Only amounts listed under the Pierre M. Omidyar Trust are included. Date represents fiscal year-end.'
+
+  - date: 2026-12-10
+    recipient: hawaii-land-trust
+    amount: 91_900_000
+    credit:
+      pierre-omidyar: 1.0
+    source: 'https://www.sfgate.com/hawaii/article/ebay-founder-donate-hawaii-22575269.php'
+    notes: 'Pierre and Pam Omidyar donated 122 acres at Hanalei Iki on Kauaʻi. The amount is the reported land valuation. The trust confirms receipt in December (https://www.hilt.org/hanalei-iki). Date approximated by the announcement.'
+
+  - date: 2026-12-10
+    recipient: hawaii-land-trust
+    amount: 1_200_000
+    credit:
+      pierre-omidyar: 1.0
+    source: 'https://www.sfgate.com/hawaii/article/ebay-founder-donate-hawaii-22575269.php'
+    notes: 'Pierre and Pam Omidyar provided cash for stewardship in addition to the land. The trust also reported that the donors covered transfer expenses, which are excluded here. Date approximated by the announcement.'
 ---
+
+# Internal Notes
+
+[Humanity United’s Schedule B](https://furp.org/org/humanity-united-262583590) identifies a separate charitable fund in 2023 and a truncated Omidyar charitable entity in 2024 and 2025. Those transfers could already have been counted on the way into another vehicle, so none is added here.

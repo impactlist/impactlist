@@ -317,6 +317,56 @@ describe('savedAssumptionsStore', () => {
     expect(saveResult.errorCode).toBe('storage_write_failed');
   });
 
+  it('does not match a malformed set on the strength of just its valid sections', () => {
+    const assumptions = buildAssumptions(137);
+    expect(createComparableAssumptionsFingerprint({ ...assumptions, bogus: 1 })).toBe('');
+    expect(createComparableAssumptionsFingerprint({ ...assumptions, recipients: [] })).toBe('');
+  });
+
+  it('keeps the full local set through sharing and repeated imports of its compatible settings', () => {
+    const previous = buildAssumptions(140);
+    previous.recipients['university-of-toronto'] = {
+      categories: { education: { effects: [{ effectId: 'standard', disabled: true }] } },
+    };
+    const saved = saveNewAssumptions({ label: 'Prior values', assumptions: previous });
+    const link = attachSavedAssumptionsShareReference({
+      reference: 'older-set',
+      assumptions: { globalParameters: previous.globalParameters },
+    });
+    expect(link.entry.id).toBe(saved.entry.id);
+    expect(getSavedAssumptions()[0].skipped).toEqual(['University of Toronto']);
+    for (let i = 0; i < 2; i++) {
+      const result = upsertImportedSavedAssumptions({
+        label: 'Shared copy',
+        reference: 'older-set',
+        assumptions: { globalParameters: previous.globalParameters },
+      });
+      expect(result.wasExisting).toBe(true);
+      const stored = JSON.parse(localStorage.getItem(__internal.SAVED_ASSUMPTIONS_KEY));
+      expect(stored).toHaveLength(1);
+      expect(stored[0]).toMatchObject({
+        id: saved.entry.id,
+        label: 'Prior values',
+        source: 'local',
+        assumptions: previous,
+        fingerprint: saved.entry.fingerprint,
+        reference: 'older-set',
+      });
+    }
+  });
+
+  it('does not replace another snapshot link when two sets have matching values', () => {
+    const assumptions = buildAssumptions(140);
+    const original = saveNewAssumptions({ label: 'Prior link', assumptions, reference: 'first' });
+    const result = attachSavedAssumptionsShareReference({
+      reference: 'second',
+      preferredId: original.entry.id,
+      assumptions,
+    });
+    expect(result).toEqual({ ok: false, errorCode: 'not_found' });
+    expect(getSavedAssumptions()[0].reference).toBe('first');
+  });
+
   it('treats malformed or newly-unreadable localStorage as an empty library instead of throwing', () => {
     localStorage.setItem(__internal.SAVED_ASSUMPTIONS_KEY, 'not-json{{');
     vi.spyOn(console, 'error').mockImplementation(() => {});

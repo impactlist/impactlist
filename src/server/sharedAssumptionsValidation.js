@@ -12,6 +12,7 @@ import {
 import { createSharedAssumptionsError } from './sharedAssumptionsErrors.js';
 import { normalizeSharedUserAssumptions, serverDefaultAssumptions } from './sharedAssumptionsNormalization.js';
 import { validateAssumptionsShape } from '../utils/assumptionsNormalization.js';
+import { getStoredAssumptionsDefaults } from '../utils/assumptionsMigration.js';
 import { isPlainObject } from '../utils/typeGuards.js';
 
 const cloneJson = (value) => JSON.parse(JSON.stringify(value));
@@ -20,11 +21,11 @@ const invalidAssumptions = (message) => createSharedAssumptionsError(400, 'inval
 
 // Deep schema validation is shared with the client (assumptionsNormalization)
 // so the two can't drift; this wrapper just injects the server error type.
-const validateServerAssumptionsShape = (assumptions) => {
+const validateServerAssumptionsShape = (assumptions, defaults = serverDefaultAssumptions) => {
   if (!isPlainObject(assumptions)) {
     throw invalidAssumptions('Assumptions must be an object.');
   }
-  validateAssumptionsShape(assumptions, serverDefaultAssumptions, invalidAssumptions);
+  validateAssumptionsShape(assumptions, defaults, invalidAssumptions);
 };
 
 // Re-validate assumptions loaded back from storage before serving them to
@@ -32,7 +33,7 @@ const validateServerAssumptionsShape = (assumptions) => {
 // have drifted from the current data schema — would otherwise crash the app
 // of anyone importing them.
 export const validateStoredAssumptions = (assumptions) => {
-  validateServerAssumptionsShape(assumptions);
+  validateServerAssumptionsShape(assumptions, getStoredAssumptionsDefaults(assumptions, serverDefaultAssumptions));
 };
 
 export const normalizeSlug = (value) => {

@@ -12,10 +12,10 @@ Living status verified during June 2026 research from current biographical and b
 Dangote as alive, age 69, and active. Net worth uses Bloomberg Billionaires Index's $36.7 billion figure reported for
 June 2026.
 
-The single recorded row is the ~$1.25B endowment Dangote put into the Aliko Dangote Foundation (the quantifiable contribution into his vehicle); it is a deliberate conservative floor, since post-endowment personal top-ups are not separately quantified in public sources.
+Three equal estimates spread the foundation’s reported $1.25 billion endowment across 1994–2014. The individual transfer dates and any subsequent deposits from Dangote remain unknown.
 
 ## Excluded candidates
 
-- **Aliko Dangote Foundation program spending (~$35M/yr) and individual grants** (malnutrition program, university gifts, relief): excluded as downstream foundation outflows already captured by the endowment row.
-- **December 2025 pledge of ₦1 trillion (~$688M) over 10 years for Nigerian education**: excluded as a pledge/future commitment, not a completed transfer; revisit and record actual transfers as they are reported.
-- **Pledge of 25% of his wealth to the foundation**: excluded as an open-ended pledge with no completed-transfer figure.
+- Foundation grants to nutrition programs, universities and relief efforts use money already represented by the endowment.
+- The December 2025 education pledge of ₦1 trillion spans ten years. No separate personal payment was identified.
+- The earlier 25% pledge and [one-third succession plan discussed in July 2026](https://www.thisdaylive.com/2026/07/29/dangote-to-donate-one-third-of-wealth-to-charity-under-succession-plan/) describe intended future giving.

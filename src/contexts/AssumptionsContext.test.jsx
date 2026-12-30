@@ -2,6 +2,7 @@ import { act, render, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import React, { useEffect } from 'react';
 import { AssumptionsProvider, useAssumptions } from './AssumptionsContext';
+import { NotificationProvider } from './NotificationContext';
 import { globalParameters } from '../data/generatedData';
 import {
   ACTIVE_APPLIED_ASSUMPTIONS_KEY,
@@ -24,9 +25,11 @@ const renderWithProvider = async () => {
   let latestContext = null;
 
   const view = render(
-    <AssumptionsProvider>
-      <ContextProbe onContextChange={(ctx) => (latestContext = ctx)} />
-    </AssumptionsProvider>
+    <NotificationProvider>
+      <AssumptionsProvider>
+        <ContextProbe onContextChange={(ctx) => (latestContext = ctx)} />
+      </AssumptionsProvider>
+    </NotificationProvider>
   );
 
   await waitFor(() => {
@@ -37,6 +40,15 @@ const renderWithProvider = async () => {
     getContext: () => latestContext,
     unmount: view.unmount,
   };
+};
+
+const blockStorageRead = (storage, blockedKey) => {
+  const getItem = Storage.prototype.getItem;
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  return vi.spyOn(Storage.prototype, 'getItem').mockImplementation(function (key) {
+    if (this === storage && key === blockedKey) throw new Error('Access denied');
+    return getItem.call(this, key);
+  });
 };
 
 // A cost field valid for the given base effect's type: overriding or
@@ -173,28 +185,53 @@ describe('AssumptionsContext integration', () => {
     expect(getContext().userAssumptions).toBeNull();
     expect(sessionStorage.getItem('customEffectsData')).toBeNull();
     expect(console.error).toHaveBeenCalledWith(
-      'Discarding corrupted applied assumptions from sessionStorage',
+      'Could not load applied assumptions from sessionStorage',
       expect.any(Error)
     );
   });
 
-  it('mounts with defaults when the session fallback becomes unreadable after its availability probe', async () => {
-    const originalGetItem = Storage.prototype.getItem;
-    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(function (key) {
-      if (this === sessionStorage && key === 'customEffectsData') {
-        throw new Error('SecurityError: storage access was revoked');
-      }
-      return originalGetItem.call(this, key);
-    });
-    vi.spyOn(console, 'error').mockImplementation(() => {});
+  it('leaves both stores untouched after a blocked session read until an explicit reset', async () => {
+    const stored = JSON.stringify({ globalParameters: { timeLimit: globalParameters.timeLimit + 4 } });
+    sessionStorage.setItem(SESSION_APPLIED_ASSUMPTIONS_KEY, stored);
+    const blocked = blockStorageRead(sessionStorage, SESSION_APPLIED_ASSUMPTIONS_KEY);
 
     const { getContext } = await renderWithProvider();
+    blocked.mockRestore();
 
     expect(getContext().userAssumptions).toBeNull();
+    expect(localStorage.getItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY)).toBeNull();
+    expect(sessionStorage.getItem(SESSION_APPLIED_ASSUMPTIONS_KEY)).toBe(stored);
     expect(console.error).toHaveBeenCalledWith(
       'Could not read applied assumptions from sessionStorage; trying fallback',
       expect.any(Error)
     );
+
+    act(() => getContext().setAllUserAssumptions(null));
+    expect(localStorage.getItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY)).toBe('null');
+    expect(sessionStorage.getItem(SESSION_APPLIED_ASSUMPTIONS_KEY)).toBeNull();
+  });
+
+  it('uses the session fallback without rewriting either copy until the next edit', async () => {
+    const stored = JSON.stringify({ globalParameters: { timeLimit: globalParameters.timeLimit + 4 } });
+    const limit = globalParameters.timeLimit + 2;
+    const fallback = JSON.stringify({
+      globalParameters: { timeLimit: limit, discountRate: globalParameters.discountRate },
+    });
+    localStorage.setItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY, stored);
+    sessionStorage.setItem(SESSION_APPLIED_ASSUMPTIONS_KEY, fallback);
+    const blocked = blockStorageRead(localStorage, ACTIVE_APPLIED_ASSUMPTIONS_KEY);
+
+    const { getContext } = await renderWithProvider();
+    blocked.mockRestore();
+    expect(getContext().userAssumptions).toEqual({ globalParameters: { timeLimit: limit } });
+    expect(localStorage.getItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY)).toBe(stored);
+    expect(sessionStorage.getItem(SESSION_APPLIED_ASSUMPTIONS_KEY)).toBe(fallback);
+
+    const next = globalParameters.timeLimit + 5;
+    act(() => getContext().updateGlobalParameterValue('timeLimit', next));
+    const updated = { globalParameters: { timeLimit: next } };
+    expect(JSON.parse(localStorage.getItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY))).toEqual(updated);
+    expect(JSON.parse(sessionStorage.getItem(SESSION_APPLIED_ASSUMPTIONS_KEY))).toEqual(updated);
   });
 
   it('keeps applied assumptions usable when a later session mirror write exceeds quota', async () => {

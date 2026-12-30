@@ -45,10 +45,11 @@ donations:
 
   - date: 2021-05-12
     recipient: india-covid-crypto-relief-fund
-    amount: 463_000_000
+    amount: 463_898_925
     credit:
       vitalik-buterin: 1.0
     source: 'https://updates.cryptorelief.in/p/what-happened-to-the-shib-donation'
+    notes: 'Valued at actual sale proceeds in USDC, as reported by Crypto Relief. The fund later transferred $100 million for Balvi and $90 million for Kanro. Those transfers and the grants made from them are excluded as separate gifts.'
 
   - date: 2021-05-12
     recipient: gitcoin
@@ -106,61 +107,21 @@ donations:
       vitalik-buterin: 1.0
     source: 'https://cointelegraph.com/news/vitalik-buterin-quietly-donates-5m-eth-to-aid-ukraine-as-total-tracked-crypto-donations-reach-133m'
 
-  - date: 2022-04-22
-    recipient: patient-led-research-collaborative
-    amount: 3_000_000
-    credit:
-      vitalik-buterin: 1.0
-    source: 'https://patientresearchcovid19.com/balvi-press-release/'
-
-  - date: 2022-05-12
+  - date: 2022-05-06
     recipient: dogecoin-foundation
     amount: 1_000_000
     credit:
       vitalik-buterin: 1.0
-    source: 'https://www.forbesindia.com/article/crypto-made-easy/vitalik-buterin-donates-1-billion-in-eth-to-dogecoin-foundation/76361/1'
+    source: 'https://foundation.dogecoin.com/blog/2022-12-20-fantoumi/'
+    notes: '500 ETH. Rounded down to $1 million. Date estimated from the transfer age of about ten days in the May 16 report at https://www.benzinga.com/news/22/05/27211462/vitalik-buterin-sends-dogecoin-foundation-500-ethereum-coins-worth-more-than-1m'
 
-  - date: 2022-05-13
-    recipient: unsw-kirby-institute
-    amount: 4_000_000
+  - date: 2022-11-02
+    recipient: dogecoin-foundation
+    amount: 2_900_000
     credit:
       vitalik-buterin: 1.0
-    source: 'https://www.kirby.unsw.edu.au/news/major-crypto-gift-fund-kirby-institute-open-source-artificial-intelligence-tool-prevent'
-
-  - date: 2022-06-13
-    recipient: balvi-philanthropic-fund
-    amount: 10_000_000
-    credit:
-      vitalik-buterin: 1.0
-    source: 'https://observer.com/2023/06/ethereum-vitalik-buterin-donation-crypto-covid/'
-
-  - date: 2022-09-07
-    recipient: long-covid-research-initiative
-    amount: 15_000_000
-    credit:
-      vitalik-buterin: 1.0
-    source: 'https://techcrunch.com/2022/09/07/new-uk-nonprofit-startup-battles-long-covid-with-the-backing-of-ethereum-co-creator-vitalik-buterin/'
-
-  - date: 2022-11-01
-    recipient: university-of-maryland-school-of-public-health
-    amount: 9_400_000
-    credit:
-      vitalik-buterin: 1.0
-    source: 'https://today.umd.edu/record-breaking-9-4m-crypto-gift-to-fund-study-of-air-disinfection-to-prevent-future-pademics'
-
-  - date: 2023-03-07
-    recipient: university-of-california-san-diego-airborne-institute
-    amount: 15_000_000
-    credit:
-      vitalik-buterin: 1.0
-    source: 'https://today.ucsd.edu/story/uc-san-diego-receives-15m-cryptocurrency-donation-largest-for-research-on-airborne-pathogens'
-
-  - date: 2023-11-01
-    recipient: long-covid-research-initiative
-    amount: 15_000_000
-    credit:
-      vitalik-buterin: 1.0
-    source: 'https://www.biospace.com/article/releases/polybio-research-foundation-receives-15m-for-extended-long-covid-research-and-clinical-trials/'
+    source: 'https://foundation.dogecoin.com/blog/2022-12-20-fantoumi/'
+    notes: 'The foundation confirms 20 million DOGE in addition to the 500 ETH received in May. Transfer date and approximate dollar value from https://coinswitch.co/switch/news/vitalik-buterin-makes-another-donation-to-dogecoin-foundation/'
 
   - date: 2024-08-14
     recipient: ea-animal-welfare-fund
@@ -183,14 +144,6 @@ donations:
       vitalik-buterin: 1.0
     source: 'https://incrypted.com/en/vitalik-buterin-donated-more-1-million-four-ukrainian-charitable-organizations/'
     notes: '400 ETH split evenly across four Ukrainian nonprofits: United Humanitarian Front, Crystal Hearts, Polymath-Kids, and Wings of Justice'
-
-  - date: 2024-10-31
-    recipient: varro-life-sciences
-    amount: 20_000_000
-    credit:
-      vitalik-buterin: 1.0
-    source: 'https://www.businesswire.com/news/home/20241031135380/en/Varro-Receives-%2420-Million-from-Vitalik-Buterin-to-Support-Development-of-Cutting-Edge-Pathogen-Biosensor-Technology'
-    notes: '$20M in USDC via his Kanro fund for open-source pathogen biosensor technology'
 
   - date: 2024-11-26
     recipient: coin-center
@@ -267,4 +220,12 @@ donations:
       vitalik-buterin: 1.0
     source: 'https://coinness.com/en/news/1157010'
     notes: '64 ETH, reported as worth approximately $150K.'
+
+  - date: 2026-10-28
+    recipient: kanro
+    amount: 1_000_000
+    credit:
+      vitalik-buterin: 1.0
+    source: 'https://cryptobriefing.com/vitalik-buterin-1m-usdc-kanro-fund/'
+    notes: 'One million USDC transferred to Kanro from a wallet attributed to Buterin. Dated in UTC, October 27 in the US reporting time zone. Transaction reference https://etherscan.io/tx/0x8f42dc680b98fe43d07fd426921c0e2a5e667adc2769b7614d8d4a45b8ccd5c5'
 ---

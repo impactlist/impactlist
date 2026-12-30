@@ -76,6 +76,14 @@ donations:
     source: 'https://www.sandiegouniontribune.com/2020/09/04/national-university-holds-off-on-name-change-after-reports-of-t-denny-sanford-investigation/'
     notes: 'Approximate date: September 2020 San Diego Union-Tribune/La Jolla Light coverage says Sanford had given UCSD $100M the previous year to establish the T. Denny Sanford Institute for Empathy and Compassion.'
 
+  - date: 2019-03-12
+    recipient: sanford-health
+    amount: 25_000_000
+    credit:
+      t-denny-sanford: 1.0
+    source: 'https://news.sanfordhealth.org/news-release/sanford-health-va-create-partnership-to-help-veterans/'
+    notes: 'Sanford Health and the Department of Veterans Affairs identified a $25 million gift from Sanford to fund the PHASER genetic testing program for veterans. The date is the announcement date. The separate matching fundraising effort is excluded. See also https://news.va.gov/57459/precision-health-initiative-brings-genetic-testing-veterans/.'
+
   - date: 2019-10-08
     recipient: national-university
     amount: 350_000_000
@@ -118,5 +126,5 @@ donations:
 - Excluded downstream grants or program spending by Sanford Health, UC San Diego, National University, and other recipients; rows record direct gifts from Sanford to the recipient institution.
 - Excluded the reported 2007 $20M pediatric-research pledge through Sanford Health to Burnham/Sanford-Burnham to avoid double-counting the already-recorded Sanford Health gift stream absent evidence of a separate direct payment from Sanford.
 - Excluded the reported 2014 Sanford-Burnham $275M pledge / later $200M reduced commitment because sources characterize it as a pledge and later reporting shows it was reduced.
-- Excluded small or weakly sourced named gifts (including Horatio Alger scholarships, San Diego Zoo, Ava's House, and PHASeR) unless a reachable source in this pass gave the amount, recipient, and completed-gift framing clearly enough for a row.
+- Excluded small or weakly sourced named gifts (including Horatio Alger scholarships, San Diego Zoo and Ava's House) unless a reachable source in this pass gave the amount, recipient, and completed-gift framing clearly enough for a row.
 - Sanford Health's 2025 article says Sanford has given nearly $2B to Sanford Health since 2004. I did not create a remainder row because the statement is approximate and overlaps the itemized Sanford Health gifts above.

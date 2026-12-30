@@ -16,14 +16,6 @@ const getStorageSources = () => ({
   },
 });
 
-const removeInvalidValue = ({ label, storage, key }) => {
-  try {
-    storage.removeItem(key);
-  } catch (error) {
-    console.error(`Could not remove invalid applied assumptions from ${label}`, error);
-  }
-};
-
 const hasStoredValue = ({ label, storage, key }) => {
   try {
     return storage.getItem(key) !== null;
@@ -58,9 +50,12 @@ const persistToSource = ({ label, storage, key }, serialized) => {
  * generated defaults live in AssumptionsContext. A valid value that
  * normalizes to null means "use defaults" and is authoritative; only an
  * unreadable or invalid durable value falls through to the session mirror.
+ * A blocked read pauses automatic saves, even if the fallback is invalid.
+ * Malformed data alone can safely be replaced with the normalized fallback.
  */
 export const loadActiveAppliedAssumptions = (normalizeAssumptions) => {
   const { durable, session } = getStorageSources();
+  let problem = null;
 
   // This order is the precedence contract: browser-wide state, including an
   // explicit reset tombstone, must win over a stale per-tab mirror.
@@ -69,26 +64,24 @@ export const loadActiveAppliedAssumptions = (normalizeAssumptions) => {
     try {
       serialized = source.storage.getItem(source.key);
     } catch (error) {
+      problem = 'unreadable';
       console.error(`Could not read applied assumptions from ${source.label}; trying fallback`, error);
       continue;
     }
 
-    if (!serialized) {
+    if (serialized === null) {
       continue;
     }
 
     try {
-      return normalizeAssumptions(JSON.parse(serialized));
+      return { value: normalizeAssumptions(JSON.parse(serialized)), problem };
     } catch (error) {
-      // Persisted data can outlive content/schema updates. An incompatible
-      // value must not brick every future visit, so discard it and try the
-      // compatibility mirror before falling back to defaults.
-      console.error(`Discarding corrupted applied assumptions from ${source.label}`, error);
-      removeInvalidValue(source);
+      console.error(`Could not load applied assumptions from ${source.label}`, error);
+      problem ??= 'invalid';
     }
   }
 
-  return null;
+  return { value: null, problem };
 };
 
 /**

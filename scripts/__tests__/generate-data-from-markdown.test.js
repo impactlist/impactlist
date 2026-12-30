@@ -936,3 +936,61 @@ describe('pipeline strictness', () => {
     expect(robots).toContain('Sitemap: https://example.org/sitemap.xml');
   });
 });
+
+describe('foundation allocations and lifetime profiles', () => {
+  const setup = (allocation) => {
+    const dir = setupWorkspaceFromFixture('donation-validation');
+    const write = (relative, text) => fs.writeFileSync(path.join(dir, 'content', relative), text);
+    write(
+      'categories/other.md',
+      fs.readFileSync(path.join(dir, 'content/categories/health.md'), 'utf8').replace('id: health', 'id: other')
+    );
+    write(
+      'recipients/recipient_one.md',
+      [
+        '---',
+        'id: recipient_one',
+        'name: Fund',
+        'categories:',
+        '  - id: health',
+        allocation,
+        '  - id: other',
+        '    fraction: remainder',
+        '---',
+      ].join('\n')
+    );
+    return dir;
+  };
+
+  it('dilutes a fixed grant when deposits increase without creating new payments', async () => {
+    for (const amount of [500, 1000]) {
+      const dir = setup('    amount: 100');
+      const file = path.join(dir, 'content/donations/donor_a.md');
+      fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('amount: 500', 'amount: ' + amount));
+      const result = runGenerator(dir);
+      expect(result.status, result.stderr).toBe(0);
+      const data = await loadGeneratedModule(dir);
+      expect(data.donations).toHaveLength(1);
+      const { health, other } = data.recipientsById.recipient_one.categories;
+      expect(health.fraction * amount).toBeCloseTo(100);
+      expect(other.fraction * amount).toBeCloseTo(amount - 100);
+    }
+  });
+
+  it.each([
+    ['    amount: 510', /fraction/],
+    ['    fraction: 0.5\n    amount: 100', /instead of a fraction/],
+    ['    amount: 100\n    grants: [{recipient: school, amount: 50}]', /unknown field 'grants'/],
+  ])('rejects invalid foundation allocation %s', (allocation, error) => {
+    const result = runGenerator(setup(allocation));
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(error);
+  });
+
+  it('rejects posthumous gifts in a lifetime ledger', () => {
+    const dir = setup('    amount: 100');
+    const file = path.join(dir, 'content/donors/donor_a.md');
+    fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('---', '---\ndeathDate: 2021-01-01'));
+    expect(runGenerator(dir).stderr).toMatch(/after the donor's death/);
+  });
+});

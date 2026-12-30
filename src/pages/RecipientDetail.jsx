@@ -1,4 +1,5 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { recipientHistory } from '../constants/recipientHistory';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import BackButton from '../components/shared/BackButton';
@@ -96,7 +97,26 @@ const RecipientDetail = () => {
 
   const rawChartData = useCategoryChartData(combinedAssumptions, pageData?.recipientDonations ?? EMPTY_DONATIONS);
   const { chartData, chartView, isTransitioning, handleChartViewChange } = useChartViewTransition(rawChartData);
-  useDocumentTitle(pageData?.recipientInfo.name);
+  const retired = Object.hasOwn(recipientHistory, recipientId) ? recipientHistory[recipientId] : null;
+  useDocumentTitle(pageData?.recipientInfo.name ?? retired?.names.at(-1));
+
+  if (!recipient && retired) {
+    return (
+      <div className="impact-page">
+        <BackButton fallbackTo="/recipients" />
+        <div className="impact-page__container">
+          <h1 className="impact-page__title">{retired.names.at(-1)}</h1>
+          <p className="mb-4">
+            We previously listed this recipient. Its donations are no longer tracked separately. Some grants are now
+            counted through the foundations that funded them.
+          </p>
+          <Link className="impact-link" to="/recipients">
+            Browse current recipients
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   if (!recipient) {
     return <NotFound message={`No recipient found with ID "${recipientId}".`} />;
@@ -126,6 +146,12 @@ const RecipientDetail = () => {
       >
         {/* Recipient name */}
         <h1 className="impact-page__title">{recipientInfo.name}</h1>
+        {recipientDonations.length === 0 && (
+          <p className="mb-4 text-muted">
+            No direct gifts from currently ranked donors are recorded here. You can still explore the estimate and
+            calculate a donation.
+          </p>
+        )}
         <AssumptionsSelector />
 
         {/* Recipient stats card */}
@@ -184,7 +210,7 @@ const RecipientDetail = () => {
         </div>
 
         {/* Donations list */}
-        <EntityDonationTable donations={recipientDonations} entityType="recipient" />
+        {recipientDonations.length > 0 && <EntityDonationTable donations={recipientDonations} entityType="recipient" />}
       </motion.div>
     </motion.div>
   );

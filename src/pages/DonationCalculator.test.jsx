@@ -368,7 +368,56 @@ describe('DonationCalculator persistence', () => {
     });
   });
 
-  it('drops specific donations that can no longer be computed (missing date / stale recipient) and keeps the rest', async () => {
+  it('uses stable IDs over stale names and never transfers a missing ID to a namesake', () => {
+    const recipientName = 'Against Malaria Foundation';
+    const donation = { date: '2024', amount: 100, recipientName };
+    const missing = { ...donation, id: 'retired', recipientId: 'retired-org' };
+    localStorage.setItem(
+      'specificDonations',
+      JSON.stringify([
+        { ...donation, id: 'by-name' },
+        { ...donation, id: 'by-id', recipientName: 'Previous name', recipientId: 'against-malaria-foundation' },
+        missing,
+      ])
+    );
+
+    renderCalculator();
+
+    const stored = JSON.parse(localStorage.getItem('specificDonations'));
+    expect(stored).toEqual([
+      { ...donation, id: 'by-name', recipientId: 'against-malaria-foundation' },
+      { ...donation, id: 'by-id', recipientId: 'against-malaria-foundation' },
+      missing,
+    ]);
+    expect(screen.getByTestId('calculator-total-donated-value')).toHaveTextContent('$200');
+    expect(screen.queryByText(/was discarded/)).toBeNull();
+  });
+
+  it('lets the user repair a custom donation whose cause has disappeared', () => {
+    const donation = {
+      id: 'old-custom',
+      date: '2023',
+      amount: 150,
+      recipientName: 'Local Aid',
+      isCustomRecipient: true,
+      categoryId: 'retired-cause',
+      multiplier: 2,
+    };
+    localStorage.setItem('specificDonations', JSON.stringify([donation]));
+    renderCalculator();
+
+    expect(screen.getByTestId('calculator-total-donated-value')).toHaveTextContent('$0');
+    expect(JSON.parse(localStorage.getItem('specificDonations'))).toEqual([donation]);
+    fireEvent.click(screen.getByTitle('Edit donation'));
+    const modal = within(screen.getByRole('dialog'));
+    expect(modal.getByLabelText('Cause')).toHaveValue('');
+    fireEvent.change(modal.getByLabelText('Cause'), { target: { value: 'global-health' } });
+    fireEvent.click(modal.getByRole('button', { name: 'Update Donation' }));
+    expect(screen.getByTestId('calculator-total-donated-value')).toHaveTextContent('$150');
+    expect(screen.queryByText('Needs review')).toBeNull();
+  });
+
+  it('drops malformed donations but keeps unavailable recipients for reassignment', async () => {
     localStorage.setItem(
       'specificDonations',
       JSON.stringify([
@@ -393,7 +442,7 @@ describe('DonationCalculator persistence', () => {
         },
         // Existing-recipient reference that no longer resolves — would throw.
         {
-          id: 'drop-stale-recipient',
+          id: 'stale-recipient',
           recipientName: 'A Charity That No Longer Exists In The Data',
           amount: 5000,
           date: '2024',
@@ -410,11 +459,11 @@ describe('DonationCalculator persistence', () => {
       await screen.findByText("Some saved calculator data couldn't be loaded and was discarded.")
     ).toBeInTheDocument();
 
-    // The save effect re-persists only the usable donation.
+    expect(screen.getByText('Needs review')).toBeInTheDocument();
+    expect(screen.getByTestId('calculator-total-donated-value')).toHaveTextContent('$5,000');
     await waitFor(() => {
       const stored = JSON.parse(localStorage.getItem('specificDonations'));
-      expect(stored).toHaveLength(1);
-      expect(stored[0].id).toBe('keep');
+      expect(stored.map(({ id }) => id)).toEqual(['keep', 'stale-recipient']);
     });
   });
 });

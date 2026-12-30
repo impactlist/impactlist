@@ -87,4 +87,20 @@ donations:
       reed-hastings: 1.0
     source: 'https://www.bowdoin.edu/news/2025/03/announcing-the-hastings-initiative-for-ai-and-humanity.html'
     notes: 'Largest gift in Bowdoin College history, to launch the Hastings Initiative for AI and Humanity.'
+
+  - date: 2022-02-21
+    recipient: brown-university
+    amount: 5_000_000
+    credit:
+      reed-hastings: 1.0
+    source: 'https://www.brown.edu/news/2022-02-21/tougaloo'
+    notes: 'Half of Reed Hastings and Patty Quillin’s $10 million joint gift, for the Brown–Tougaloo Partnership Scholarship Fund at Brown. The announcement date is used because the payment date was not disclosed.'
+
+  - date: 2022-02-21
+    recipient: tougaloo-college
+    amount: 5_000_000
+    credit:
+      reed-hastings: 1.0
+    source: 'https://www.brown.edu/news/2022-02-21/tougaloo'
+    notes: 'Half of Reed Hastings and Patty Quillin’s $10 million joint gift, for the Tougaloo endowment and need-based scholarships. The announcement date is used because the payment date was not disclosed.'
 ---

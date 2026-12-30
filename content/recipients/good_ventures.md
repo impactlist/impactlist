@@ -25,7 +25,9 @@ categories:
   - id: ai-risk
     fraction: 0.08
   - id: ai-capabilities
-    fraction: 0.006
+    amount: 30_000_000
+  - id: other
+    fraction: remainder
 ---
 
 # Notes
@@ -34,11 +36,9 @@ Coefficient Giving directs a substantial amount of Good Ventures' grantmaking. I
 
 Coefficient Giving (then Open Philanthropy) [gave \$30 million to OpenAI](https://web.archive.org/web/20251113230738/https://www.openphilanthropy.org/grants/openai-general-support/) in
 March 2017, believing it was an AI safety donation.
-However, we categorize this as an AGI Development donation.
+However, we categorize this as an AGI Development donation. We allocate exactly \$30 million of the recorded deposits to this project, leaving the unassigned balance in Other. Later deposits do not increase the estimated grant.
 
-# Internal Notes
-
-We're approximating the 30 million donation by 0.6% of their total spending, since we're currently not tracking donations from foundations but instead are estimating their donations to each cause. The 0.6% might need to be updated in the future if we add more spending for them. But it may also be reasonable to assume their future distribution will be the same as their past distribution until we do a more thorough investigation.
+The AI risk allocation includes [\$1,186,000 in 2015](https://coefficientgiving.org/funds/navigating-transformative-ai/?grant_year=2015) for the [Future of Life Institute](/recipient/future-of-life-institute). This accounts for about 0.2% of the estimated \$602.6 million AI risk budget. The program funds several organizations, so we use the [AI risk estimate](/cause/ai-risk) for the full amount.
 
 # Justification of cost per life
 

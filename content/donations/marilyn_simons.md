@@ -38,7 +38,7 @@ donations:
   #   - Paul Simons Foundation Jul-Dec 2020 stub period: $2 (de minimis).
   #   - Simons Foundation CY2021-CY2024 and Nick Simons Foundation
   #     FY2017/FY2021-FY2024 contributions received were $0 (verified) - noted
-  #     so the next researcher needn't re-derive it. SF FY2025 not yet filed.
+  #     so the next researcher needn't re-derive it.
   #   - Jim's post-death estate transfers (if any) are his, not Marilyn's.
   # ============================================================================
 
@@ -204,6 +204,14 @@ donations:
       marilyn-simons: 1.0
     source: 'https://projects.propublica.org/nonprofits/organizations/133794889'
     notes: 'Half of $120,000,000 contributions received for CY2019 per the IRS financial extract (ProPublica). The filing was paper-filed and no public Schedule B exists; contributor presumed James/Marilyn Simons, consistent with every Schedule B observed 2002-2018.'
+
+  - date: 2025-12-31
+    recipient: simons-foundation
+    amount: 20_895_000
+    credit:
+      marilyn-simons: 1.0
+    source: 'https://furp.org/org/simons-foundation-inc-133794889'
+    notes: 'FY2025 Form 990-PF, Schedule B names Marilyn Simons for $20,895,000, including $18,270,000 in noncash gifts. The remaining $266.5 million of the foundation’s $287,395,000 total came from the Nathaniel, Elizabeth and Audrey Simons Delaware trusts. Only Marilyn’s contribution is credited, dated at year-end.'
 
   # --- Paul Simons Foundation (EIN 13-3937693) inflows ---
   # Memorial foundation for son Paul (d. 1996); funds Avalon Nature Preserve in

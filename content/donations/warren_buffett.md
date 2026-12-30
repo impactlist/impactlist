@@ -966,4 +966,68 @@ donations:
       warren-buffett: 1.0
     source: 'https://www.sec.gov/Archives/edgar/data/1067983/000119312526239886/xslF345X06/ownership.xml'
     notes: "SEC Form 4 reports a gift of 160 Berkshire Hathaway Class B shares to a charitable organization. Amount computed from the reported share count and BRK.B's $486.38 close on the transaction date."
+
+  - date: 2026-07-14
+    recipient: susan-thompson-buffett-foundation
+    amount: 4_419_810_000
+    credit:
+      warren-buffett: 1.0
+    source: 'https://www.sec.gov/Archives/edgar/data/1067983/000119312526304838/xslSCHEDULE_13D_X02/primary_doc.xml'
+    notes: 'Buffett reports a completed gift of 9,000,000 Berkshire Hathaway Class B shares in Schedule 13D/A, Item 5(c). Estimated at the BRK.B closing price of $491.09 on the gift date (https://finance.yahoo.com/quote/BRK-B/history/).'
+
+  - date: 2026-07-14
+    recipient: sherwood-foundation
+    amount: 491_090_000
+    credit:
+      warren-buffett: 1.0
+    source: 'https://www.sec.gov/Archives/edgar/data/1067983/000119312526304838/xslSCHEDULE_13D_X02/primary_doc.xml'
+    notes: 'Buffett reports a completed gift of 1,000,000 Berkshire Hathaway Class B shares in Schedule 13D/A, Item 5(c). Estimated at the BRK.B closing price of $491.09 on the gift date (https://finance.yahoo.com/quote/BRK-B/history/).'
+
+  - date: 2026-07-14
+    recipient: howard-g-buffett-foundation
+    amount: 491_090_000
+    credit:
+      warren-buffett: 1.0
+    source: 'https://www.sec.gov/Archives/edgar/data/1067983/000119312526304838/xslSCHEDULE_13D_X02/primary_doc.xml'
+    notes: 'Buffett reports a completed gift of 1,000,000 Berkshire Hathaway Class B shares in Schedule 13D/A, Item 5(c). Estimated at the BRK.B closing price of $491.09 on the gift date (https://finance.yahoo.com/quote/BRK-B/history/).'
+
+  - date: 2026-07-14
+    recipient: novo-foundation
+    amount: 491_090_000
+    credit:
+      warren-buffett: 1.0
+    source: 'https://www.sec.gov/Archives/edgar/data/1067983/000119312526304838/xslSCHEDULE_13D_X02/primary_doc.xml'
+    notes: 'Buffett reports a completed gift of 1,000,000 Berkshire Hathaway Class B shares in Schedule 13D/A, Item 5(c). Estimated at the BRK.B closing price of $491.09 on the gift date (https://finance.yahoo.com/quote/BRK-B/history/).'
+
+  - date: 2026-11-16
+    recipient: susan-thompson-buffett-foundation
+    amount: 2_187_616_500
+    credit:
+      warren-buffett: 1.0
+    source: 'https://www.sec.gov/Archives/edgar/data/1067983/000119312526465884/xslSCHEDULE_13D_X02/primary_doc.xml'
+    notes: 'Buffett reports a completed gift of 3,690,000 Berkshire Hathaway Class B shares in Schedule 13D/A, Item 5(c). Estimated at the BRK.B closing price of $592.85 on the gift date (https://finance.yahoo.com/quote/BRK-B/history/).'
+
+  - date: 2026-11-16
+    recipient: sherwood-foundation
+    amount: 1_093_808_250
+    credit:
+      warren-buffett: 1.0
+    source: 'https://www.sec.gov/Archives/edgar/data/1067983/000119312526465884/xslSCHEDULE_13D_X02/primary_doc.xml'
+    notes: 'Buffett reports a completed gift of 1,845,000 Berkshire Hathaway Class B shares in Schedule 13D/A, Item 5(c). Estimated at the BRK.B closing price of $592.85 on the gift date (https://finance.yahoo.com/quote/BRK-B/history/).'
+
+  - date: 2026-11-16
+    recipient: howard-g-buffett-foundation
+    amount: 1_093_808_250
+    credit:
+      warren-buffett: 1.0
+    source: 'https://www.sec.gov/Archives/edgar/data/1067983/000119312526465884/xslSCHEDULE_13D_X02/primary_doc.xml'
+    notes: 'Buffett reports a completed gift of 1,845,000 Berkshire Hathaway Class B shares in Schedule 13D/A, Item 5(c). Estimated at the BRK.B closing price of $592.85 on the gift date (https://finance.yahoo.com/quote/BRK-B/history/).'
+
+  - date: 2026-11-16
+    recipient: novo-foundation
+    amount: 1_093_808_250
+    credit:
+      warren-buffett: 1.0
+    source: 'https://www.sec.gov/Archives/edgar/data/1067983/000119312526465884/xslSCHEDULE_13D_X02/primary_doc.xml'
+    notes: 'Buffett reports a completed gift of 1,845,000 Berkshire Hathaway Class B shares in Schedule 13D/A, Item 5(c). Estimated at the BRK.B closing price of $592.85 on the gift date (https://finance.yahoo.com/quote/BRK-B/history/).'
 ---

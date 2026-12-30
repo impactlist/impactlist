@@ -12,6 +12,7 @@ import {
   SAVED_ASSUMPTIONS_CHANGED_EVENT,
   setActiveSavedAssumptionsId,
 } from '../utils/savedAssumptionsStore';
+import { describeSkippedOverrides } from '../utils/assumptionsMigration';
 import { getAssumptionsLoadRequest } from '../utils/assumptionsLoadHelpers';
 import { getActiveAssumptionsLabel } from '../utils/assumptionsSelectorDisplayPreference';
 
@@ -148,6 +149,27 @@ const useAssumptionsLibrary = ({ notifyOnEntrySwitch = false } = {}) => {
     [refreshSavedAssumptions]
   );
 
+  const activateEntry = useCallback(
+    (entry, matching = false) => {
+      if (entry.source !== 'curated' && !markSavedAssumptionsLoaded(entry.id).ok) {
+        showNotification('error', STORAGE_ERROR_MESSAGE);
+        return;
+      }
+      persistAsActive(entry.id);
+      if (entry.skipped?.length) {
+        showNotification('info', describeSkippedOverrides(entry.skipped), { persistent: true });
+      } else if (matching && notifyOnEntrySwitch) {
+        showNotification(
+          'info',
+          activeSavedAssumptionsId === entry.id
+            ? 'These assumptions are already loaded.'
+            : 'Switched active saved assumptions entry.'
+        );
+      }
+    },
+    [activeSavedAssumptionsId, notifyOnEntrySwitch, persistAsActive, showNotification]
+  );
+
   const applySavedAssumptionsEntry = useCallback(
     (entry) => {
       if (!entry?.assumptions) {
@@ -165,20 +187,9 @@ const useAssumptionsLibrary = ({ notifyOnEntrySwitch = false } = {}) => {
         return;
       }
 
-      if (entry.source === 'curated') {
-        persistAsActive(entry.id);
-        return;
-      }
-
-      const loadedResult = markSavedAssumptionsLoaded(entry.id);
-      if (!loadedResult.ok) {
-        showNotification('error', STORAGE_ERROR_MESSAGE);
-        return;
-      }
-
-      persistAsActive(entry.id);
+      activateEntry(entry);
     },
-    [persistAsActive, setAllUserAssumptions, showNotification]
+    [activateEntry, setAllUserAssumptions, showNotification]
   );
 
   const applyDefaultAssumptions = useCallback(() => {
@@ -190,6 +201,11 @@ const useAssumptionsLibrary = ({ notifyOnEntrySwitch = false } = {}) => {
 
   const handleLoadEntry = useCallback(
     (entry) => {
+      if (entry?.skipped?.length && !entry.assumptions) {
+        showNotification('info', `${describeSkippedOverrides(entry.skipped)} Your current assumptions are unchanged.`);
+        return;
+      }
+
       const loadRequest = getAssumptionsLoadRequest({
         entry,
         activeId: activeSavedAssumptionsId,
@@ -205,23 +221,7 @@ const useAssumptionsLibrary = ({ notifyOnEntrySwitch = false } = {}) => {
       }
 
       if (loadRequest.type === 'activate-matching-entry') {
-        if (entry.source !== 'curated') {
-          const loadedResult = markSavedAssumptionsLoaded(entry.id);
-          if (!loadedResult.ok) {
-            // Storage failures are errors regardless of notifyOnEntrySwitch —
-            // that option suppresses only the informational toasts below.
-            showNotification('error', STORAGE_ERROR_MESSAGE);
-            return;
-          }
-        }
-        persistAsActive(entry.id);
-        if (notifyOnEntrySwitch) {
-          const isSameActiveEntry = activeSavedAssumptionsId === entry.id;
-          showNotification(
-            'info',
-            isSameActiveEntry ? 'These assumptions are already loaded.' : 'Switched active saved assumptions entry.'
-          );
-        }
+        activateEntry(entry, true);
         return;
       }
 
@@ -246,8 +246,7 @@ const useAssumptionsLibrary = ({ notifyOnEntrySwitch = false } = {}) => {
       currentFingerprint,
       isCurrentStateRepresentedBySavedAssumptions,
       isUsingCustomValues,
-      notifyOnEntrySwitch,
-      persistAsActive,
+      activateEntry,
       showNotification,
     ]
   );

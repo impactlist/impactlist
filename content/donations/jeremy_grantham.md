@@ -1,172 +1,98 @@
 ---
 donations:
   # Grantham Foundation for the Protection of the Environment
-  - date: 2011-12-31
+  - date: 2005-12-31
     recipient: grantham-foundation-for-the-protection-of-the-environment
-    amount: 46_300_000
+    amount: 13_000_000
     credit:
       jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/046856456'
-    notes: 'FY2011 contributions received per Form 990-PF. Counted as a Jeremy/Hannelore household contribution into their private foundation; Hannelore does not have a donor file, so the full household amount is credited to Jeremy.'
+    source: 'https://www.foundationsearch.com/990/ARCHIVE/0/THE%20GRANTHAM%20FOUNDATION%20FOR%20THE%20PROTECTION%20OF%20THE%20ENVIRONMENT%202005%20046856456.PDF#page=15'
+    notes: '2005 Form 990-PF, Schedule B. Joint gifts from Jeremy and Hannelore Grantham. Dated at year-end because individual transfer dates are unavailable.'
+
+  - date: 2008-12-31
+    recipient: grantham-foundation-for-the-protection-of-the-environment
+    amount: 26_500_000
+    credit:
+      jeremy-grantham: 1.0
+    source: 'https://www.foundationsearch.com/990/ARCHIVE/0/THE%20GRANTHAM%20FOUNDATION%20FOR%20THE%20PROTECTION%20OF%20THE%20ENVIRONMENT%202008%20046856456.PDF#page=15'
+    notes: '2008 Form 990-PF, Schedule B. Joint gifts from Jeremy and Hannelore Grantham. Dated at year-end because individual transfer dates are unavailable.'
+
+  # Withhold FY2011 receipts of $46,300,000 pending Schedule B or other evidence
+  # of the Granthams’ share. The foundation also accepts outside contributions.
+  # https://projects.propublica.org/nonprofits/organizations/46856456
 
   - date: 2012-12-31
     recipient: grantham-foundation-for-the-protection-of-the-environment
     amount: 18_262_864
     credit:
       jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/046856456'
-    notes: 'FY2012 contributions received per Form 990-PF. Counted as a Jeremy/Hannelore household contribution into their private foundation; Hannelore does not have a donor file, so the full household amount is credited to Jeremy.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/046/046856456/046856456_201212_990PF.pdf#page=15'
+    notes: 'Form 990-PF, Schedule B lists R. Jeremy and Hannelore Grantham as the contributors. Dated at year-end because individual transfer dates are unavailable.'
 
   - date: 2013-12-31
     recipient: grantham-foundation-for-the-protection-of-the-environment
-    amount: 21_600_000
+    amount: 21_000_000
     credit:
       jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/046856456'
-    notes: 'FY2013 contributions received per Form 990-PF. Counted as a Jeremy/Hannelore household contribution into their private foundation; Hannelore does not have a donor file, so the full household amount is credited to Jeremy.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/046/046856456/046856456_201312_990PF.pdf#page=15'
+    notes: '2013 Form 990-PF, Schedule B. Joint gifts from Jeremy and Hannelore Grantham. Excludes $600,000 from Arjun Divecha. Dated at year-end because individual transfer dates are unavailable.'
 
   - date: 2014-12-31
     recipient: grantham-foundation-for-the-protection-of-the-environment
-    amount: 38_300_000
+    amount: 38_000_000
     credit:
       jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/046856456'
-    notes: 'FY2014 contributions received per Form 990-PF. Counted as a Jeremy/Hannelore household contribution into their private foundation; Hannelore does not have a donor file, so the full household amount is credited to Jeremy.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/046/046856456/046856456_201412_990PF.pdf#page=25'
+    notes: '2014 Form 990-PF, Schedule B. Joint gifts from Jeremy and Hannelore Grantham. Excludes $300,000 from Arjun Divecha. Dated at year-end because individual transfer dates are unavailable.'
 
-  - date: 2015-12-31
-    recipient: grantham-foundation-for-the-protection-of-the-environment
-    amount: 38_550_000
-    credit:
-      jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/046856456'
-    notes: 'FY2015 contributions received per Form 990-PF. Counted as a Jeremy/Hannelore household contribution into their private foundation; Hannelore does not have a donor file, so the full household amount is credited to Jeremy.'
-
-  - date: 2019-12-31
-    recipient: grantham-foundation-for-the-protection-of-the-environment
-    amount: 460_100
-    credit:
-      jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/046856456'
-    notes: 'FY2019 contributions received per Form 990-PF. Counted as a Grantham family foundation inflow; Schedule B was not available in the parsed ProPublica data.'
-
-  - date: 2020-12-31
-    recipient: grantham-foundation-for-the-protection-of-the-environment
-    amount: 9_456_098
-    credit:
-      jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/046856456'
-    notes: 'FY2020 contributions received per Form 990-PF. Counted as a Grantham family foundation inflow; Schedule B was not available in the parsed ProPublica data.'
-
-  - date: 2021-12-31
-    recipient: grantham-foundation-for-the-protection-of-the-environment
-    amount: 81_525_504
-    credit:
-      jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/046856456'
-    notes: 'FY2021 contributions received per Form 990-PF. Counted as a Grantham family foundation inflow; Schedule B was not available in the parsed ProPublica data.'
-
-  # Jeremy and Hannelore Grantham Environmental Trust
-  - date: 2011-12-31
-    recipient: jeremy-and-hannelore-grantham-environmental-trust
-    amount: 11_586_113
-    credit:
-      jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/203959397'
-    notes: 'FY2011 total contributions per Form 990. Public Schedule B contributor details are restricted; counted because this is a Grantham-named and Grantham-governed charitable vehicle.'
-
-  - date: 2012-12-31
-    recipient: jeremy-and-hannelore-grantham-environmental-trust
-    amount: 14_175_000
-    credit:
-      jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/203959397'
-    notes: 'FY2012 total contributions per Form 990. Public Schedule B contributor details are restricted; counted because this is a Grantham-named and Grantham-governed charitable vehicle.'
-
-  - date: 2013-12-31
-    recipient: jeremy-and-hannelore-grantham-environmental-trust
-    amount: 14_500_000
-    credit:
-      jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/203959397'
-    notes: 'FY2013 total contributions per Form 990. Public Schedule B contributor details are restricted; counted because this is a Grantham-named and Grantham-governed charitable vehicle.'
-
-  - date: 2015-12-31
-    recipient: jeremy-and-hannelore-grantham-environmental-trust
-    amount: 18_000_000
-    credit:
-      jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/203959397'
-    notes: 'FY2015 total contributions per Form 990. Public Schedule B contributor details are restricted; counted because this is a Grantham-named and Grantham-governed charitable vehicle.'
+  # Withhold FY2015 receipts of $38,550,000 pending Schedule B or other evidence
+  # of the Granthams’ share. The foundation also accepts outside contributions.
+  # https://projects.propublica.org/nonprofits/organizations/46856456
 
   - date: 2016-12-31
-    recipient: jeremy-and-hannelore-grantham-environmental-trust
-    amount: 20_992_451
+    recipient: grantham-foundation-for-the-protection-of-the-environment
+    amount: 25_000_000
     credit:
       jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/203959397'
-    notes: 'FY2016 total contributions per Form 990. Public Schedule B contributor details are restricted; counted because this is a Grantham-named and Grantham-governed charitable vehicle.'
+    source: 'https://furp.org/filing/5770099'
+    notes: '2016 Form 990-PF, Schedule B. Joint gifts from Jeremy and Hannelore Grantham. Excludes $575,000 from Arjun Divecha. Dated at year-end because individual transfer dates are unavailable.'
 
   - date: 2017-12-31
-    recipient: jeremy-and-hannelore-grantham-environmental-trust
-    amount: 10_826_940
+    recipient: grantham-foundation-for-the-protection-of-the-environment
+    amount: 3_000_000
     credit:
       jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/203959397'
-    notes: 'FY2017 total contributions per Form 990. Public Schedule B contributor details are restricted; counted because this is a Grantham-named and Grantham-governed charitable vehicle.'
+    source: 'https://furp.org/filing/4898198'
+    notes: '2017 Form 990-PF, Schedule B. Joint gifts from Jeremy and Hannelore Grantham. Excludes $300,000 from Arjun Divecha. Dated at year-end because individual transfer dates are unavailable.'
 
-  - date: 2018-12-31
-    recipient: jeremy-and-hannelore-grantham-environmental-trust
-    amount: 17_000_000
+  - date: 2020-05-18
+    recipient: grantham-foundation-for-the-protection-of-the-environment
+    amount: 4_156_098
     credit:
       jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/203959397'
-    notes: 'FY2018 total contributions per Form 990. Public Schedule B contributor details are restricted; counted because this is a Grantham-named and Grantham-governed charitable vehicle.'
-
-  - date: 2019-12-31
-    recipient: jeremy-and-hannelore-grantham-environmental-trust
-    amount: 6_500_000
-    credit:
-      jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/203959397'
-    notes: 'FY2019 total contributions per Form 990. Public Schedule B contributor details are restricted; counted because this is a Grantham-named and Grantham-governed charitable vehicle.'
+    source: 'https://furp.org/filing/3983041'
+    notes: 'Form 990-PF, Schedule B, Part II. Jeremy Grantham donated 180,386.212 shares in GMO Special Opportunities Fund VI at the reported fair market value.'
 
   - date: 2020-12-31
-    recipient: jeremy-and-hannelore-grantham-environmental-trust
-    amount: 11_865_694
+    recipient: grantham-foundation-for-the-protection-of-the-environment
+    amount: 5_000_000
     credit:
       jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/203959397'
-    notes: 'FY2020 total contributions per Form 990. Public Schedule B contributor details are restricted; counted because this is a Grantham-named and Grantham-governed charitable vehicle.'
+    source: 'https://furp.org/filing/3983041'
+    notes: 'Form 990-PF, Schedule B. Cash balance of Jeremy Grantham’s $9,156,098 contribution after deducting the May 18 share transfer. Excludes $300,000 from Arjun Divecha. Dated at year-end because individual transfer dates are unavailable.'
 
-  - date: 2021-12-31
-    recipient: jeremy-and-hannelore-grantham-environmental-trust
-    amount: 48_185_384
+  - date: 2021-05-17
+    recipient: grantham-foundation-for-the-protection-of-the-environment
+    amount: 81_225_504
     credit:
       jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/203959397'
-    notes: 'FY2021 total contributions per Form 990. Public Schedule B contributor details are restricted; counted because this is a Grantham-named and Grantham-governed charitable vehicle.'
+    source: 'https://furp.org/filing/3546452'
+    notes: 'Form 990-PF, Schedule B, Parts I and II. Jeremy Grantham donated 3,227,133 QuantumScape shares at the reported fair market value. Excludes $300,000 from Arjun Divecha.'
 
-  - date: 2022-12-31
-    recipient: jeremy-and-hannelore-grantham-environmental-trust
-    amount: 27_455_883
-    credit:
-      jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/203959397'
-    notes: 'FY2022 total contributions per Form 990. Public Schedule B contributor details are restricted; counted because this is a Grantham-named and Grantham-governed charitable vehicle.'
-
-  - date: 2023-12-31
-    recipient: jeremy-and-hannelore-grantham-environmental-trust
-    amount: 49_351_180
-    credit:
-      jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/203959397'
-    notes: 'FY2023 total contributions per Form 990. Public Schedule B contributor details are restricted; counted because this is a Grantham-named and Grantham-governed charitable vehicle. IRS XML object 202403209349319810 was checked for the restricted Schedule B and trustee details.'
-
-  - date: 2024-12-31
-    recipient: jeremy-and-hannelore-grantham-environmental-trust
-    amount: 65_749_064
-    credit:
-      jeremy-grantham: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/203959397'
-    notes: 'FY2024 total contributions per Form 990. Public Schedule B contributor details are restricted; counted because this is a Grantham-named and Grantham-governed charitable vehicle. IRS XML object 202543219349322204 lists Jeremy and Hannelore Grantham as trustees and reports trustee-paid expenses/donated services in Schedule O.'
+  # The public Environmental Trust’s Forms 990 give no contributor names.
+  # Withhold FY2011 $11,586,113, FY2012 $14,175,000, FY2013 $14,500,000,
+  # FY2015 $18,000,000, FY2016 $20,992,451 and FY2017 $10,826,940, as well
+  # as later receipts. Require evidence of a personal transfer from Jeremy or
+  # Hannelore and exclude payments from charities already funded by them.
+  # https://projects.propublica.org/nonprofits/organizations/203959397
 ---

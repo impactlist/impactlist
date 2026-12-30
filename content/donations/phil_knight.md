@@ -147,15 +147,17 @@ donations:
     source: 'https://projects.propublica.org/nonprofits/organizations/911791788'
     notes: 'FY2023 contributions received by the Knight Foundation per Form 990-PF. FY2021 and FY2022 parsed filings showed $0 contributions received, so no rows are added for those years.'
 
-  - date: 2024-12-31
-    recipient: phil-and-penny-knight-foundation
-    amount: 170_495_456
-    credit:
-      phil-knight: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/911791788'
-    notes: 'FY2024 contributions received by the Knight Foundation per Form 990-PF. Phil and Penny Knight are listed as uncompensated foundation officers.'
-
-  # Excluded for now: the August 2025 $2B OHSU Knight Cancer Institute announcement
-  # is described by OHSU/AP as a commitment/pledge, and no actual transfer schedule
-  # was found. Add transferred installments when they become observable.
+  # FY2024 Schedule B identifies the entire $170,495,456 as gifts from Travis
+  # Knight Irrevocable Trust II ($153,304,845) and IIA ($17,190,611). No gift
+  # from Phil or Penny is identified. Do not infer credit from officer status.
+  # https://pdf.guidestar.org/PDF_Images/2024/911/791/2024-911791788-202543219349101214-F.pdf#page=17
+  #
+  # For the Knights' $2B OHSU commitment, the October 2026 board materials
+  # report $5M recognized as revenue through June 2026. The payer and cash
+  # settlement remain unconfirmed. Check Knight Foundation grants before adding.
+  # https://www.ohsu.edu/sites/default/files/2026-10/001-board_2029-10-29_fa_combinedmaterials.pdf#page=176
+  # Also check the foundation before counting Providence or Oregon payments.
+  # The FY2024 grant schedule already includes $7.5M for St. Vincent cardiology.
+  # https://foundation.providence.org/oregon/stvincent/knight-fund
+  # https://www.uoregon.edu/press/2026/knight-engineering/
 ---

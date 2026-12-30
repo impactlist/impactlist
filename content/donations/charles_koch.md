@@ -113,6 +113,14 @@ donations:
     source: 'https://projects.propublica.org/nonprofits/organizations/480918408'
     notes: 'FY2024 contributions received per Form 990-PF. Public filings do not itemize the transfer date, so this row is dated to fiscal year end.'
 
+  - date: 2025-12-31
+    recipient: charles-koch-foundation
+    amount: 47_154
+    credit:
+      charles-koch: 1.0
+    source: 'https://furp.org/org/charles-koch-foundation-480918408'
+    notes: 'The Charles G Koch 1997 Trust contributed the full FY2025 amount reported on Form 990-PF, Schedule B. Dated at year-end because the precise transfer date was unavailable.'
+
   # Charles Koch Foundation II / Charles Koch Charitable Fund (EIN 85-4058882).
   - date: 2020-12-31
     recipient: charles-koch-foundation-ii

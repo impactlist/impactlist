@@ -107,4 +107,12 @@ donations:
       jan-koum: 1.0
     source: 'https://projects.propublica.org/nonprofits/organizations/475446562'
     notes: 'FY2024 contributions received per Koum Family Foundation Form 990-PF. Jan Koum is listed as foundation director in the filing.'
+
+  - date: 2025-12-26
+    recipient: koum-family-foundation
+    amount: 18_224_699
+    credit:
+      jan-koum: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/475446562/202643209349103994/full'
+    notes: 'FY2025 Form 990-PF, Schedule B, Parts I and II. Jan Koum donated 27,400 shares of Meta Platforms common stock at the reported fair market value.'
 ---

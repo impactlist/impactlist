@@ -45,6 +45,24 @@ donations:
     source: 'https://projects.propublica.org/nonprofits/organizations/263241764'
     notes: 'FY2015 Form 990-PF contributions received by the Laura and John Arnold Foundation, recorded when assets entered the family foundation. Split with Laura Arnold to avoid duplicating the same joint event.'
 
+  - date: 2016-12-31
+    recipient: arnold-ventures
+    amount: 183_054_864
+    credit:
+      john-arnold: 0.5
+      laura-arnold: 0.5
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/263/263241764/263241764_201612_990PF.pdf#page=15'
+    notes: 'The Laura and John Arnold Foundation names John D. and Laura E. Arnold together on its 2016 Form 990-PF, Schedule B. Fiscal year-end stands in for the unreported payment dates. Credit split equally.'
+
+  - date: 2018-12-31
+    recipient: arnold-ventures
+    amount: 129_161_614
+    credit:
+      john-arnold: 0.5
+      laura-arnold: 0.5
+    source: 'https://docs.candid.org/990/263/263241764/263241764_2018_16999397_990PF.pdf#page=16'
+    notes: 'Schedule B names John D. and Laura E. Arnold jointly. The total includes $24,161,614 of stock and artwork listed in Part II and $105 million in cash. Fiscal year-end represents multiple payment dates.'
+
   - date: 2019-12-31
     recipient: arnold-ventures
     amount: 200_244_624
@@ -98,12 +116,21 @@ donations:
       laura-arnold: 0.5
     source: 'https://assets.arnoldventures.org/uploads/PDFs/LJAF-2024-FORM-990.pdf'
     notes: 'FY2024 Form 990-PF contributions received by the Laura and John Arnold Foundation; public Schedule B lists John D. and Laura E. Arnold as contributor. Split with Laura Arnold to avoid duplicating the same joint event.'
+
+  - date: 2025-12-31
+    recipient: arnold-ventures
+    amount: 310_002_654
+    credit:
+      john-arnold: 0.5
+      laura-arnold: 0.5
+    source: 'https://assets.arnoldventures.org/uploads/LJAF_990-PF_2025-FORM.pdf'
+    notes: 'The Laura and John Arnold Foundation names John D. and Laura E. Arnold together on its 2025 Form 990-PF, Schedule B. Fiscal year-end stands in for the unreported payment dates. Credit split equally.'
 ---
 
 # Internal Notes
 
 These entries intentionally count contributions into the Laura and John Arnold Foundation / Arnold Ventures, not the foundation's grants out. Foundation grant announcements, Arnold Ventures grantee rows, and media-reported downstream grants are therefore excluded to avoid recording the same money twice.
 
-The IRS/ProPublica parsed data exposed contribution-line amounts for 2011-2015 and 2019-2023, and Arnold Ventures' public filings confirmed 2022-2024 amounts and contributor names. Public copies for 2008-2010 and 2016-2018 appeared only as unparsed filings during this research pass, so no contribution amounts were included for those years rather than estimating from asset changes.
+The IRS/ProPublica parsed data exposed contribution-line amounts for 2011-2015 and 2019-2023, and Arnold Ventures' public filings confirmed 2022-2025 amounts and contributor names. The archived 2016 and 2018 returns also identify both contributors. Amounts for 2008–10 and 2017 remain unverified. Changes in assets cannot resolve those gaps because they also reflect investment results and grant spending.
 
 Excluded known items: the 2013 Head Start emergency support was treated as a foundation downstream grant or pledge and already covered by the 2013 foundation inflow; Arnold Ventures / Action Now Inc. 501(c)(4) and political advocacy spending was excluded under project policy; pre-foundation KIPP pledge references were excluded because public sources found did not pin an actual transfer separate from later foundation giving.

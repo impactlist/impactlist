@@ -56,4 +56,12 @@ donations:
       stanley-druckenmiller: 1.0
     source: 'https://projects.propublica.org/nonprofits/organizations/133735187'
     notes: 'FY ending 2023-11-30 contributions received per Druckenmiller Foundation Form 990-PF. The FY ending 2024-11-30 IRS XML showed $0 contributions received and Stanley F. Druckenmiller as contributing manager.'
+
+  - date: 2025-11-30
+    recipient: druckenmiller-foundation
+    amount: 10_000_000
+    credit:
+      stanley-druckenmiller: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/133735187/202622879349100722/full'
+    notes: 'FY2025 Form 990-PF, Schedule B. Stanley Druckenmiller contributed the full $10,000,000. The date is the fiscal year-end.'
 ---

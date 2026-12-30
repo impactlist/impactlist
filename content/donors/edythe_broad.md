@@ -6,6 +6,12 @@ netWorth: 7_000_000_000
 about: 'Edythe Broad is an art collector and philanthropist who co-founded The Broad Foundations with her late husband Eli Broad, whose fortune came from KB Home and SunAmerica. The Broads built major institutions in contemporary art, genomics, education, and medical research, including The Broad museum, The Broad Art Foundation, the Broad Institute, and Broad-backed education and arts programs; after Eli''s death in 2021, Edythe continues the foundations'' work and stewardship of one of the leading postwar and contemporary art collections. Born in 1936. [The Broad](https://www.thebroad.org/about). [Wikipedia](https://en.wikipedia.org/wiki/Edythe_Broad)'
 ---
 
+# Notes
+
+We credit Edythe Broad with half of the couple’s joint gifts. Most of her total comes from a \$403.6 million estimate for 2000–10. It uses announced commitments, including the [Broad Institute gifts](https://www.broadinstitute.org/news/philanthropists-eli-and-edythe-l-broad-make-unprecedented-gift-endow-broad-institute-harvard), as a proxy for transfers into the foundations. The dates and amounts of those transfers are uncertain.
+
+For later years we use [contributions attributed to the couple](https://www.philanthropy.com/news/how-much-u-s-giving-pledge-members-donate-to-their-foundations/) and named contributors in foundation filings. We exclude gifts attributed only to Eli and transfers between the foundations and the museum.
+
 # Internal Notes
 
 Edythe Broad is living as of the June 12, 2026 research pass. The Broad's official about page says Edythe continues the work of The Broad after Eli Broad's death and lists Eli as deceased on April 30, 2021: https://www.thebroad.org/about
@@ -21,4 +27,4 @@ Primary vehicles mapped in this pass:
 - Broad Foundation / Eli and Edythe Broad Foundation (EIN 95-4686318): upstream grantmaking foundation for education, science/medical research, and some arts/institutional grants.
 - Broad Art Foundation (EIN 95-4664939): art foundation and lending-library vehicle.
 - The Broad (EIN 27-3032164): the downtown Los Angeles contemporary art museum vehicle.
-- Broad Institute gifts are treated as downstream Broad Foundation / Broad-vehicle grants, not as separate donor rows, except where included in the pre-2011 aggregate floor used for older upstream inflows whose filings were not accessible here.
+- Broad Institute gifts are treated as downstream Broad Foundation / Broad-vehicle grants, not as separate donor rows, except where included in the pre-2011 estimate. Reconcile any newly identified transfers with this estimate first.

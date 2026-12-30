@@ -42,7 +42,7 @@ globalThis.Request = AbortInteropRequest;
 // Mock window.matchMedia if not present
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
-  value: vi.fn().mockImplementation((query) => ({
+  value: vi.fn((query) => ({
     matches: false,
     media: query,
     onchange: null,

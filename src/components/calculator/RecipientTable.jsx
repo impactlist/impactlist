@@ -18,8 +18,6 @@ const RecipientTable = ({
   onEditClick,
   onDeleteClick,
   onClearAll,
-  calculateLivesSaved,
-  getCostPerLife,
   className = '',
 }) => {
   return (
@@ -30,7 +28,9 @@ const RecipientTable = ({
       transition={{ duration: 0.3, delay: 0.1 }}
     >
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-bold text-strong">Your Specific Donations</h2>
+        <h2 id="specific-donations" className="text-xl font-bold text-strong">
+          Your Specific Donations
+        </h2>
         <div className="flex space-x-2">
           <button
             onClick={onClearAll}
@@ -70,13 +70,11 @@ const RecipientTable = ({
                 label: 'Recipient',
                 render: (donation) => (
                   <div>
-                    {donation.isCustomRecipient ? (
+                    {donation.isCustomRecipient || donation.costPerLife === null ? (
                       <span className="text-sm font-medium text-strong">{donation.recipientName}</span>
                     ) : (
                       <Link
-                        to={`/recipient/${encodeURIComponent(
-                          combinedAssumptions.findRecipientId(donation.recipientName) || ''
-                        )}`}
+                        to={`/recipient/${encodeURIComponent(donation.recipientId)}`}
                         className="impact-link text-sm font-medium"
                       >
                         {donation.recipientName}
@@ -85,26 +83,28 @@ const RecipientTable = ({
                   </div>
                 ),
               },
-              // The remaining columns render values computed on the fly, so
-              // there is no row field to sort by.
               {
                 key: 'category',
                 label: 'Cause',
                 sortable: false,
-                render: (donation) => (
-                  <CategoryDisplay
-                    donation={donation}
-                    categories={categories}
-                    combinedAssumptions={combinedAssumptions}
-                  />
-                ),
+                render: (donation) =>
+                  donation.costPerLife === null ? (
+                    <span className="text-sm font-medium text-strong">Needs review</span>
+                  ) : (
+                    <CategoryDisplay
+                      donation={donation}
+                      categories={categories}
+                      combinedAssumptions={combinedAssumptions}
+                    />
+                  ),
               },
               {
                 key: 'lives',
                 label: 'Lives Saved',
                 sortable: false,
                 render: (donation) => {
-                  const livesSaved = calculateLivesSaved(donation);
+                  const { livesSaved } = donation;
+                  if (livesSaved === null) return '—';
                   return (
                     <div className={`text-sm font-medium ${livesSaved < 0 ? 'text-danger' : 'text-success'}`}>
                       {livesSaved < 0 ? '-' : ''}
@@ -118,7 +118,8 @@ const RecipientTable = ({
                 label: 'Cost Per Life',
                 sortable: false,
                 render: (donation) => {
-                  const costPerLife = getCostPerLife(donation);
+                  const { costPerLife } = donation;
+                  if (costPerLife === null) return '—';
                   return (
                     <div className="text-sm font-medium text-strong">
                       <FormattedScientificValue value={formatCurrency(costPerLife)} variant="compact" />
@@ -202,8 +203,6 @@ RecipientTable.propTypes = {
   onEditClick: PropTypes.func,
   onDeleteClick: PropTypes.func,
   onClearAll: PropTypes.func.isRequired,
-  calculateLivesSaved: PropTypes.func.isRequired,
-  getCostPerLife: PropTypes.func.isRequired,
   className: PropTypes.string,
 };
 

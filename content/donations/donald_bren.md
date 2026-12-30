@@ -15,14 +15,14 @@ donations:
     amount: 205_550
     credit:
       donald-bren: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954094426'
-    notes: 'FY2012 contributions received per Form 990-PF / ProPublica Nonprofit Explorer. The Donald L. Bren Foundation was established by Donald Bren; public Schedule B contributor detail is not available.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/954/954094426/954094426_201211_990PF.pdf#page=15'
+    notes: 'The FY2012 Form 990-PF, Schedule B names Donald Bren as the donor of the entire $205,550. Date is the fiscal year-end.'
 
   - date: 2013-11-30
     recipient: donald-l-bren-foundation
     amount: 94_478_429
     credit:
       donald-bren: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/954094426'
-    notes: 'FY2013 contributions received per Form 990-PF / ProPublica Nonprofit Explorer. Caltech says the first donations for Bren''s eventual $100M+ Space-based Solar Power Project gift were made through the Donald Bren Foundation in 2013 (https://www.caltech.edu/about/news/caltech-announces-breakthrough-100-million-gift-to-fund-space-based-solar-power-project). Downstream foundation grants are not itemized separately.'
+    source: 'https://990s.foundationcenter.org/990pf_pdf_archive/954/954094426/954094426_201311_990PF.pdf#page=15'
+    notes: 'FY2013 Schedule B names TIC Investment Company as the donor of these securities. We use the gift to estimate timing within Bren’s reported lifetime giving, which includes Irvine Company philanthropy. Newport Beach lists TIC for Irvine Diversified at the same address (https://apps.newportbeachca.gov/revenue/download/nbbusiness.pdf#page=105). The filing gives no date or personal share. We use fiscal year-end and credit no downstream grants.'
 ---

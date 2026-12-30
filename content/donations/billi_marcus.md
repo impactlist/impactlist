@@ -1,6 +1,9 @@
 ---
 donations:
-  # Marcus Foundation Inc (EIN 58-1815651). Rows record Billi Marcus's 50% share of joint Billi/Bernie household contributions received.
+  # Marcus Foundation (58-1815651). Estimate Billi’s half of lifetime household
+  # giving using the foundation’s own joint attribution. Annual receipts before
+  # FY2022 approximate the amounts. Later rows use contributor schedules.
+  # https://marcusfoundation.org/about-the-marcus-foundation/
   - date: 2011-12-31
     recipient: marcus-foundation
     amount: 1_169
@@ -65,86 +68,98 @@ donations:
     source: 'https://projects.propublica.org/nonprofits/organizations/581815651'
     notes: 'FY2021 Marcus Foundation contributions received per Form 990-PF. Full contribution line was $138,325,240; recorded at Billi Marcus''s estimated 50% share because Bernie Marcus is deceased and has no donor file.'
 
-  - date: 2022-12-31
+  - date: 2022-01-31
     recipient: marcus-foundation
-    amount: 52_668_350
+    amount: 12_768_350
     credit:
       billi-marcus: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/581815651'
-    notes: 'FY2022 Marcus Foundation contributions received per Form 990-PF. Full contribution line was $105,336,700; recorded at Billi Marcus''s estimated 50% share because Bernie Marcus is deceased and has no donor file.'
+    source: 'https://projects.propublica.org/nonprofits/organizations/581815651/202313179349101921/full'
+    notes: 'FY2022 Form 990-PF, Schedule B. Contributor 2 gave 70,000 Home Depot shares at the reported fair market value. We estimate Billi’s share at half of Bernard’s $25,536,700 lifetime gift because the foundation credits their giving jointly (https://marcusfoundation.org/about-the-marcus-foundation/).'
+
+  - date: 2022-12-31
+    recipient: marcus-foundation
+    amount: 39_900_000
+    credit:
+      billi-marcus: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/581815651/202313179349101921/full'
+    notes: 'FY2022 Form 990-PF, Schedule B. Contributor 1. The date is the fiscal year-end. We estimate Billi’s share at half of Bernard’s $79,800,000 lifetime gift because the foundation credits their giving jointly (https://marcusfoundation.org/about-the-marcus-foundation/).'
 
   - date: 2023-12-31
     recipient: marcus-foundation
-    amount: 109_855_024
+    amount: 109_850_024
     credit:
       billi-marcus: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/581815651'
-    notes: 'FY2023 Marcus Foundation contributions received per Form 990-PF. Full contribution line was $219,710,048; recorded at Billi Marcus''s estimated 50% share because Bernie Marcus is deceased and has no donor file.'
+    source: 'https://projects.propublica.org/nonprofits/organizations/581815651/202403189349102110/full'
+    notes: 'FY2023 Form 990-PF, Schedule B. Contributor 1. Excludes $10,000 from the Earle I Mack Foundation. The date is the fiscal year-end. We estimate Billi’s share at half of Bernard’s $219,700,048 lifetime gift because the foundation credits their giving jointly (https://marcusfoundation.org/about-the-marcus-foundation/).'
+
+  - date: 2024-07-08
+    recipient: marcus-foundation
+    amount: 12_565_200
+    credit:
+      billi-marcus: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/581815651/202513219349106486/full'
+    notes: 'FY2024 Form 990-PF, Schedule B. Contributor 2, marketable securities. We estimate Billi’s share at half of Bernard’s $25,130,400 lifetime gift because the foundation credits their giving jointly (https://marcusfoundation.org/about-the-marcus-foundation/).'
+
+  - date: 2024-07-23
+    recipient: marcus-foundation
+    amount: 3_056_770
+    credit:
+      billi-marcus: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/581815651/202513219349106486/full'
+    notes: 'FY2024 Form 990-PF, Schedule B. Contributor 2, marketable securities. We estimate Billi’s share at half of Bernard’s $6,113,540 lifetime gift because the foundation credits their giving jointly (https://marcusfoundation.org/about-the-marcus-foundation/).'
+
+  - date: 2024-08-06
+    recipient: marcus-foundation
+    amount: 12_563_805
+    credit:
+      billi-marcus: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/581815651/202513219349106486/full'
+    notes: 'FY2024 Form 990-PF, Schedule B. Contributor 2, marketable securities. We estimate Billi’s share at half of Bernard’s $25,127,610 lifetime gift because the foundation credits their giving jointly (https://marcusfoundation.org/about-the-marcus-foundation/).'
+
+  - date: 2024-08-19
+    recipient: marcus-foundation
+    amount: 12_707_450
+    credit:
+      billi-marcus: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/581815651/202513219349106486/full'
+    notes: 'FY2024 Form 990-PF, Schedule B. Contributor 2, marketable securities. We estimate Billi’s share at half of Bernard’s $25,414,900 lifetime gift because the foundation credits their giving jointly (https://marcusfoundation.org/about-the-marcus-foundation/).'
+
+  - date: 2024-10-01
+    recipient: marcus-foundation
+    amount: 13_015_356
+    credit:
+      billi-marcus: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/581815651/202513219349106486/full'
+    notes: 'FY2024 Form 990-PF, Schedule B. Contributor 2, other investments. We estimate Billi’s share at half of Bernard’s $26,030,712 lifetime gift because the foundation credits their giving jointly (https://marcusfoundation.org/about-the-marcus-foundation/).'
+
+  - date: 2024-10-04
+    recipient: marcus-foundation
+    amount: 6_125_400
+    credit:
+      billi-marcus: 1.0
+    source: 'https://projects.propublica.org/nonprofits/organizations/581815651/202513219349106486/full'
+    notes: 'FY2024 Form 990-PF, Schedule B. Contributor 2, marketable securities. We estimate Billi’s share at half of Bernard’s $12,250,800 lifetime gift because the foundation credits their giving jointly (https://marcusfoundation.org/about-the-marcus-foundation/).'
 
   - date: 2024-12-31
     recipient: marcus-foundation
-    amount: 269_321_273
+    amount: 53_641_536
     credit:
       billi-marcus: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/581815651'
-    notes: 'FY2024 Marcus Foundation contributions received per Form 990-PF. Full contribution line was $538,642,545; the 2024 XML lists Bernard Marcus as contributing manager. Recorded at Billi Marcus''s estimated 50% surviving-spouse share, rounded to the nearest dollar. PROVISIONAL: Bernie Marcus died 2024-11-04 and his will reportedly leaves the bulk of his estate to the Marcus Foundation, so this FY2024 line may mix pre-death household contributions with estate bequest flows — estate-sourced amounts are the deceased''s giving and excluded by policy. Re-check against Schedule B / the FY2025 filing and reduce this row if the estate component is identified; FY2025+ contribution lines should be presumed estate-sourced and NOT recorded for Billi absent contrary evidence.'
+    source: 'https://projects.propublica.org/nonprofits/organizations/581815651/202513219349106486/full'
+    notes: 'FY2024 Form 990-PF, Schedule B. Contributor 1. The date is the fiscal year-end. Excludes $311,291,511 from the estate of Bernard Marcus. We estimate Billi’s share at half of Bernard’s $107,283,072 lifetime gift because the foundation credits their giving jointly (https://marcusfoundation.org/about-the-marcus-foundation/).'
 
-  # Billi Marcus Foundation Inc (EIN 58-2396542). Rows record contribution lines into Billi's own private foundation.
-  - date: 2015-12-31
-    recipient: billi-marcus-foundation
-    amount: 3_530
-    credit:
-      billi-marcus: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/582396542'
-    notes: 'FY2015 Billi Marcus Foundation contributions received per Form 990-PF.'
+  # FY2025 Marcus Foundation Schedule B lists $4,044,188,749 from the estate of
+  # Bernard Marcus / 2007 Family Trust and $1,342,841 from B&B Relatives Irrevocable
+  # Trust. Exclude estate funding and require evidence of Billi’s own gift to count
+  # any share of a trust transfer after Bernard’s death.
+  # https://projects.propublica.org/nonprofits/organizations/581815651/202643209349104599/full
 
-  - date: 2019-12-31
-    recipient: billi-marcus-foundation
-    amount: 3_530
-    credit:
-      billi-marcus: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/582396542'
-    notes: 'FY2019 Billi Marcus Foundation contributions received per Form 990-PF.'
-
-  - date: 2020-12-31
-    recipient: billi-marcus-foundation
-    amount: 30
-    credit:
-      billi-marcus: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/582396542'
-    notes: 'FY2020 Billi Marcus Foundation contributions received per Form 990-PF.'
-
-  - date: 2021-12-31
-    recipient: billi-marcus-foundation
-    amount: 4_605
-    credit:
-      billi-marcus: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/582396542'
-    notes: 'FY2021 Billi Marcus Foundation contributions received per Form 990-PF.'
-
-  - date: 2022-12-31
-    recipient: billi-marcus-foundation
-    amount: 3_810
-    credit:
-      billi-marcus: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/582396542'
-    notes: 'FY2022 Billi Marcus Foundation contributions received per Form 990-PF.'
-
-  - date: 2023-12-31
-    recipient: billi-marcus-foundation
-    amount: 195
-    credit:
-      billi-marcus: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/582396542'
-    notes: 'FY2023 Billi Marcus Foundation contributions received per Form 990-PF.'
-
-  - date: 2024-12-31
-    recipient: billi-marcus-foundation
-    amount: 110
-    credit:
-      billi-marcus: 1.0
-    source: 'https://projects.propublica.org/nonprofits/organizations/582396542'
-    notes: 'FY2024 Billi Marcus Foundation contributions received per Form 990-PF. The 2024 filing lists Billi Marcus as chairperson.'
+  # Billi Marcus Foundation (58-2396542). No evidence links the following annual
+  # receipts to Billi personally. Her chair position alone does not identify the payer.
+  # Withhold pending confirmation from the foundation or donor records.
+  # FY2015 $3,530, FY2019 $3,530, FY2020 $30, FY2021 $4,605, FY2022 $3,810,
+  # FY2023 $195, FY2024 $110, FY2025 $110. No Schedule B in the 2022–25 returns.
+  # https://projects.propublica.org/nonprofits/organizations/582396542
 
   # Billi and Bernie Marcus Foundation Inc (EIN 58-1720888). Rows record Billi Marcus's 50% share of joint Billi/Bernie contribution lines.
   - date: 2011-06-30

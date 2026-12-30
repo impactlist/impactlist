@@ -269,6 +269,18 @@ describe('ScrollToTop', () => {
     });
   });
 
+  it('captures the viewport on a reload that precedes the final scroll event', () => {
+    renderWithHistory([{ pathname: '/faq', key: 'immediate-reload' }]);
+
+    currentScrollY = 1000;
+    window.dispatchEvent(new window.Event('pagehide'));
+
+    expect(JSON.parse(window.sessionStorage.getItem(scrollPositionStorageKey('immediate-reload', '/faq')))).toEqual({
+      x: 0,
+      y: 1000,
+    });
+  });
+
   it('does not attribute a shorter destination clamp to the history entry being left', () => {
     window.history.replaceState({ idx: 0, key: 'source-entry' }, '', '/assumptions');
     renderWithHistory([{ pathname: '/assumptions', key: 'source-entry' }]);

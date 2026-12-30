@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import PageHeader from '../components/shared/PageHeader';
 import BackButton from '../components/shared/BackButton';
 import { CAUSES_PATH } from '../utils/causeRoutes';
-import { categoriesById } from '../data/generatedData';
+import { categoriesById, historicalDonorsById } from '../data/generatedData';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 
 const FAQCard = ({ question, isOpen, onToggle, children }) => (
@@ -286,7 +286,19 @@ const FAQ = () => {
               isOpen={isOpen(13)}
               onToggle={() => toggleItem(13)}
             >
-              <p className="mb-3">Impact List currently ranks living people, so deceased donors are not included.</p>
+              <p className="mb-3">
+                Impact List ranks living people. Historical profiles preserve lifetime donations separately from the
+                rankings.
+              </p>
+              <ul className="mb-3 list-disc pl-5">
+                {Object.entries(historicalDonorsById).map(([id, donor]) => (
+                  <li key={id}>
+                    <Link className="impact-link" to={`/donor/${id}`}>
+                      {donor.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
               <p className="mb-3">
                 We exclude donations that were funded by the proceeds of crime. For example, a donation made with money
                 that was later found to have been stolen or misappropriated does not count towards the donor's total.
@@ -364,10 +376,10 @@ const FAQ = () => {
                 <div>
                   <p className="font-semibold">Recipients</p>
                   <p className="mb-2">
-                    Each recipient is an organization/charity that receives donations. A recipient can be associated
-                    with one or more causes. When editing a recipient, you'll see effects for every cause they're
-                    associated with. By default, each recipient inherits the assumptions of its causes unless you
-                    override them.
+                    Recipients usually inherit the estimates for their causes. For example, changing the cost of
+                    Education also changes how we value the Musk Foundation’s education grants. Its AI risk grants all
+                    went to the Future of Life Institute, so the foundation has a separate cost for that work. To change
+                    it, select the Musk Foundation on the Recipients tab and edit AI Existential Risk.
                   </p>
                 </div>
               </div>

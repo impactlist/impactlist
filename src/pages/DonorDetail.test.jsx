@@ -45,11 +45,11 @@ vi.mock('../components/entity/EntityDonationTable', () => ({
   },
 }));
 
-const renderPage = () =>
+const renderPage = (id = 'ben-hoskin') =>
   render(
     <NotificationProvider>
       <AssumptionsProvider>
-        <MemoryRouter initialEntries={['/donor/ben-hoskin']}>
+        <MemoryRouter initialEntries={['/donor/' + id]}>
           <Routes>
             <Route path="/donor/:donorId" element={<DonorDetail />} />
           </Routes>
@@ -61,6 +61,13 @@ const renderPage = () =>
 describe('DonorDetail', () => {
   beforeEach(() => {
     capturedTableProps.length = 0;
+  });
+
+  it.each(['warren-buffett', 't-denny-sanford'])('preserves the historical ledger for %s', (id) => {
+    renderPage(id);
+    expect(screen.getByText(/Historical profile/)).toBeInTheDocument();
+    expect(capturedTableProps.at(-1).donations.length).toBeGreaterThan(0);
+    expect(capturedTableProps.at(-1).donations.every((d) => d.donorId === id)).toBe(true);
   });
 
   it('keeps space before donation history when the donor has only one cause area', () => {

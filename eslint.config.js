@@ -46,7 +46,7 @@ export default [
       'jsx-a11y': jsxA11yPlugin,
     },
     languageOptions: {
-      ecmaVersion: 2022,
+      ecmaVersion: 2025, // JSON import attributes are required by the Node snapshot API.
       sourceType: 'module',
       globals: {
         document: 'readonly',

@@ -3,7 +3,7 @@ id: paulson-family-foundation
 name: 'Paulson Family Foundation'
 categories:
   - id: science-tech
-    fraction: 0.60
+    amount: 356_250_000
   - id: education
     fraction: 0.22
   - id: local-community
@@ -13,9 +13,9 @@ categories:
   - id: institutions
     fraction: 0.03
   - id: global-health
-    fraction: 0.02
+    amount: 22_000_000
   - id: other
-    fraction: 0.02
+    fraction: remainder
   - id: health-medicine
     fraction: 0.01
 ---
@@ -41,3 +41,5 @@ transfers such as J & J Independent Foundation and miscellaneous general charita
 
 Primary source for filings: https://projects.propublica.org/nonprofits/organizations/263922995. Full rendered filing
 examples used for the grant list include FY2024 object 202503229349101015 and FY2017 object 201833199349104433.
+
+The [hospital operator](https://www.juntadebeneficencia.org.ec/en/our-allies/) credits $22M for the Guayaquil hospital, including funding outside the filing sample. Limit Global Health to this project and science and technology to the identified Harvard stream. Unattributed funds remain in Other.

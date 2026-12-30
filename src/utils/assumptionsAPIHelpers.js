@@ -3,6 +3,7 @@
 // They handle the complex nested structure of effects with overrides and multipliers
 
 import { areValuesEqual, normalizeUserAssumptions as sharedNormalizeUserAssumptions } from './assumptionsNormalization';
+import { migrateRetiredOverrides } from './assumptionsMigration';
 
 /**
  * Prune empty category structures from data object.
@@ -592,3 +593,9 @@ const incompatibleAssumptionsError = (message) =>
 
 export const normalizeUserAssumptions = (userAssumptions, defaultAssumptions) =>
   sharedNormalizeUserAssumptions(userAssumptions, defaultAssumptions, incompatibleAssumptionsError);
+
+export const normalizeStoredAssumptions = (assumptions, defaults, options) =>
+  migrateRetiredOverrides(assumptions, defaults, incompatibleAssumptionsError, options) ?? {
+    assumptions: normalizeUserAssumptions(assumptions, defaults),
+    skipped: [],
+  };

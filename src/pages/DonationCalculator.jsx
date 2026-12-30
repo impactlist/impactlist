@@ -13,6 +13,7 @@ import {
   parseCalculatorDonationYear,
   resolveCalcYear,
 } from '../utils/donationDataHelpers';
+import { historicalRecipientIds } from '../constants/recipientHistory';
 import { isPlainObject } from '../utils/typeGuards';
 import { useAssumptions } from '../contexts/AssumptionsContext';
 import { useNotificationActions } from '../contexts/NotificationContext';
@@ -108,13 +109,21 @@ const normalizeStoredCategoryDonations = (storedValue, categories) => {
   return { value: normalized, valid };
 };
 
-// A persisted specific donation is only usable if its lives-saved can be
-// computed without throwing (see livesSavedForSpecificDonation): it needs a
-// parseable year, a finite amount, and a recipient/category that still resolves
-// in the current data. A data update that renames or removes a recipient or
-// category — or hand-tampered storage — can leave entries that would otherwise
-// throw on every visit and brick the calculator, so we drop those on load.
-const isUsableSpecificDonation = (donation, combinedAssumptions) => {
+const migrateSpecificDonation = (donation, combinedAssumptions) => {
+  if (donation.isCustomRecipient) return donation;
+  // An explicit ID always wins, even if a different organization now uses the name.
+  const recipientId =
+    donation.recipientId ??
+    historicalRecipientIds.get(donation.recipientName) ??
+    combinedAssumptions.findRecipientId(donation.recipientName);
+  if (!recipientId) return donation;
+  const recipient = combinedAssumptions.getRecipientById(recipientId);
+  return { ...donation, recipientId, recipientName: recipient?.name ?? donation.recipientName };
+};
+
+// A missing recipient or cause can become available again. Only malformed
+// records should be removed from storage.
+const isValidSpecificDonation = (donation) => {
   if (!isPlainObject(donation)) return false;
   if (typeof donation.id !== 'string' || donation.id.trim().length === 0) return false;
   if (typeof donation.recipientName !== 'string' || donation.recipientName.trim().length === 0) {
@@ -130,7 +139,7 @@ const isUsableSpecificDonation = (donation, combinedAssumptions) => {
   }
 
   if (donation.isCustomRecipient === true) {
-    if (typeof donation.categoryId !== 'string' || !combinedAssumptions.getCategoryById(donation.categoryId)) {
+    if (typeof donation.categoryId !== 'string' || !donation.categoryId.trim()) {
       return false;
     }
     // An explicit custom cost is used directly; otherwise use the category.
@@ -151,7 +160,10 @@ const isUsableSpecificDonation = (donation, combinedAssumptions) => {
     return true;
   }
 
-  return !!combinedAssumptions.findRecipientId(donation.recipientName);
+  return (
+    donation.recipientId === undefined ||
+    (typeof donation.recipientId === 'string' && donation.recipientId.trim().length > 0)
+  );
 };
 
 // Helper function to get the year from a specific donation
@@ -184,21 +196,19 @@ const getCustomRecipientCostPerLife = (combinedAssumptions, donation, donationYe
   return baseCostPerLife;
 };
 
-const livesSavedForSpecificDonation = (combinedAssumptions, donation) => {
-  const donationYear = getDonationYear(donation);
-  if (donation.isCustomRecipient && donation.categoryId) {
-    const costPerLife = getCustomRecipientCostPerLife(combinedAssumptions, donation, donationYear);
-    return donation.amount / costPerLife;
+// null means the donation needs reassignment. Infinity is a valid cost
+// representing a donation with zero modeled impact.
+const getSpecificDonationCost = (combinedAssumptions, donation) => {
+  const year = getDonationYear(donation);
+  if (donation.isCustomRecipient) {
+    return combinedAssumptions.getCategoryById(donation.categoryId)
+      ? getCustomRecipientCostPerLife(combinedAssumptions, donation, year)
+      : null;
   }
 
-  // For existing recipients, find the appropriate recipient ID by name
-  const recipientId = combinedAssumptions.findRecipientId(donation.recipientName);
-  if (!recipientId) {
-    throw new Error(`Could not find ID for recipient: ${donation.recipientName}`);
-  }
-
-  const recipientCostPerLife = getCostPerLifeForRecipientFromCombined(combinedAssumptions, recipientId, donationYear);
-  return donation.amount / recipientCostPerLife;
+  return combinedAssumptions.getRecipientById(donation.recipientId)
+    ? getCostPerLifeForRecipientFromCombined(combinedAssumptions, donation.recipientId, year)
+    : null;
 };
 
 // Where the user would rank among real donors for a given lives-saved total.
@@ -260,19 +270,12 @@ const DonationCalculator = () => {
     const storedSpecific = specificDonationsRead.value;
     const specificArray = Array.isArray(storedSpecific) ? storedSpecific : [];
     const seenDonationIds = new Set();
-    const specificDonations = specificArray.filter((donation) => {
-      if (!isUsableSpecificDonation(donation, combinedAssumptions) || seenDonationIds.has(donation.id)) {
-        return false;
-      }
-      try {
-        livesSavedForSpecificDonation(combinedAssumptions, donation);
-      } catch (error) {
-        console.error(`Discarding unusable saved specific donation "${donation.id}"`, error);
-        return false;
-      }
+    const specificDonations = [];
+    for (const donation of specificArray) {
+      if (!isValidSpecificDonation(donation) || seenDonationIds.has(donation.id)) continue;
       seenDonationIds.add(donation.id);
-      return true;
-    });
+      specificDonations.push(migrateSpecificDonation(donation, combinedAssumptions));
+    }
     const specificShapeValid =
       storedSpecific === null || (Array.isArray(storedSpecific) && specificDonations.length === storedSpecific.length);
 
@@ -318,9 +321,15 @@ const DonationCalculator = () => {
     }
   }, [storedCalculatorState, showNotification]);
 
-  // Calculate lives saved for a specific donation (prop for RecipientTable)
-  const calculateLivesSavedForSpecificDonation = (donation) =>
-    livesSavedForSpecificDonation(combinedAssumptions, donation);
+  const donationRows = useMemo(
+    () =>
+      specificDonations.map((donation) => {
+        const costPerLife = getSpecificDonationCost(combinedAssumptions, donation);
+        return { ...donation, costPerLife, livesSaved: costPerLife === null ? null : donation.amount / costPerLife };
+      }),
+    [combinedAssumptions, specificDonations]
+  );
+  const unresolvedCount = donationRows.filter((row) => row.costPerLife === null).length;
 
   // The full ranked donor list only changes with assumptions — without this
   // memo every keystroke recomputed every donor's statistics.
@@ -347,9 +356,10 @@ const DonationCalculator = () => {
     });
 
     // Add specific donations
-    specificDonations.forEach((donation) => {
+    donationRows.forEach((donation) => {
+      if (donation.costPerLife === null) return;
       totalAmount += donation.amount;
-      totalLives += livesSavedForSpecificDonation(combinedAssumptions, donation);
+      totalLives += donation.livesSaved;
     });
 
     // Zero lives saved (e.g. nothing donated yet) still gets a rank: the
@@ -365,7 +375,7 @@ const DonationCalculator = () => {
       donorRank: rank,
       neighboringDonors: neighbors,
     };
-  }, [donations, specificDonations, categoryYear, combinedAssumptions, donorStats]);
+  }, [donations, donationRows, categoryYear, combinedAssumptions, donorStats]);
 
   // Save calculator state to localStorage when it changes
   useEffect(() => {
@@ -460,22 +470,6 @@ const DonationCalculator = () => {
     setIsClearAllConfirmOpen(false);
   };
 
-  // Get cost per life for a specific donation (for display in the table)
-  const getCostPerLifeForSpecificDonation = (donation) => {
-    const donationYear = getDonationYear(donation);
-    if (donation.isCustomRecipient && donation.categoryId) {
-      return getCustomRecipientCostPerLife(combinedAssumptions, donation, donationYear);
-    } else {
-      // For existing recipients, get cost per life using combined assumptions
-      const recipientId = combinedAssumptions.findRecipientId(donation.recipientName);
-      if (recipientId) {
-        return getCostPerLifeForRecipientFromCombined(combinedAssumptions, recipientId, donationYear);
-      } else {
-        return 0;
-      }
-    }
-  };
-
   return (
     <>
       <BackButton to="/" label="Back to top donors" />
@@ -500,6 +494,16 @@ const DonationCalculator = () => {
           transition={{ delay: 0.1, duration: 0.4 }}
         >
           <AssumptionsSelector />
+          {unresolvedCount > 0 && (
+            <p role="status" className="mb-4 text-sm text-strong">
+              {unresolvedCount === 1 ? 'One saved donation is' : `${unresolvedCount} saved donations are`} excluded from
+              totals because a recipient or cause is unavailable. Edit the rows marked “Needs review” in{' '}
+              <a href="#specific-donations" className="impact-link">
+                Your Specific Donations
+              </a>{' '}
+              to include them.
+            </p>
+          )}
           {/* Impact Summary */}
           <CalculatorStats
             totalDonated={totalDonated}
@@ -527,15 +531,13 @@ const DonationCalculator = () => {
           />
 
           <RecipientTable
-            donations={specificDonations}
+            donations={donationRows}
             categories={categories}
             combinedAssumptions={combinedAssumptions}
             onAddClick={() => openDonationModal()}
             onEditClick={(donation) => openDonationModal(donation)}
             onDeleteClick={handleDeleteSpecificDonation}
             onClearAll={() => setIsClearAllConfirmOpen(true)}
-            calculateLivesSaved={calculateLivesSavedForSpecificDonation}
-            getCostPerLife={getCostPerLifeForSpecificDonation}
             className="mt-8"
           />
         </motion.div>

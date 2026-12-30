@@ -12,7 +12,7 @@ import { ACTIVE_APPLIED_ASSUMPTIONS_KEY } from '../utils/activeAppliedAssumption
 import GlobalSharedAssumptionsImport from '../components/shared/GlobalSharedAssumptionsImport';
 import GlobalNotificationBanner from '../components/shared/GlobalNotificationBanner';
 
-/* global localStorage, sessionStorage */
+/* global localStorage, sessionStorage, Storage */
 
 const assumptionsData = createDefaultAssumptions();
 const longtermistGlobalParameters = {
@@ -90,6 +90,128 @@ describe('Global shared assumptions import flow', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     globalThis.fetch = originalFetch;
+  });
+
+  const retired = {
+    'university-of-toronto': { categories: { education: { effects: [{ effectId: 'standard', disabled: true }] } } },
+  };
+  const compatible = { globalParameters: { discountRate: 0.03 } };
+  const previous = { ...compatible, recipients: retired };
+
+  it('keeps compatible edits in both mirrors after a rollback', async () => {
+    const input = { ...compatible, recipients: { 'new-school': retired['university-of-toronto'] } };
+    localStorage.setItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY, JSON.stringify(input));
+    sessionStorage.setItem('customEffectsData', JSON.stringify(input));
+    renderAppRoutes('/', { strictMode: true });
+    expect(await screen.findByText(/Skipped settings for new-school/)).toBeInTheDocument();
+    expect(localStorage.getItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY + ':recovery')).toBeNull();
+    expect(getPersistedCustomEffectsData()).toEqual(compatible);
+    expect(JSON.parse(localStorage.getItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY))).toEqual(compatible);
+  });
+
+  it('warns about malformed settings and replaces them with the session fallback', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    localStorage.setItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY, '{bad');
+    sessionStorage.setItem('customEffectsData', JSON.stringify(compatible));
+    renderAppRoutes('/', { strictMode: true });
+    expect(await screen.findByText(/Some saved settings could not be read.*Loaded the fallback/)).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY))).toEqual(compatible);
+  });
+
+  it.each(['curated=longtermist', 'shared=abc123'])(
+    'waits for confirmation before applying %s when saved settings could not be read',
+    async (query) => {
+      const user = userEvent.setup();
+      const incoming = { globalParameters: longtermistGlobalParameters };
+      vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: true, json: async () => ({ assumptions: incoming }) });
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      localStorage.setItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY, JSON.stringify(compatible));
+      // The invalid fallback must not hide the blocked read or trigger a repair.
+      sessionStorage.setItem('customEffectsData', '{bad');
+      const getItem = Storage.prototype.getItem;
+      const blocked = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(function (key) {
+        if (key === ACTIVE_APPLIED_ASSUMPTIONS_KEY) throw new Error('Access denied');
+        return getItem.call(this, key);
+      });
+
+      renderAppRoutes(`/?${query}`, { strictMode: true });
+      const dialog = await screen.findByRole('dialog');
+      blocked.mockRestore();
+      expect(dialog).toHaveTextContent(/may overwrite/);
+      expect(JSON.parse(localStorage.getItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY))).toEqual(compatible);
+      expect(sessionStorage.getItem('customEffectsData')).toBe('{bad');
+
+      await user.click(within(dialog).getByRole('button', { name: /Continue/ }));
+      expect(JSON.parse(localStorage.getItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY))).toEqual(incoming);
+      expect(getPersistedCustomEffectsData()).toEqual(incoming);
+    }
+  );
+
+  it('restores the compatible part of applied settings and recognizes the matching local set', async () => {
+    localStorage.setItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY, JSON.stringify(previous));
+    saveNewAssumptions({ label: 'My earlier choices', assumptions: previous });
+    renderAppRoutes('/assumptions', { strictMode: true });
+
+    expect(await screen.findByText(/Skipped settings for University of Toronto/)).toBeInTheDocument();
+    expect(getActiveAssumptionsSummary()).toHaveTextContent('My earlier choices');
+    expect(getPersistedCustomEffectsData()).toEqual(compatible);
+    expect(JSON.parse(localStorage.getItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY))).toEqual(compatible);
+  });
+
+  it('does not revive stale session values when all durable settings have retired', async () => {
+    localStorage.setItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY, JSON.stringify({ recipients: retired }));
+    sessionStorage.setItem('customEffectsData', JSON.stringify(compatible));
+    renderAppRoutes('/');
+    expect(await screen.findByText(/Skipped settings for University of Toronto.*Using default/)).toBeInTheDocument();
+    expect(localStorage.getItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY)).toBe('null');
+    expect(getPersistedCustomEffectsData()).toBeNull();
+  });
+
+  it('loads a named set with retired overrides, retaining its original record on disk', async () => {
+    const user = userEvent.setup();
+    saveNewAssumptions({ label: 'Older set', assumptions: previous });
+    renderAppRoutes('/assumptions');
+    const menu = await openAssumptionsLibraryMenu(user);
+    await user.click(within(menu).getByText('Older set'));
+    expect(await screen.findByText(/Skipped settings for University of Toronto/)).toBeInTheDocument();
+    expect(getActiveAssumptionsSummary()).toHaveTextContent('Older set');
+    expect(getPersistedCustomEffectsData()).toEqual(compatible);
+    expect(JSON.parse(localStorage.getItem('savedAssumptions:v1'))[0].assumptions).toEqual(previous);
+  });
+
+  it('keeps unsaved edits when a named set only overrides retired recipients', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY, JSON.stringify(compatible));
+    saveNewAssumptions({ label: 'Retired only', assumptions: { recipients: retired } });
+    renderAppRoutes('/assumptions');
+    const menu = await openAssumptionsLibraryMenu(user);
+    await user.click(within(menu).getByText('Retired only'));
+    expect(await screen.findByText(/Your current assumptions are unchanged/)).toBeInTheDocument();
+    expect(getPersistedCustomEffectsData()).toEqual(compatible);
+    expect(screen.queryByText('Overwrite your current assumptions?')).not.toBeInTheDocument();
+  });
+
+  it('applies the usable part of a cached shared snapshot and retains the original in the library', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: true, json: async () => ({ assumptions: previous }) });
+    renderAppRoutes('/?shared=older');
+    expect(
+      await screen.findByText(/Shared assumptions loaded.*Skipped settings for University of Toronto/)
+    ).toBeInTheDocument();
+    await waitFor(() => expect(getPersistedCustomEffectsData()).toEqual(compatible));
+    expect(JSON.parse(localStorage.getItem('savedAssumptions:v1'))[0].assumptions).toEqual(previous);
+  });
+
+  it('leaves current settings untouched when a shared link contains only retired overrides', async () => {
+    saveNewAssumptions({ label: 'Current', assumptions: compatible });
+    localStorage.setItem(ACTIVE_APPLIED_ASSUMPTIONS_KEY, JSON.stringify(compatible));
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      json: async () => ({ assumptions: { recipients: retired } }),
+    });
+    renderAppRoutes('/?shared=retired');
+    expect(await screen.findByText(/Your current assumptions are unchanged/)).toBeInTheDocument();
+    expect(getPersistedCustomEffectsData()).toEqual(compatible);
+    expect(JSON.parse(localStorage.getItem('savedAssumptions:v1'))).toHaveLength(1);
   });
 
   it('auto-imports shared assumptions and preserves non-shared query params', async () => {

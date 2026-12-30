@@ -8,21 +8,9 @@ donations:
   # Their DAF inflows are undisclosed (single known leak: $1.9B contributed to
   # the Goldman Sachs Philanthropy Fund in 2016, revealed by an IRS redaction
   # error — https://www.investmentnews.com/retirement-planning/billionaires-donating-to-a-goldman-charity-unmasked-by-irs-error/73796),
-  # and the Chronicle of Philanthropy notes their giving can't be tracked
-  # year-by-year for the Philanthropy 50. What IS attested is cumulative grants
-  # out of their vehicles, so the vehicle era is recorded below as ONE sourced
-  # cumulative row (dated 2020-07-01, the 2015-2026 midpoint; ballmer-group). To avoid double counting:
-  #   - NO DAF-inflow rows are recorded (the 2016 $1.9B leak is deliberately
-  #     omitted — those dollars exit via the grants the cumulative row counts);
-  #   - NO individual Ballmer Group/Rainier grants are itemized (UO $425M 2022,
-  #     ~$1B climate 2022–24, Blue Meridian $350M, FireAid $65M 2025,
-  #     $110M LA youth mental health 2026, etc. all live inside the $7B row).
-  # Excluded by policy: political giving (Everytown Victory Fund PAC, House
-  # Majority PAC, ballot campaigns, etc.); the 2025 pledge of ~$1B over a
-  # decade to expand Washington's ECEAP early-learning program (a pledge —
-  # grants will be recorded as they occur, but only if itemizing ever replaces
-  # the cumulative-row approach here).
-  # ============================================================================
+  # and that earlier input would overlap the cumulative amount below.
+  # The lifetime figure is a floor. Never add the DAF balance, Ballmer Group
+  # grants, Rainier Climate grants or the new regional vehicles to it.
 
   # --- Personal gifts predating Ballmer Group ---
   # (Their joint 1996 $25M Harvard gift with Bill Gates for the Maxwell Dworkin
@@ -54,16 +42,14 @@ donations:
     source: 'https://www.thecrimson.com/article/2014/11/13/ballmer-computer-science-gift/'
     notes: 'Funded a 50% expansion of Harvard''s computer science faculty (12 new professorships). Harvard and Ballmer did not disclose the amount; the Crimson''s ~$60M estimate (12 professorships at ~$5M each) was called "pretty good" by Ballmer, so this figure is an estimate.'
 
-  # --- Ballmer Group era (2015 – early 2026), single cumulative row ---
-
   - date: 2020-07-01
     recipient: ballmer-group
-    amount: 7_000_000_000
+    amount: 7_787_500_000
     credit:
       steve-ballmer: 0.5
       connie-ballmer: 0.5
-    source: 'https://lifestylesmagazine.com/latest-news/110-million-new-gift-from-steve-and-connie-ballmer-strengthens-youth-mental-health-workforce-raising-their-philanthropic-giving-above-7-billion/'
-    notes: 'Cumulative grants from 2015 through early 2026 via the Ballmers'' giving vehicles — Ballmer Group (an LLC granting through their Goldman Sachs Philanthropy Fund donor-advised fund) and, since 2024, Rainier Climate Group. Recorded once, dated at the 2015-2026 period midpoint per the dataset''s aggregate-dating convention (the attestation is from April 2026), as a conservative floor ("more than $7 billion", per April 2026 reporting and the Chronicle of Philanthropy''s ten-year retrospective at https://www.philanthropy.com/news/power-couple-giving-the-10-year-journey-of-steve-and-connie-ballmer/) because the Ballmers disclose no year-by-year totals. Subsumes all their individually announced vehicle grants, including the $425M Ballmer Institute for Children''s Behavioral Health gift to the University of Oregon (2022), just over $1B of climate giving (2022–2024), a $350M Blue Meridian Partners commitment (2024–2029), $65M of LA wildfire relief including the FireAid match (2025), and $110M for the Los Angeles youth mental-health workforce (2026).'
+    source: 'https://www.bizjournals.com/seattle/news/2026/07/01/steve-connie-ballmer-moveup-nonprofits-foundation.html'
+    notes: 'A Ballmer Group spokesperson reported $8 billion in lifetime donations as of July 2026. This estimated remainder subtracts $212.5 million already listed separately, including Steve’s $12.5 million share of the 1996 Harvard gift, $120 million in 2007–14 gifts and Connie’s $80 million to NPR. Split equally and dated near the midpoint of the 2015–26 vehicle period. Individual payment dates are unknown.'
 
   # Connie Ballmer's personal gift (credit hers alone; kept in this file per the
   # one-file-per-event convention used for other couples).
@@ -73,5 +59,5 @@ donations:
     credit:
       connie-ballmer: 1.0
     source: 'https://www.cbsnews.com/news/npr-113-million-connie-ballmer-donation/'
-    notes: 'Largest gift to NPR from a living individual donor, supporting NPR''s digital transformation and audience growth; announced April 16, 2026, and publicly identified with Connie Ballmer alone (a former NPR Foundation board member). Treated as additive to the 2026-04-01 cumulative Ballmer Group row because it was announced after that attestation; the conservative "more than $7B" floor absorbs any overlap.'
+    notes: 'Largest gift to NPR from a living individual donor, supporting NPR''s digital transformation and audience growth; announced April 16, 2026, and publicly identified with Connie Ballmer alone (a former NPR Foundation board member). Deducted from the household lifetime estimate above.'
 ---

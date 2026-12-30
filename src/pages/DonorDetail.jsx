@@ -11,6 +11,7 @@ import {
 } from '../utils/donationDataHelpers';
 import {
   calculateDonorStatsFromCombined,
+  calculateSingleDonorStats,
   getCostPerLifeForRecipientFromCombined,
   calculateLivesSavedForDonationFromCombined,
 } from '../utils/assumptionsDataHelpers';
@@ -41,8 +42,9 @@ const DonorDetail = () => {
   const pageData = useMemo(() => {
     if (!donorData) return null;
 
-    const stats = calculateDonorStatsFromCombined(combinedAssumptions);
-    const currentDonor = stats.find((donor) => donor.id === donorId);
+    const currentDonor = donorData.deathDate
+      ? calculateSingleDonorStats(combinedAssumptions, { ...donorData, id: donorId })
+      : calculateDonorStatsFromCombined(combinedAssumptions).find((donor) => donor.id === donorId);
     if (!currentDonor) {
       throw new Error(`Donor with ID "${donorId}" not found. Please check that this donor exists in the database.`);
     }
@@ -154,6 +156,12 @@ const DonorDetail = () => {
       >
         {/* Donor name */}
         <h1 className="impact-page__title">{donorStats.name}</h1>
+        {donorData.deathDate && (
+          <p className="mb-4 text-muted">
+            Historical profile · Died {donorData.deathDate}. These estimates use current assumptions for lifetime gifts.
+            Only living donors appear in the rankings.
+          </p>
+        )}
         <AssumptionsSelector />
 
         {/* Donor stats card with photo */}
